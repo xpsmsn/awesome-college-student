@@ -40,23 +40,26 @@
 
 所有福利信息都在 [`data/ai-perks.yml`](./data/ai-perks.yml)。改 YAML 就能更新全站。
 
+**当前数据来源**：**AI HOT · Token 羊毛**（`aihot.news/free-tokens`）—— 全网采集 + 每日巡查；我们只保留**国产 AI、中国大陆手机号/微信/实名/学生认证可直接申领**的条目，并做人工复核。
+
+**当前范围**：只收国产 AI；不收学校专属项目；不收需要境外支付/境外身份的条目。
+
 字段说明：
 
 ```yaml
-- id: github-copilot-free        # 唯一标识，英文小写 + 连字符
-  name: GitHub Copilot Free       # 名称
-  category: national              # campus / national / developer / overseas
-  region: 全球                     # 适用地区
-  audience: 所有人                 # 谁能领
-  benefit: 每月 2000 次补全        # 能领到什么
-  how: GitHub 账号直接开启         # 怎么领
-  url: https://github.com/...     # 官方入口（不确定就留空，不要编）
-  deadline: null                  # YYYY-MM-DD 或 null
-  auto_renew: false               # 会不会自动扣费
-  status: active                  # active / expired / unknown
-  verified: 2026-12-31            # 你核验的日期
-  source: GitHub 定价页
-  notes: 需要信用卡时写在这里
+- id: codearts-daily-100-202611            # 唯一标识
+  name: 华为云码道免费版每日签到领 50 积分   # 名称（带额度）
+  cadence: daily                            # daily 每天 / weekly 每周 / monthly 每月 /
+                                            # oneoff 新人一次性 / student 在读学生 / free_api 限时免费
+  benefit: 50 积分                           # 能领到什么
+  models: 码道内置模型，如 Kimi K3.1 Pro……    # 适用模型 / 说明
+  rules:                                    # 规则 / 门槛 / 截止日
+    - 所有模型
+    - 限产品内使用
+    - 到 2027年2月28日
+  url: https://support.huaweicloud.com/...  # 官方入口
+  verified: 2026-12-31                      # 你核验的日期
+  source: AI HOT · Token 羊毛
 ```
 
 **两条硬规矩：**
