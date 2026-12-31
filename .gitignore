@@ -15,3 +15,6 @@ desktop.ini
 # 本地草稿
 draft-*.md
 _*.md
+
+# 本地工作记录（不发布）
+.workbuddy/
