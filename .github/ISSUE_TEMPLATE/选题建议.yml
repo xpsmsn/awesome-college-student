@@ -1,0 +1,37 @@
+name: 选题建议 / 认领一课
+description: 想让我们写一节课，或者你想认领一节课
+title: "[选题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提选题！也欢迎直接认领课表里「待写 / 待迁移」的课。
+  - type: input
+    id: topic
+    attributes:
+      label: 选题名称
+      placeholder: 例如：校园邮箱怎么激活 / 第一次查文献 / 大一怎么选课
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得写
+      placeholder: 你或你身边的人在这件事上踩过什么坑？
+    validations:
+      required: true
+  - type: textarea
+    id: material
+    attributes:
+      label: 你手里有什么素材
+      placeholder: 经验、链接、截图、官方文件、自己的踩坑记录……有啥算啥
+  - type: dropdown
+    id: claim
+    attributes:
+      label: 你要认领吗
+      options:
+        - 只是建议，你们写
+        - 我想认领，我自己写
+        - 我可以提供素材，但写不了
+    validations:
+      required: true

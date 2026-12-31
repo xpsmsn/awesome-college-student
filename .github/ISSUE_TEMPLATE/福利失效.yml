@@ -1,0 +1,34 @@
+name: 福利失效 / 信息纠错
+description: 某条福利过期了、链接挂了、规则变了，或者我们写错了
+title: "[失效] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你来报错！请尽量写清楚，方便我们快速核验和更新。
+  - type: input
+    id: entry
+    attributes:
+      label: 哪一条
+      placeholder: 例如：OpenRouter 免费模型 / Google AI Pro 学生计划 / 清华算力券
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      placeholder: 过期了？链接打不开？额度变了？还是我们写错了？
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源（链接 / 截图说明）
+      placeholder: 贴官方页面链接最好；没有就写「官网已查无此页」
+  - type: input
+    id: date
+    attributes:
+      label: 你哪天发现的
+      placeholder: 2026-12-31
+    validations:
+      required: true
