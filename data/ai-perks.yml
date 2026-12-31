@@ -344,7 +344,7 @@ entries:
     status: active
     verified: 2026-12-31
     source: Google 官方学生计划 / 公开报道
-    notes: 到期自动按 $19.99/月续费；中国大陆、香港、澳门不在支持范围
+    notes: 到期自动按 $19.99/月续费；中国大陆、中国香港、中国澳门不在支持范围
 
   - id: google-ai-plus-student-intl
     name: Google AI Plus 学生计划（美国以外支持市场）
@@ -359,7 +359,7 @@ entries:
     status: active
     verified: 2026-12-31
     source: Google 官方公告 / 公开报道
-    notes: 中国大陆不在支持地区；香港、澳门被明确排除；到期自动续费
+    notes: 中国大陆不在支持地区；中国香港、中国澳门被明确排除；到期自动续费
 
   - id: openai-codex-student-credits
     name: OpenAI Codex 学生额度
