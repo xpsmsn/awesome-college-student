@@ -27,7 +27,7 @@ meta:
   source: AI HOT · Token 羊毛（https://aihot.news/free-tokens）
   source_total: 53
   included: 37
-  scope: 仅保留中国大陆可直接申领的国产 AI 服务
+  scope: 仅保留中国大陆可直接申领的 AI 服务（以国产大模型为主）
   license: CC BY-NC-SA 4.0
 
 entries:
@@ -46,7 +46,7 @@ entries:
   verified: '2026-12-31'
   source: AI HOT · Token 羊毛
   value_note: 每天 · 暂无适用的积分单独售价，暂不折价
-- id: meoo-daily-2000
+- id: meoo-daily-500
   name: 秒悟免费版每天登录领 500 积分
   cadence: daily
   benefit: 500 积分
@@ -325,7 +325,7 @@ entries:
   source: AI HOT · Token 羊毛
   value_note: 暂无适用的积分单独售价，暂不折价
 - id: sensetime-raccoon-new-user-points
-  name: 商汤小浣熊新用户免费领最高 9,000 积分
+  name: 商汤小浣熊新用户免费领最高 9000 积分
   cadence: oneoff
   benefit: 9000 积分
   models: 用于小浣熊内的问答、数据分析等 AI 办公任务，个人免费版不支持 Open API。
@@ -376,7 +376,7 @@ entries:
   verified: '2026-12-31'
   source: AI HOT · Token 羊毛
   value_note: 暂无适用的Credits单独售价，暂不折价
-- id: trae-new-signup-2000
+- id: trae-new-signup-1000
   name: TRAE 国内版新用户注册送 1000 积分
   cadence: oneoff
   benefit: 1000 积分
@@ -525,7 +525,7 @@ entries:
   name: 七牛云免费调用 Nemotron 3 Ultra
   cadence: free_api
   benefit: 免费
-  models: 仅 Nemotron 3 Ultra 550B A55B 免费版
+  models: 仅 Nemotron 3 Ultra 550B A55B 免费版（NVIDIA 开源模型，由七牛云提供国内免费接入）
   rules:
   - 部分模型
   - 要实名
