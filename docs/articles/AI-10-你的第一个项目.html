@@ -150,7 +150,7 @@ details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1
 <p><strong>麻烦</strong>：开学建班群，班长把「姓名+手机号」名单发群里，每人手动存通讯录存到眼瞎。
 <strong>做完你手里有什么</strong>：一个 .vcf 文件，手机一键导入全班联系人；外加人生第一次「复刻」一个真实开源项目。</p>
 <ol>
-<li><strong>先复刻</strong>：打开 <a href="https://github.com/xpsmsn/phone-hero">Phone Hero 仓库</a>——一个真实开源项目的全部源码。点右上角 <strong>Fork</strong>（复刻一份到你自己的账号），或 Code → Download ZIP 直接下载。你的校园网一般可以直连 GitHub；打不开也别慌，ZIP 下载有时会卡住——怎么开启访问，市面有 Watt Toolkit（原名 Steam++）这类工具，<strong>自己搜、自己试</strong>，这就是你的第一次检索实战（方法见<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>）。</li>
+<li><strong>先复刻</strong>：打开 <a href="https://github.com/xpsmsn/phone-hero">Phone Hero 仓库</a>——一个真实开源项目的全部源码。点右上角 <strong>Fork</strong>（复刻一份到你自己的账号），或 Code → Download ZIP 直接下载。你的校园网一般可以直连 GitHub；打不开也别慌，ZIP 下载有时会卡住——怎么开启访问，市面有 Watt Toolkit（原名 Steam++）这类工具，<strong>自己搜、自己试</strong>，这就是你的第一次检索实战（方法见<a href="06-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>）。</li>
 <li><strong>读懂它</strong>：README 是项目说明书，先读它。看不懂的词扔给 AI：「用高中生能懂的话，解释这个 README 在讲什么。」</li>
 <li><strong>跑起来</strong>：按 README 的方式运行（成品一般放在 Releases 里，双击即用），转一份你的班级名单，手机导入，<strong>抽查三个人的姓名和电话</strong>——「看起来对」和「能用」是两回事。</li>
 <li><strong>改一处</strong>：嫌输出文件名不合适？打开仓库里的源码文件让 AI：「这段代码把输出文件名固定成了 contacts.vcf，帮我改成按班级命名，比如『数学2301.vcf』，只改这一处。」改完在网页上提交（commit）——<strong>这就是你的第一次 Git 提交</strong>，全程不用命令行。</li>
@@ -233,7 +233,7 @@ details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1
 <button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
 <button class="totop" onclick="toTop()" title="回到顶部">↑</button>
 <script>
-var STEMS=["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢我的专业", "13-住在一个屋檐下", "18-大学要不要谈恋爱", "19-考完就忘这门课给你留下了什么", "20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切", "14-大学生活本质是一次精力管理", "10-入党", "15-AI都能搜了还学信息检索吗", "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了", "21-这份手册建议你在出事前翻一次", "22-挂科了我是不是完了", "23-该拿的资助大大方方拿", "25-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+var STEMS=["00-代序", "02-大学第一课-重新认识自己", "03-我不喜欢我的专业", "04-住在一个屋檐下", "09-大学要不要谈恋爱", "10-考完就忘这门课给你留下了什么", "11-别再问老师在你吗", "15-心理咨询不影响评优评先但硬扛影响一切", "05-大学生活本质是一次精力管理", "01-入党", "06-AI都能搜了还学信息检索吗", "07-想保研从推免倒推校园规划", "08-大一就聊找工作是不是想太早了", "12-这份手册建议你在出事前翻一次", "13-挂科了我是不是完了", "14-该拿的资助大大方方拿", "16-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
 window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
 window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
 var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}

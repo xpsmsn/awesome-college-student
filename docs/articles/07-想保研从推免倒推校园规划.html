@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="想保研：从推免倒推，这四年该怎么走？">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
+<title>想保研：从推免倒推，这四年该怎么走？ · 成长手册</title><style>
+:root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
+--card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
+[data-theme=dark]{--paper:#0F172A;--ink:#E2E8F0;--amber:#FBBF24;--amber-d:#D97706;--line:#334155;
+--card:#1E293B;--muted:#94A3B8;--note:#3B3119;--ok:#12321F;--warn:#3B1D1D;--tape:rgba(244,208,111,.35)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--amber-d)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:99}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:var(--paper);z-index:20}
+.logo{font-family:"Noto Serif SC","SimSun",serif;font-weight:700;font-size:19px;flex-shrink:0}
+.spacer{flex:1}
+.btn{display:inline-block;background:var(--amber);color:#0B1220;padding:8px 14px;border-radius:2px;
+font-weight:700;font-size:14.5px;border:none;cursor:pointer}
+.btn:hover{background:var(--amber-d);color:#fff}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-family:"Noto Serif SC","SimSun",serif;font-size:32px;line-height:1.35;margin:30px 0 4px}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:46px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:28px 0 10px;font-weight:700}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:36px;padding-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 20px 56px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber-d)}
+[data-theme=dark] .footer .hot{color:var(--amber)}
+.navline{font-size:14.5px;margin:24px 0 2px}
+.kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
+.waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
+.wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
+padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
+.wcard.read{border-left:3px solid var(--amber)}
+.cover{position:relative;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;
+margin:-16px -16px 12px;border-radius:2px 2px 0 0;border-bottom:1px solid var(--line)}
+.c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.clabel{position:absolute;left:12px;bottom:8px;font-size:11.5px;line-height:1.2;color:var(--ink);
+background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+.wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
+.readmark{display:none;margin-top:10px;font-size:12px;color:var(--amber-d);line-height:1.4}
+.wcard.read .readmark{display:block}
+[data-theme=dark] .readmark{color:var(--amber)}
+/* 搜索结果：紧凑列表行，与首页瀑布流卡片区分 */
+.sresult{padding:14px 0;border-bottom:1px dashed var(--line)}
+.sresult:first-child{border-top:1px dashed var(--line)}
+.sresult a{font-size:17px;font-weight:700;font-family:"Noto Serif SC","SimSun",serif}
+.sresult p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.sresult .sdate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400;font-family:sans-serif}
+.sresult.direct{background:var(--note);padding:14px 16px;border:1px solid var(--line);border-radius:2px;margin:0 0 12px}
+.sresult.direct a{color:var(--amber-d)}
+.sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
+.qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
+.qchip:hover{border-color:var(--amber);color:var(--amber-d)}
+.rel{display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px}
+.rel a{flex:0 0 220px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:14.5px;border-radius:2px}
+.mode{margin:34px 0 10px;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;color:var(--amber-d)}
+[data-theme=dark] .mode{color:var(--amber)}
+.sign{border:1px solid var(--line);background:var(--card);padding:16px;margin:18px 0}
+.sign img{width:100%;max-width:360px;display:none;border:1px solid var(--line)}
+.hero{position:relative;padding-top:8px}
+.hero .tape{position:absolute;width:120px;left:38%;top:2px;transform:rotate(-3deg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
+.fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
+</style></head>
+<body data-theme=""><div id="bar"></div>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
+<div class="wrap">
+<h1>🎓 想保研：从推免倒推，这四年该怎么走？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「国家—学校—学院」三层抓共性的方法 + 从大一到大四的推免倒推时间表</div><details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>
+<hr />
+<p>大三上学期，一个学生课后留下来问我：「老师，我想保研，现在开始还来得及吗？」</p>
+<p>我问：「你大一的成绩排名在专业多少？」</p>
+<p>他说：「中游吧。大一谁认真啊。」</p>
+<p>这就是问题所在。<strong>保研这场仗，到大三才开打的人，武器是大一大二就该造好的。</strong> 不是来不及——是从这一刻起，每一步都得踩在点上，容错小了很多。</p>
+<p>更麻烦的是，网上的保研信息，一半是机构的焦虑营销，一半是学长学姐的个人经验。都对，也都不全。这篇不讲个人经验，讲<strong>规则本身</strong>：推免这件事，规则全都是公开的、有文号的。把规则倒过来读，你的四年规划自己就长出来了。</p>
+<hr />
+<h2>结论：规则都是公开的</h2>
+<ol>
+<li><strong>推免 = 拿到本校资格 + 被目标院校接收</strong>，两头都有官方文件。资格看本校细则，接收看对方简章。</li>
+<li>规则分三层：<strong>国家定底线，学校定门槛，学院定名额</strong>。共性抓前两层，个性查第三层。</li>
+<li>最近两年规则变化不小：推免资格高校扩容、名额结构调整、选拔节奏前移——<strong>大一就开始看规则的人，赚的就是信息差</strong>。</li>
+</ol>
+<hr />
+<h2>三层规则，抓共性</h2>
+<h3>第一层：国家定底线</h3>
+<p>顶层就几个文件，全部公开，不用背，知道有就行：</p>
+<ul>
+<li><a href="https://yz.chsi.com.cn/kyzx/zcdh/201308/20130823/497414078.html">《全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法（试行）》（教学〔2006〕14 号）</a>——中国研究生招生信息网——基本制度；</li>
+<li><a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/201408/t20140804_172730.html">《教育部办公厅关于进一步完善推荐优秀应届本科毕业生免试攻读研究生工作办法的通知》（教学厅〔2014〕5 号）</a>——教育部官网——下放权限，强调公开公平公正；</li>
+<li>《2026 年全国硕士研究生招生工作管理规定》（教学〔2025〕2 号）——现行年度规定。</li>
+</ul>
+<p>国家层面要记的共性就三条：</p>
+<ul>
+<li>推免的<strong>资格审核确认、报考、录取，全部通过全国「推免服务系统」进行</strong>（研招网 yz.chsi.com.cn/tm），最终名单以系统备案为准；</li>
+<li><strong>接收推免生数不得超过本单位硕士招生计划的 50%</strong>——保研再热，统考的名额也不会被吃光；</li>
+<li>一切名单<strong>都要公示</strong>。任何「内部消息」，如果见不了公示栏，就当它不存在。</li>
+</ul>
+<h3>第二层：学校定门槛（全国共性，重点抓这里）</h3>
+<p>各校细则五花八门，但拆开看，硬条件高度重合。这就是你要的「共性」：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>全国普遍要求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身份</td>
+<td>纳入国家普通本科招生计划的应届毕业生</td>
+<td>专升本、第二学士学位一般不在内</td>
+</tr>
+<tr>
+<td>成绩</td>
+<td>无不及格课程（或重修通过）；排名前 10%–30%</td>
+<td>比例各校不同，但「排名」这条永远在</td>
+</tr>
+<tr>
+<td>外语</td>
+<td>四级或六级 ≥425 分是常见门槛</td>
+<td>有的学校/学院只认六级，务必看细则</td>
+</tr>
+<tr>
+<td>纪律</td>
+<td>无作弊、无学术不端、无违纪处分</td>
+<td>基本盘，碰一次全清零</td>
+</tr>
+<tr>
+<td>综合排名</td>
+<td>学业成绩占大头（如学业 85% + 考评 15%）</td>
+<td>加分项有上限，要审核、答辩、公示</td>
+</tr>
+</tbody>
+</table></div>
+<p>记这五行，意义在于：<strong>大一你不需要知道排到第几才能保研，但你需要知道——不能挂科、四级要过、排名要往前拱、处分不能碰。</strong> 这四条，全国通用，是地基。</p>
+<h3>第三层：学院定名额（个性，只能自己查）</h3>
+<ul>
+<li>名额按学院应届生人数等因素切分，学院之间、专业之间差异极大；</li>
+<li>加分细则（竞赛、论文、专利）是学院自定的，上限和认定方式都不一样；</li>
+<li>专项通道（研支团、工程硕博士、国优计划等）名额单列，等于另开赛道。</li>
+</ul>
+<p><strong>这一层没有共性可抄，只能查你学院今年的细则。</strong> 怎么查？看上一篇<a href="06-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>：<code>推免 site:你学校.edu.cn filetype:pdf</code>，两分钟的事。</p>
+<hr />
+<h2>2025–2026：几个值得知道的变化</h2>
+<p>以下基于公开文件与报道整理，<strong>各校落地差异大，以当年官方通知为准</strong>：</p>
+<ul>
+<li><strong>推免资格高校扩容</strong>：2025 年 8 月，教育部时隔 8 年备案 67 所新增推免资格高校（教学厅函〔2025〕20 号），全国具备推免资格的高校达 430 余所。一批以前完全没有保研通道的学校，从 2026 届起有了名额——<strong>先确认你的学校在不在名单里</strong>。不在，保研这条路对你就不存在，规划要早换道：考研、留学、就业，都来得及，唯独「假装有这条路」来不及。</li>
+<li><strong>名额在涨，但分配很不均匀</strong>：公开统计显示，增量更多流向专项通道和原本基数小的院校，头部高校增幅平缓。所以「保研越来越容易」这种话别当真——大盘涨不涨，和你学院那几个名额涨不涨，是两回事。</li>
+<li><strong>专项赛道变多</strong>：工程硕博士专项（校企联合培养，面向工程类专业）、国优计划（面向理工科、有志从教者，可享受教师资格免试认定）、研支团等，都单列名额。<strong>多一条赛道就多一种可能</strong>，成绩在普通名额边缘的同学尤其要研究。</li>
+<li><strong>选拔节奏整体前移</strong>：多所头部高校取消或弱化了选拔性夏令营，预推免提前到 6–8 月。这意味着「大三暑假再准备材料」已经来不及——材料是大一大二攒出来的。</li>
+</ul>
+<hr />
+<h2>从推免倒推：四年时间表</h2>
+<p>先把终点摆出来（以 2027 届官方时间为例，每年微调，以研招网当年通知为准）：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>推免服务系统节点（大四上）</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注册、填报个人资料、查询推免资格</td>
+<td>9 月 18 日起</td>
+</tr>
+<tr>
+<td>填报志愿（3 个平行志愿，每个提交后 48 小时内不可改）</td>
+<td>9 月 21 日 9:00 — 10 月 18 日</td>
+</tr>
+<tr>
+<td>确认复试通知</td>
+<td>9 月 22 日 8:00 起</td>
+</tr>
+<tr>
+<td>确认待录取（只能确认一个，确认即锁死）</td>
+<td>9 月 24 日 14:00 起</td>
+</tr>
+<tr>
+<td>全部截止</td>
+<td>10 月 20 日</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注意：录取以系统里的「待录取确认」为准，不确认 = 没录上。而走到这一步的前提，是 9 月中旬你已经拿到<strong>本校推免资格</strong>。</p>
+</blockquote>
+<p>倒推回来：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>该抓什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大一</strong></td>
+<td>地基年：别挂科；四级高分过、六级能冲就冲；排名往前拱。大一学分多、加权影响大，<strong>这一年性价比最高</strong></td>
+</tr>
+<tr>
+<td><strong>大二</strong></td>
+<td>攒材料年：进课题组或跟老师做项目；学科竞赛认准<strong>学院加分清单里的</strong>，别打野赛；大创立项；排名别掉</td>
+</tr>
+<tr>
+<td><strong>大三上</strong></td>
+<td>定方向年：把本校 + 本学院的推免细则和加分规则查全；想清楚保研 / 考研 / 就业的优先级；开始了解目标院校近年的接收办法</td>
+</tr>
+<tr>
+<td><strong>大三下—暑假</strong></td>
+<td>冲刺年：5–6 月投夏令营 / 预推免材料（成绩单、个人陈述、推荐信）；7–8 月参加考核；盯紧各校截止日，有的「名额录满即止」</td>
+</tr>
+<tr>
+<td><strong>大四 9 月</strong></td>
+<td>收网：本校名额公示、拿资格，系统里走完「志愿—复试—待录取」三步</td>
+</tr>
+<tr>
+<td><strong>大四全年</strong></td>
+<td>别翻车：毕业论文、不挂科、不受处分——<strong>资格复审不合格，录取照样取消</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ 各校节奏差异很大：有的学校大三上就核算前几学期成绩，有的还保留夏令营体系。上面是共性骨架，你的个性时间表，以本校细则为准。</p>
+</blockquote>
+<hr />
+<h2>常见误区</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>❌ 误区</th>
+<th>✔️ 实际</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大三再准备完全来得及</td>
+<td>预推免已前置到 6–8 月，材料靠大一大二攒</td>
+</tr>
+<tr>
+<td>只要绩点高就行</td>
+<td>排名只是入场券；加分项、英语、复试表现都在后面排着队</td>
+</tr>
+<tr>
+<td>挂科了但重修过了，没影响</td>
+<td>多校规定<strong>首次修读不合格</strong>不予推荐——查你校细则原文</td>
+</tr>
+<tr>
+<td>找辅导员打听「今年名额几个」</td>
+<td>名额要公示，我也是从文件里知道的；文号 + 电话才权威</td>
+</tr>
+<tr>
+<td>保研了，大四躺平</td>
+<td>毕业论文不合格、受处分、未取得学位，录取照样取消</td>
+</tr>
+<tr>
+<td>确认待录取后还能反悔去考研</td>
+<td>获推免资格后不得再报当年统考；待录取确认后志愿锁死</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>这个周末，先把规则查清</h2>
+<ol>
+<li>用 <code>推免 site:你学校.edu.cn filetype:pdf</code> 找到<strong>本校现行推免实施细则</strong>，重点看四样：排名算法、英语要求、挂科政策、加分上限；</li>
+<li>对着第二层那张五行清单给自己打钩：排名、英语、挂科、处分——哪项有硬伤，现在就写补救计划；</li>
+<li>去学院官网公示栏，看看你专业近两年的保研去向，目标院校长什么样，心里先有张图——别等到大三。</li>
+</ol>
+<hr />
+<p>保研不是玄学，是<strong>一场规则完全公开的信息战</strong>。</p>
+<p>三层规则：国家那层，一辈子不用你操心；学校那层，大一就该背下来；学院那层，每年开学去看一眼公示栏。</p>
+<p>四年，说长很长，说短就是四句话：大一别挂科，大二攒材料，大三跑流程，大四走系统。</p>
+<p>规则都写在文件里了，就看你读不读。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li><a href="https://yz.chsi.com.cn/kyzx/zcdh/201308/20130823/497414078.html">《全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法（试行）》（教学〔2006〕14 号）</a>——中国研究生招生信息网</li>
+<li><a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/201408/t20140804_172730.html">《教育部办公厅关于进一步完善推荐优秀应届本科毕业生免试攻读研究生工作办法的通知》（教学厅〔2014〕5 号）</a>——教育部官网</li>
+<li><a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202509/t20250918_1413836.html">《2026 年全国硕士研究生招生工作管理规定》（教学〔2025〕2 号）</a>——教育部官网</li>
+<li>教育部办公厅关于对新增推免资格高校予以备案的通知（教学厅函〔2025〕20 号）——<a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202509/t20250905_1412025.html">教育部官网原文</a></li>
+<li>研招网「推免服务系统」（<a href="https://yz.chsi.com.cn/tm/">yz.chsi.com.cn/tm</a>）——系统时间以当年官方通知为准</li>
+<li>各高校推免实施细则公开文件（2026 届样本，用于归纳第二层共性）：<a href="https://www.coe.pku.edu.cn/undergraduates/notice/13664.html">北京大学关于推荐 2026 届优秀本科毕业生免试攻读研究生的办法（校本部）</a>、<a href="https://admission.pku.edu.cn/docs/20250901134327320368.pdf?CSRFT=I8AV-LEJG-TV71-MGUK-5HIU-DA2C-MWQQ-LU5X">北京大学 2026 年接收推荐免试研究生办法（校本部）</a></li>
+<li>工程硕博士培养改革专项与「国优计划」专项简章：<a href="https://yz.ustc.edu.cn/article/2796/202?num=-1">中国科学技术大学 2026 年工程硕博士培养改革专项推免生预选拔招生简章</a>、<a href="https://gs.whu.edu.cn/info/1062/105171.htm">武汉大学 2026 年接收优秀应届本科毕业生免试攻读研究生公告</a></li>
+<li>核验日期：2027-01-01；推免政策逐年更新，各校差异大，请以你校本科生院（教务处）当年文件为准，发现出入欢迎提 Issue</li>
+<li>涉及本校规则的一律以本校最新文件为准。</li>
+<li>发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）</li>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成这篇的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-12.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="10-考完就忘这门课给你留下了什么.html">📖 考完就忘，这门课给你留下了什么？</a><a href="08-大一就聊找工作是不是想太早了.html">💼 大一就聊找工作，是不是想太早了？</a></div>
+</div>
+<div class="footer"><div class="wrap">
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="06-AI都能搜了还学信息检索吗.html">← AI 都能帮我搜了，我还学什么信息检索？</a> ｜ <a class="navline-a" href="08-大一就聊找工作是不是想太早了.html">大一就聊找工作，是不是想太早了？ →</a></p></div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
+<script>
+var STEMS=["00-代序", "02-大学第一课-重新认识自己", "03-我不喜欢我的专业", "04-住在一个屋檐下", "09-大学要不要谈恋爱", "10-考完就忘这门课给你留下了什么", "11-别再问老师在你吗", "15-心理咨询不影响评优评先但硬扛影响一切", "05-大学生活本质是一次精力管理", "01-入党", "06-AI都能搜了还学信息检索吗", "07-想保研从推免倒推校园规划", "08-大一就聊找工作是不是想太早了", "12-这份手册建议你在出事前翻一次", "13-挂科了我是不是完了", "14-该拿的资助大大方方拿", "16-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}
+
+(function(){var s=localStorage.getItem('theme')||'auto';apply(s);
+window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
+var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};
+function apply(v){var dark=v==='dark'||(v==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+document.getElementById('tbtn').textContent=v==='auto'?'🌓':(v==='dark'?'🌙':'☀️');}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if((localStorage.getItem('theme')||'auto')==='auto')apply('auto');});
+window.markRead=function(id){var r=JSON.parse(localStorage.getItem('readIds')||'[]');if(r.indexOf(id)<0){r.push(id);localStorage.setItem('readIds',JSON.stringify(r));}};
+window.addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+document.getElementById('bar').style.width=p+'%';});
+window.markRead("07-想保研从推免倒推校园规划");
+})();
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 12',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="规则都是公开的";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="我不喜欢我的专业">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
+<title>我不喜欢我的专业 · 成长手册</title><style>
+:root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
+--card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
+[data-theme=dark]{--paper:#0F172A;--ink:#E2E8F0;--amber:#FBBF24;--amber-d:#D97706;--line:#334155;
+--card:#1E293B;--muted:#94A3B8;--note:#3B3119;--ok:#12321F;--warn:#3B1D1D;--tape:rgba(244,208,111,.35)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--amber-d)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:99}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:var(--paper);z-index:20}
+.logo{font-family:"Noto Serif SC","SimSun",serif;font-weight:700;font-size:19px;flex-shrink:0}
+.spacer{flex:1}
+.btn{display:inline-block;background:var(--amber);color:#0B1220;padding:8px 14px;border-radius:2px;
+font-weight:700;font-size:14.5px;border:none;cursor:pointer}
+.btn:hover{background:var(--amber-d);color:#fff}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-family:"Noto Serif SC","SimSun",serif;font-size:32px;line-height:1.35;margin:30px 0 4px}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:46px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:28px 0 10px;font-weight:700}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:36px;padding-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 20px 56px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber-d)}
+[data-theme=dark] .footer .hot{color:var(--amber)}
+.navline{font-size:14.5px;margin:24px 0 2px}
+.kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
+.waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
+.wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
+padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
+.wcard.read{border-left:3px solid var(--amber)}
+.cover{position:relative;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;
+margin:-16px -16px 12px;border-radius:2px 2px 0 0;border-bottom:1px solid var(--line)}
+.c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.clabel{position:absolute;left:12px;bottom:8px;font-size:11.5px;line-height:1.2;color:var(--ink);
+background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+.wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
+.readmark{display:none;margin-top:10px;font-size:12px;color:var(--amber-d);line-height:1.4}
+.wcard.read .readmark{display:block}
+[data-theme=dark] .readmark{color:var(--amber)}
+/* 搜索结果：紧凑列表行，与首页瀑布流卡片区分 */
+.sresult{padding:14px 0;border-bottom:1px dashed var(--line)}
+.sresult:first-child{border-top:1px dashed var(--line)}
+.sresult a{font-size:17px;font-weight:700;font-family:"Noto Serif SC","SimSun",serif}
+.sresult p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.sresult .sdate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400;font-family:sans-serif}
+.sresult.direct{background:var(--note);padding:14px 16px;border:1px solid var(--line);border-radius:2px;margin:0 0 12px}
+.sresult.direct a{color:var(--amber-d)}
+.sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
+.qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
+.qchip:hover{border-color:var(--amber);color:var(--amber-d)}
+.rel{display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px}
+.rel a{flex:0 0 220px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:14.5px;border-radius:2px}
+.mode{margin:34px 0 10px;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;color:var(--amber-d)}
+[data-theme=dark] .mode{color:var(--amber)}
+.sign{border:1px solid var(--line);background:var(--card);padding:16px;margin:18px 0}
+.sign img{width:100%;max-width:360px;display:none;border:1px solid var(--line)}
+.hero{position:relative;padding-top:8px}
+.hero .tape{position:absolute;width:120px;left:38%;top:2px;transform:rotate(-3deg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
+.fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
+</style></head>
+<body data-theme=""><div id="bar"></div>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
+<div class="wrap">
+<h1>🔀 我不喜欢我的专业</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：拆开「不喜欢」的问法 + 五条路对照 + 去官网查转专业条件的步骤</div><details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>
+<hr />
+<p>“老师，我每天上课像坐牢。”</p>
+<p>这是我去年十月听到的一句话。说这话的女生坐在我对面，书包都没卸下来，开口第一句就是这个，说完自己先笑了一下，笑完眼圈红了。</p>
+<p>她说，早八的课她坐在倒数第二排，老师讲的每个字她都听懂了，连起来不知道在讲什么；下课铃一响，她整个人像被放出来；作业永远拖到截止前一晚。她说她不是懒，高中也是能坐得住的人，“可那时候我知道自己在为什么熬，现在我不知道”。</p>
+<p>临了她补了一句：“我不敢跟我爸妈说。他们肯定回我‘当初是你自己填的’，或者‘都学了，还能怎样’。”</p>
+<p>每年十一月底到第二年三月，我办公室门口这种孩子最多。新鲜劲过去了，期中成绩出来了，转专业的通知也快发了。他们坐下来，说的都是同一句话：</p>
+<ul>
+<li>“我是被调剂来的。”</li>
+<li>“是我爸选的，他说这个好就业。”</li>
+<li>“我是上了课才知道它是这样的。”</li>
+<li>“我也不是不喜欢，我就是学不会。”</li>
+</ul>
+<p>这些话底下，压着一句没问出口的：“老师，我是不是完了？”</p>
+<p>不。你没完，你只是卡住了。卡住的人有个共同点：她以为前面只有两条路——忍着，或者逃。今天我们先把“不喜欢”拆开看，再把路摊开看，你会发现路比两条多。</p>
+<hr />
+<h2>先泼一句冷水：你还不算认识它</h2>
+<p>“我不喜欢这个专业”——这话很完整，完整到它其实什么也没说。</p>
+<p>我在办公室问过很多次：“那你不喜欢它哪儿？”十个里有八个答不上来，只挤得出一句“就没意思”“就烦”。这不怪他们：十八岁的人对一个专业的了解，往往只来自三样东西——名字、上过的两三门课、网上那句“天坑”。</p>
+<p><strong>那叫不了解，不叫不喜欢。</strong></p>
+<p>先别急着下结论，也别急着填表。把“不喜欢”拆成四个更小的句子，看看究竟是哪一个。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>你嘴里的“不喜欢”</th>
+<th>具体长什么样</th>
+<th>怎么验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>不喜欢内容</strong></td>
+<td>课听不懂、没兴趣，但总有那么一两门还行</td>
+<td>十几门课里，哪一门你上课没走神？那一门里你喜欢的是哪一块？</td>
+</tr>
+<tr>
+<td><strong>不喜欢前景</strong></td>
+<td>听到“这个专业不行了”“毕业就失业”就慌</td>
+<td>去招聘网站搜一次对口岗位，去一次双选会，翻三份真实简章</td>
+</tr>
+<tr>
+<td><strong>不喜欢老师</strong></td>
+<td>某个老师讲课的样子让你坐不住</td>
+<td>这门课换个人教你还会不会烦？为这个转专业，是拿大炮打蚊子</td>
+</tr>
+<tr>
+<td><strong>只是听说不好</strong></td>
+<td>宿舍里三个人说没前途，你也觉得没前途</td>
+<td>说不出三条具体的“我不喜欢它什么”，那就是还没了解</td>
+</tr>
+</tbody>
+</table></div>
+<p>拆开来看，这四种的分量完全不一样。前两种要当成正事去查，后两种，先别急着拿来当转专业的理由。</p>
+<p><strong>不喜欢内容，是方向问题。</strong> 十几门课里总有你听得进去的；有人说不喜欢会计，其实是讨厌背准则，喜欢的是做分析。怕的是你把“不喜欢一门课”说成了“不喜欢全部”。</p>
+<p><strong>不喜欢前景，多半是信息问题。</strong> “这个专业不行了”这话你从哪儿听来的？说的人是在这行里干活的，还是在网上刷到的？我的建议很土：去招聘网站搜一次对口岗位，去一次双选会翻三份真实简章，再找个大三以上、真在本专业实习过的学长，问一句“你每天到底在干什么”。判断可以有情绪，但别建立在别人的情绪上。</p>
+<p><strong>听说不好，最轻，也最容易传染。</strong> 它像感冒，宿舍里一个人打喷嚏，四个人一起擤鼻涕。</p>
+<p>我还常让来咨询的学生当场做一个练习，你也可以现在做：拿一张纸，写三行。</p>
+<ul>
+<li>这个专业里，最让我难受的一个具体瞬间是什么？（别写“没意思”，要具体到某一节课、某一次作业）</li>
+<li>如果明天就再也不用上这个专业的课，我最想逃开的是哪一门、哪件事？</li>
+<li>撇开专业不谈，过去一年里，我做哪件事的时候忘了看时间？</li>
+</ul>
+<p>三行都写得出具体的东西，你的“不喜欢”就值得认真对待；一行都写不出，那它现在还不如一场情绪。</p>
+<p>还有一种情况要单独拎出来：如果你最近不只是“不喜欢上课”，而是长期吃不下、睡不着、什么都不想干——那不是选专业的问题，先去学校心理咨询中心，或者直接来找我。</p>
+<hr />
+<h2>不喜欢是真的，但别让它替你做决定</h2>
+<p>我先站你这边：<strong>你不喜欢，是真的。</strong></p>
+<p>那些课上你熬过的每一分钟都作数，别人在卷、你在撑的那种难受也作数。我不会跟你说“学着学着就喜欢了”，那是骗人的。</p>
+<p>但我请你把两件事分开：一件是“我不喜欢”，另一件是“所以我该怎么办”。</p>
+<p>前者是感受，不需要理由；后者是决定，需要信息、需要代价、需要时间表。你现在的问题，是把这两件事搅在了一起——<strong>用一个情绪，替你把后面所有的决定都做了。</strong></p>
+<p>我见过太多这样的孩子：发现不喜欢，从此课不上了、题不做了、社团也不去了，窝在宿舍刷手机。一年以后，他不仅不喜欢那个专业，连自己也不喜欢了。他以为在反抗，其实只是在往下掉。</p>
+<p>所以这一节就一句话：<strong>不喜欢是真的，但别让它替你做决定。</strong> 让它退一步，坐到你对面，变成一个能讨论的问题：“我到底不喜欢哪一样？知道了，我能做什么？”</p>
+<hr />
+<h2>路不止两条：五条路摊开看</h2>
+<p>来问我的学生，几乎都只带着两个选项：转，或者忍。实际上至少有五条。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>路</th>
+<th>适合谁</th>
+<th>要付出什么</th>
+<th>什么时候动手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>转专业</strong></td>
+<td>确认了是方向问题，愿意为它拼成绩的人</td>
+<td>绩点门槛、考核、补修课程，可能降级或延毕（以学校规定为准）</td>
+<td>大一就要查通知，条件多半看大一成绩</td>
+</tr>
+<tr>
+<td><strong>辅修 / 双学位</strong></td>
+<td>喜欢另一个方向，又不想放下本专业的人</td>
+<td>周末和假期被占掉，可能有额外学费，要看学校开不开</td>
+<td>按教务通知，一般大一下到大二报名</td>
+</tr>
+<tr>
+<td><strong>旁听 / 自学</strong></td>
+<td>只对某一块内容感兴趣的人</td>
+<td>孤独，容易半途而废，得自己给自己找反馈</td>
+<td>现在就可以</td>
+</tr>
+<tr>
+<td><strong>跨考</strong></td>
+<td>本科改不了方向，想读研时再换的人</td>
+<td>要自学一门专业课，还要跟本来就是那个专业的人竞争</td>
+<td>大二下定方向，去查目标院校招生简章</td>
+</tr>
+<tr>
+<td><strong>先把手上事做好再说</strong></td>
+<td>想不清楚、或暂时条件不够的人</td>
+<td>要忍，但保住了绩点和退路</td>
+<td>现在</td>
+</tr>
+</tbody>
+</table></div>
+<h3>转专业：教你怎么查，不替你背条件</h3>
+<p>第一件事，先解决一个多数人会卡住的坑——<strong>你可能连它的官方名字都搜不到。</strong></p>
+<ul>
+<li><strong>部门名字不一样</strong>：有的叫教务处，越来越多的学校重组为<strong>本科生院</strong>（华东师范大学 2025 年就撤销了教务处），还有的叫教务部；</li>
+<li><strong>事项名字不一样</strong>：有的叫转专业，有的叫<strong>专业调整</strong>、<strong>转学院</strong>、<strong>自主选择专业</strong>——武汉大学现行文件就叫《转学院、大类分流和专业调整管理办法》，云南大学管这叫「自主选择专业」；</li>
+<li><strong>文件在哪</strong>：本科生院（教务处）官网的「学籍管理」「规章制度」栏目，《转专业管理办法》《工作通知》都在那。</li>
+</ul>
+<p>搜不到就换词轮着试：转专业、专业调整、学籍。再不行，按五件套问教务（见<a href="11-别再问老师在你吗.html">《别再问「老师，在吗」》</a>）。</p>
+<p>查到文件，看四样：</p>
+<ul>
+<li><strong>时间</strong>：窗口期各校差异极大。上海交大大一、大二、大三均可申请；武汉大学把大类分流延长到了大三下；多数学校集中在大一末、大二末，一年一到两次——<strong>错过窗口，等一年</strong>。</li>
+<li><strong>条件</strong>：正在快速放宽。上海交大 2024 年起转出「零门槛」，不限学分排名和挂科门数；武汉大学 2024 级起院内专业自由选、转出学院不受限制；北京大学 2017 年起就取消了院系转出审核。但<strong>转入端仍然要考核</strong>——浙江大学管理学院 2025 年细则就要求前置课程和绩点。</li>
+<li><strong>名额</strong>：有的学校给保护性下限（云南大学要求接收计划原则上不低于本专业年级人数的 10%），有的按学院资源核定。</li>
+<li><strong>限制</strong>：特殊类型招生（艺术、体育、专项计划等）多数不可转；处分未解除的多数不可转。这些是硬条款，绕不过去。</li>
+</ul>
+<p>趋势一句话：<strong>转出的门越来越开，转入的门要凭本事进。</strong> 所以「想转就先保绩点」这句硬话，放在哪所学校都成立。</p>
+<p>最可惜的情况，是嘴上想转、手上不做准备——用「我讨厌这个专业」给一学期的不及格找理由，等到报名那天，绩点条件第一条就把人挡在门外。</p>
+<p>我也泼一点冷水：<strong>转专业不是解药。</strong> 有人转完还是不喜欢，因为他不喜欢的其实是「要学的东西都挺难」。</p>
+<p>还有一句更重要的：<strong>转与不转，准备动作不冲突。</strong> 查通知、保绩点、去别的学院旁听一门课——转的人要做，不转的人做了也不亏。别让「要不要转」悬在头顶当焦虑，把它拆成「这学期先把绩点拿住」这一个动作。转专业获批后的学籍变动手续（降级、补修、年限顺延），属学籍管理范畴，见<a href="16-休学这一年会影响找工作吗.html">《休学这一年，会影响找工作吗？》</a>。</p>
+<h3>辅修、双学位：留一条副线</h3>
+<p>学校开了辅修或双学位的，去教务通知里看一眼：开哪些方向、要不要额外交费、是不是周末上课、修完拿什么。它不逼你一刀两断——本专业的底子还在，同时手上有另一条线的课和作品，适合“我不确定要不要走，但确实想碰一碰”的人。</p>
+<h3>旁听、自学：最便宜的一次验证</h3>
+<p>教务系统里能查到全校的课表。挑一门别的学院的课，先问老师一句能不能旁听（问一句是礼貌），然后去听。自学也有的是地方：图书馆的电子书和数据库、国内大学开的慕课平台（比如中国大学 MOOC）、B 站上成体系的公开课。挑一门，别贪多，学完一小段，做个小东西出来。</p>
+<p>它的意义是：不押上前途，先试一次“我是不是真的喜欢这个”。</p>
+<h3>跨考：别把它当逃生通道</h3>
+<p>跨专业考研是条正经路，难点在于你既要本专业不挂科，又要自学一门新课，还得跟本来就是那个专业的人同场竞争。先查目标院校的招生简章，看它接不接受跨考、有没有附加要求，以官方公布为准，查清楚了再谈要不要。</p>
+<h3>先把手上的事做好：这不是鸡汤，是策略</h3>
+<p>大学里几乎所有转向——转专业、辅修、跨考、找工作——都要用上同一样东西：你前两年攒下的成绩和评价。这几年的成绩和评价若完全不管，几道门会同时变窄。</p>
+<p>所以哪怕今天还没想清楚，也请把人坐在教室里、把作业交了、把绩点拿住。留一条退路，是成年人最基本的体面。</p>
+<hr />
+<h2>我带的那个学生，后来怎样了</h2>
+<p>小陈（化名）是我带过的一个男生，被调剂到一个他填志愿时都没填过的专业。大一下开学他来找我，开口就是：“老师，我能不能转专业？我每天上课跟上刑一样。”</p>
+<p>我让他先别填表，先做三件事：记两周的“难受日志”，每门课下课后打 1 到 5 分，写一句为什么；找三个本专业的人聊——一个大三的、一个在读研的、一个刚工作两年的；去本科生院（教务处）网站把转专业通知的原文读一遍。</p>
+<p>两周后他回来了。日志写得很清楚：纯背条款的课，几乎天天 1 分；要自己做数据、做分析的那门课，3 分、4 分都有。他跟我说：“老师，我好像不是讨厌这个专业，我是讨厌背。”</p>
+<p>后来他还是报了转专业，绩点差了一点，没转成。他没消沉，去修了学校另一个方向的课，自己跟着网课补了数据分析，大二暑假找了份实习，毕业时去了一个他挺喜欢的岗位。</p>
+<p>毕业前他跟我说了一句话，我一直记着：“我大一那会儿天天想转专业，其实不是想好了要去哪儿，就是想跑。后来我知道我不喜欢的是什么了，路反而好选了。”</p>
+<hr />
+<h2>这周先查这几样</h2>
+<ol>
+<li><strong>打开本科生院（教务处）网站，搜“转专业”“专业调整”。</strong> 把最近一次通知存下来，读四行：时间、条件、名额、限制。不确定的东西一旦变成条款，就没那么吓人了。</li>
+<li><strong>今晚拿张纸，做那个三行练习。</strong> 写具体的事，别写形容词。</li>
+<li><strong>这周约一个人聊。</strong> 别问“这专业好不好”，问“你每天在干什么”“你当时喜欢它吗”“你后悔吗”。</li>
+<li><strong>给自己定一个期限。</strong> 大一末或大二上，到点就决定：转、辅修、跨考、还是留下。别在“我到底喜不喜欢”里泡三年——三年后你会发现，不只是不喜欢，别的选项也过期了。</li>
+</ol>
+<hr />
+<h2>如果你是被父母选的</h2>
+<p>别急着跟他们吵“我不喜欢”。你吵不赢——你只说了感受，他们听到的全是风险。</p>
+<p>换个谈法，带三样东西坐到他们面前：本科生院（教务处）的通知原文、你自己记的两周日志、一个具体的替代方案（转、辅修、跨考，还是先把本专业读好再找出路）。</p>
+<p>父母反对的，往往不是“你不喜欢”，是“你说不出接下来要干什么”。你说得出来，他们至少会听一半。</p>
+<hr />
+<p>我不劝你一定要转，也不劝你忍着。这两句话都太省事，而省事的话帮不了你。</p>
+<p>我只想说：不喜欢是真的，别硬按下去，按久了会变成对自己的怀疑。但也别把它当成判决书——它最多是一个提问，提醒你去查一次通知、找一个人聊、试一次。</p>
+<p>小陈后来说，他当初想跑的，其实不是那个专业，是那个学期里什么都不会的自己。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>985 高校转专业公开文件样本（按最新公开版本核对，供查政策时对照）：</li>
+<li>武汉大学：<a href="https://uc.whu.edu.cn/info/1646/17944.htm">《普通本科生转学院管理办法（试行）》与《大类分流和专业调整管理办法（试行）》发布说明</a>（本科生院，2024 级起实施，院内专业自由选、转出学院不受限）</li>
+<li>云南大学：<a href="https://jwc.ynu.edu.cn/info/1013/3916.htm">关于 2025 年春季学期本科学生自主选择专业工作的通知</a>（含「接收计划数原则上不低于本专业当前年级学生人数的 10%」条款）</li>
+<li>上海交通大学：<a href="https://news.sjtu.edu.cn/mtjj/20240610/198667.html">交大「零门槛」申请转专业的启示</a>与<a href="https://news.sjtu.edu.cn/mtjj/20240605/198535.html">2024 本科招生政策发布</a>（2024 年起不限制学分排名与挂科门数）</li>
+<li>浙江大学管理学院：<a href="http://www.som.zju.edu.cn/2025/0711/c63501a3069214/page.htm">本科生转专业实施细则（试行）</a>（2025-07，转入端前置课程与绩点要求样本）</li>
+<li>文中小陈为化名，情境由历年学生工作见闻合成，不指向任何具体个人。（细节已做模糊处理）</li>
+<li>转专业、辅修、双学位、跨考的时间、条件、名额与限制，各校规定不同、可能逐年调整，<strong>一律以本校本科生院（教务处）、学院当年发布的正式通知，以及目标院校招生简章为准</strong>。</li>
+<li>如果你长期情绪低落、影响睡眠与生活，请及时联系学校心理咨询中心或辅导员。</li>
+<li>核验日期：2027-01-01；涉及本校规则的一律以本校最新文件为准。</li>
+<li>发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）</li>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成这篇的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-03.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="07-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a><a href="16-休学这一年会影响找工作吗.html">⏸️ 休学这一年，会影响找工作吗？</a></div>
+</div>
+<div class="footer"><div class="wrap">
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="02-大学第一课-重新认识自己.html">← 大学第一课：重新认识自己</a> ｜ <a class="navline-a" href="04-住在一个屋檐下.html">住在一个屋檐下 →</a></p></div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
+<script>
+var STEMS=["00-代序", "02-大学第一课-重新认识自己", "03-我不喜欢我的专业", "04-住在一个屋檐下", "09-大学要不要谈恋爱", "10-考完就忘这门课给你留下了什么", "11-别再问老师在你吗", "15-心理咨询不影响评优评先但硬扛影响一切", "05-大学生活本质是一次精力管理", "01-入党", "06-AI都能搜了还学信息检索吗", "07-想保研从推免倒推校园规划", "08-大一就聊找工作是不是想太早了", "12-这份手册建议你在出事前翻一次", "13-挂科了我是不是完了", "14-该拿的资助大大方方拿", "16-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}
+
+(function(){var s=localStorage.getItem('theme')||'auto';apply(s);
+window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
+var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};
+function apply(v){var dark=v==='dark'||(v==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+document.getElementById('tbtn').textContent=v==='auto'?'🌓':(v==='dark'?'🌙':'☀️');}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if((localStorage.getItem('theme')||'auto')==='auto')apply('auto');});
+window.markRead=function(id){var r=JSON.parse(localStorage.getItem('readIds')||'[]');if(r.indexOf(id)<0){r.push(id);localStorage.setItem('readIds',JSON.stringify(r));}};
+window.addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+document.getElementById('bar').style.width=p+'%';});
+window.markRead("03-我不喜欢我的专业");
+})();
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 03',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="不喜欢是真的，但别让它替你做决定";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
