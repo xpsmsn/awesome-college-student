@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_site.py — 把 handbook/ 的 30 篇 Markdown 一键渲染成静态网站（输出到 docs/）
-技术栈：Python 3 + markdown 库；零后端、零外链依赖；GitHub Pages 直接可用。
+build_site.py — 把 handbook/ 的 30 篇 Markdown 渲染成面向大学生的静态站（输出 docs/）
+设计系统：校园编辑部印刷小册子 × 手账贴纸 × 小红书式瀑布流（三专家定稿）
 用法：python scripts/build_site.py
 """
-import os, re, json, shutil, html
+import os, re, json, shutil, html, hashlib
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HB = os.path.join(ROOT, "handbook")
 OUT = os.path.join(ROOT, "docs")
 
-# 阅读顺序（与 README 一致）
 ORDER = ["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢我的专业", "13-住在一个屋檐下",
          "18-大学要不要谈恋爱", "19-考完就忘这门课给你留下了什么", "20-别再问老师在你吗",
          "24-心理咨询不影响评优评先但硬扛影响一切", "14-大学生活本质是一次精力管理", "10-入党",
@@ -24,88 +23,195 @@ ORDER = ["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢�
          "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目",
          "AI-08-用AI找工作", "AI-10-你的第一个项目"]
 
-GROUPS = [("人际 · 心态", ["11-大学第一课-重新认识自己", "13-住在一个屋檐下", "18-大学要不要谈恋爱",
-                            "20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切"]),
-          ("学业 · 路径", ["12-我不喜欢我的专业", "14-大学生活本质是一次精力管理",
-                            "19-考完就忘这门课给你留下了什么", "22-挂科了我是不是完了",
-                            "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了",
-                            "10-入党", "15-AI都能搜了还学信息检索吗"]),
-          ("制度 · 事务", ["21-这份手册建议你在出事前翻一次", "23-该拿的资助大大方方拿",
-                            "25-休学这一年会影响找工作吗"])]
-AI_MODES = [("模式一 · 起点", ["AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药"]),
-            ("模式二 · 提问", ["AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI",
-                                "AI-12-看不进去书让AI提问你"]),
-            ("模式三 · 边界", ["AI-09-边界"]),
-            ("模式四 · 场景协同", ["AI-05-用AI学一门课", "AI-06-用AI写论文作业",
-                                     "AI-07-用AI做竞赛项目", "AI-08-用AI找工作"]),
-            ("模式五 · 造工具与沉淀", ["AI-10-你的第一个项目"])]
-DIAN3 = ["21-这份手册建议你在出事前翻一次", "23-该拿的资助大大方方拿", "25-休学这一年会影响找工作吗"]
+EMOJI = {"00-代序": "🧭", "11-大学第一课-重新认识自己": "🪞", "12-我不喜欢我的专业": "🔀",
+         "13-住在一个屋檐下": "🏠", "14-大学生活本质是一次精力管理": "⚖️", "10-入党": "✒️",
+         "15-AI都能搜了还学信息检索吗": "🔍", "16-想保研从推免倒推校园规划": "🎓",
+         "17-大一就聊找工作是不是想太早了": "💼", "18-大学要不要谈恋爱": "💘",
+         "19-考完就忘这门课给你留下了什么": "📖", "20-别再问老师在你吗": "🙋",
+         "21-这份手册建议你在出事前翻一次": "📋", "22-挂科了我是不是完了": "📉",
+         "23-该拿的资助大大方方拿": "🧧", "24-心理咨询不影响评优评先但硬扛影响一切": "☔",
+         "25-休学这一年会影响找工作吗": "⏸️", "AI-00-先摸底": "🧪", "AI-01-先立心": "🧱",
+         "AI-02-什么是AI": "👥", "AI-03-领弹药": "🎁", "AI-04-为什么别人AI做得好": "🎯",
+         "AI-05-用AI学一门课": "📚", "AI-06-用AI写论文作业": "📝", "AI-07-用AI做竞赛项目": "🏆",
+         "AI-08-用AI找工作": "💼", "AI-09-边界": "🚧", "AI-10-你的第一个项目": "🛠️",
+         "AI-11-收藏了100条提示词还是用不好AI": "💬", "AI-12-看不进去书让AI提问你": "❓"}
+
+QUOTES = {"00-代序": "大学四年该主动抓什么，先把地图铺开",
+          "11-大学第一课-重新认识自己": "你不是变弱了，是尺子换了",
+          "12-我不喜欢我的专业": "不喜欢是真的，但别让它替你做决定",
+          "13-住在一个屋檐下": "在该开口的时候，把那句话说出来",
+          "14-大学生活本质是一次精力管理": "大学生活，本质是一次精力管理",
+          "10-入党": "写申请书不丢人，想清楚为什么写才是开始",
+          "15-AI都能搜了还学信息检索吗": "会提问、会找源头、会核实——差距只剩这些",
+          "16-想保研从推免倒推校园规划": "转出的门越来越开，转入的门要凭本事进",
+          "17-大一就聊找工作是不是想太早了": "越早看市场，纠偏的成本越低",
+          "18-大学要不要谈恋爱": "成了学相处，不成学告别，两种都不亏",
+          "19-考完就忘这门课给你留下了什么": "先兜住六成，再学剩下的四成",
+          "20-别再问老师在你吗": "不需要讨好任何人，靠谱就是你的姿态",
+          "21-这份手册建议你在出事前翻一次": "出了事的时候，手册里有你唯一的申辩机会",
+          "22-挂科了我是不是完了": "别把一次 59 分，过成四年的阴影",
+          "23-该拿的资助大大方方拿": "该拿的资助，大大方方拿",
+          "24-心理咨询不影响评优评先但硬扛影响一切": "硬扛不是坚强，求助才是本事",
+          "25-休学这一年会影响找工作吗": "学籍在，你的档期就还在",
+          "AI-00-先摸底": "地图不是考试，位置会随使用变化",
+          "AI-01-先立心": "工具一直在换，动机从来没换过",
+          "AI-02-什么是AI": "AI 是新来的同事，不是神",
+          "AI-03-领弹药": "免费额度够用，别急着充钱",
+          "AI-04-为什么别人AI做得好": "聊完之后，你手里要剩下什么",
+          "AI-05-用AI学一门课": "主动测试产生的，才是真能力",
+          "AI-06-用AI写论文作业": "用了就写清楚怎么用的",
+          "AI-07-用AI做竞赛项目": "AI 替不了你说：这个数据是我自己测的",
+          "AI-08-用AI找工作": "摆出来的每一样，都得是真的",
+          "AI-09-边界": "AI 是副驾驶，你是司机",
+          "AI-10-你的第一个项目": "反复出现的麻烦，就是你的第一个项目",
+          "AI-11-收藏了100条提示词还是用不好AI": "告诉我答案，不如给我启示",
+          "AI-12-看不进去书让AI提问你": "答不上来的那三个，就是你要学的全部"}
+
+RELATED = {"11-大学第一课-重新认识自己": ["12-我不喜欢我的专业", "19-考完就忘这门课给你留下了什么"],
+           "12-我不喜欢我的专业": ["16-想保研从推免倒推校园规划", "25-休学这一年会影响找工作吗"],
+           "13-住在一个屋檐下": ["20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切"],
+           "18-大学要不要谈恋爱": ["24-心理咨询不影响评优评先但硬扛影响一切", "13-住在一个屋檐下"],
+           "19-考完就忘这门课给你留下了什么": ["22-挂科了我是不是完了", "15-AI都能搜了还学信息检索吗"],
+           "20-别再问老师在你吗": ["21-这份手册建议你在出事前翻一次", "15-AI都能搜了还学信息检索吗"],
+           "24-心理咨询不影响评优评先但硬扛影响一切": ["25-休学这一年会影响找工作吗", "13-住在一个屋檐下"],
+           "14-大学生活本质是一次精力管理": ["16-想保研从推免倒推校园规划", "20-别再问老师在你吗"],
+           "10-入党": ["21-这份手册建议你在出事前翻一次", "20-别再问老师在你吗"],
+           "15-AI都能搜了还学信息检索吗": ["AI-04-为什么别人AI做得好", "16-想保研从推免倒推校园规划"],
+           "16-想保研从推免倒推校园规划": ["19-考完就忘这门课给你留下了什么", "17-大一就聊找工作是不是想太早了"],
+           "17-大一就聊找工作是不是想太早了": ["23-该拿的资助大大方方拿", "20-别再问老师在你吗"],
+           "21-这份手册建议你在出事前翻一次": ["25-休学这一年会影响找工作吗", "24-心理咨询不影响评优评先但硬扛影响一切"],
+           "22-挂科了我是不是完了": ["23-该拿的资助大大方方拿", "16-想保研从推免倒推校园规划"],
+           "23-该拿的资助大大方方拿": ["21-这份手册建议你在出事前翻一次", "17-大一就聊找工作是不是想太早了"],
+           "24-心理咨询不影响评优评先但硬扛影响一切": ["25-休学这一年会影响找工作吗", "13-住在一个屋檐下"],
+           "25-休学这一年会影响找工作吗": ["24-心理咨询不影响评优评先但硬扛影响一切", "16-想保研从推免倒推校园规划"],
+           "AI-00-先摸底": ["AI-04-为什么别人AI做得好", "AI-10-你的第一个项目"],
+           "AI-04-为什么别人AI做得好": ["AI-12-看不进去书让AI提问你", "AI-05-用AI学一门课"],
+           "AI-11-收藏了100条提示词还是用不好AI": ["AI-04-为什么别人AI做得好", "AI-12-看不进去书让AI提问你"],
+           "AI-12-看不进去书让AI提问你": ["AI-04-为什么别人AI做得好", "AI-05-用AI学一门课"],
+           "AI-09-边界": ["AI-05-用AI学一门课", "AI-06-用AI写论文作业"]}
+
+SITUATIONS = [
+    (["室友", "阴阳", "内耗", "宿舍矛盾"], "13-住在一个屋檐下"),
+    (["挂科", "重修", "补考", "绩点崩"], "22-挂科了我是不是完了"),
+    (["emo", "抑郁", "焦虑", "失眠", "撑不下去", "心理", "空"], "24-心理咨询不影响评优评先但硬扛影响一切"),
+    (["休学", "延毕", "退学", "学籍", "留级"], "25-休学这一年会影响找工作吗"),
+    (["资助", "助学金", "贷款", "穷", "贫困", "钱不够"], "23-该拿的资助大大方方拿"),
+    (["保研", "推免", "读研"], "16-想保研从推免倒推校园规划"),
+    (["求职", "实习", "秋招", "简历", "面试", "找工作"], "17-大一就聊找工作是不是想太早了"),
+    (["恋爱", "表白", "分手", "脱单"], "18-大学要不要谈恋爱"),
+    (["转专业", "不喜欢专业"], "12-我不喜欢我的专业"),
+    (["入党", "党员"], "10-入党"),
+    (["班委", "学生会"], "14-大学生活本质是一次精力管理"),
+    (["提问", "在吗", "没人理", "问问题"], "20-别再问老师在你吗"),
+    (["信息差", "搜不到", "资料"], "15-AI都能搜了还学信息检索吗"),
+    (["处分", "申诉", "手册"], "21-这份手册建议你在出事前翻一次"),
+    (["学 AI", "AI 入门", "提示词"], "AI-12-看不进去书让AI提问你"),
+]
+
+GROUPS = [("人际 · 心态", "🫂", ["11-大学第一课-重新认识自己", "13-住在一个屋檐下",
+                                  "18-大学要不要谈恋爱", "20-别再问老师在你吗",
+                                  "24-心理咨询不影响评优评先但硬扛影响一切"]),
+          ("学业 · 路径", "📚", ["12-我不喜欢我的专业", "14-大学生活本质是一次精力管理",
+                                  "19-考完就忘这门课给你留下了什么", "22-挂科了我是不是完了",
+                                  "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了",
+                                  "10-入党", "15-AI都能搜了还学信息检索吗"]),
+          ("制度 · 事务", "📋", ["21-这份手册建议你在出事前翻一次", "23-该拿的资助大大方方拿",
+                                  "25-休学这一年会影响找工作吗"])]
+AI_MODES = [("模式一 · 起点", "🌱", ["AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药"]),
+            ("模式二 · 提问", "💬", ["AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI",
+                                      "AI-12-看不进去书让AI提问你"]),
+            ("模式三 · 边界", "🚧", ["AI-09-边界"]),
+            ("模式四 · 场景协同", "🎬", ["AI-05-用AI学一门课", "AI-06-用AI写论文作业",
+                                          "AI-07-用AI做竞赛项目", "AI-08-用AI找工作"]),
+            ("模式五 · 造工具与沉淀", "🛠️", ["AI-10-你的第一个项目"])]
 
 CSS = """
-:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
-[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
-a:hover{background:var(--amber);color:#0B1220}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
-.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
-.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
-.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
-.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
-h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
-h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
-h3{font-size:19px;margin:30px 0 10px}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+:root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
+--card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
+[data-theme=dark]{--paper:#0F172A;--ink:#E2E8F0;--amber:#FBBF24;--amber-d:#D97706;--line:#334155;
+--card:#1E293B;--muted:#94A3B8;--note:#3B3119;--ok:#12321F;--warn:#3B1D1D;--tape:rgba(244,208,111,.35)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--amber-d)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:99}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:var(--paper);z-index:20}
+.logo{font-family:"Noto Serif SC","SimSun",serif;font-weight:700;font-size:19px;flex-shrink:0}
+.spacer{flex:1}
+.btn{display:inline-block;background:var(--amber);color:#0B1220;padding:8px 14px;border-radius:2px;
+font-weight:700;font-size:14.5px;border:none;cursor:pointer}
+.btn:hover{background:var(--amber-d);color:#fff}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-family:"Noto Serif SC","SimSun",serif;font-size:32px;line-height:1.35;margin:30px 0 4px}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:46px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:28px 0 10px;font-weight:700}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
 .badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
 .tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
-.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
 th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
-code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px}
 pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
 blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
 blockquote em{color:var(--ink)}
-.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
-.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
-.footer .hot{color:var(--amber)}
-.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
-.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
-.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
-.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
-.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
-.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
-.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:36px;padding-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 20px 56px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber-d)}
+[data-theme=dark] .footer .hot{color:var(--amber)}
+.navline{font-size:14.5px;margin:24px 0 2px}
+.kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
+.wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
+padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
+.cover{height:52px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:-16px -16px 10px;border-radius:2px 2px 0 0}
+.c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
+.readmark{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--muted)}
+.sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
+.qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
+.qchip:hover{border-color:var(--amber);color:var(--amber-d)}
+.rel{display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px}
+.rel a{flex:0 0 220px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:14.5px;border-radius:2px}
+.mode{margin:34px 0 10px;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;color:var(--amber-d)}
+[data-theme=dark] .mode{color:var(--amber)}
+.sign{border:1px solid var(--line);background:var(--card);padding:16px;margin:18px 0}
+.sign img{width:100%;max-width:360px;display:none;border:1px solid var(--line)}
+.hero{position:relative;padding-top:8px}
+.hero .tape{position:absolute;width:120px;left:38%;top:2px;transform:rotate(-3deg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+.fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 """
 
 
 def strip_nav(text):
-    lines = text.split("\n")
-    out = [ln for ln in lines if not ln.startswith("[← 上一篇")]
-    return "\n".join(out)
+    return "\n".join(ln for ln in text.split("\n") if not ln.startswith("[← 上一篇"))
 
 
 def parse_article(path):
-    raw = open(path, encoding="utf-8").read()
-    raw = strip_nav(raw)
+    raw = strip_nav(open(path, encoding="utf-8").read())
     lines = raw.split("\n")
     title = lines[0].lstrip("# ").strip()
     rest = "\n".join(lines[1:])
-    # 头部引用块（> 开头）抽出为 TL;DR 与 meta
     m = re.search(r"^>\s*(Awesome[^\n]*)\n((?:^>[^\n]*\n?)*)", rest, re.M)
-    tldr, meta_date = "", ""
+    tldr, date = "", ""
     if m:
         block = m.group(0)
         rest = rest.replace(block, "", 1)
         dm = re.search(r"最近核验：(\d{4}-\d{2}-\d{2})", block)
-        if dm:
-            meta_date = dm.group(1)
+        date = dm.group(1) if dm else ""
         lm = re.search(r"读完你能拿走：([^\n]*)", block)
-        if lm:
-            tldr = lm.group(1).strip()
-    # 正文内首段引用块（ Awesome 行之外的 > 块）保留
+        tldr = lm.group(1).strip() if lm else ""
     body = markdown.markdown(rest, extensions=["tables", "fenced_code"])
-    return title, meta_date, tldr, body, raw
+    return title, date, tldr, body
 
 
 def clean_text(md_text):
@@ -119,111 +225,165 @@ def read_file(stem):
     return open(os.path.join(HB, stem + ".md"), encoding="utf-8").read()
 
 
-def page_html(title, content, rel="", date="", prev=None, next=None, extra_head=""):
-    nav_prev = f'<a class="navline-a" href="{rel}articles/{prev}.html">← 上一篇：{TITLES[prev]}</a>' if prev else ""
-    nav_next = f'<a class="navline-a" href="{rel}articles/{next}.html">下一篇：{TITLES[next]} →</a>' if next else ""
-    sep = " ｜ " if prev and next else ""
-    navline = f'<p class="navline">{nav_prev}{sep}{nav_next}</p>' if (prev or next) else ""
-    hot = ('<span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span>')
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · Awesome College Student</title>
-<style>{CSS}</style>{extra_head}</head>
-<body data-theme="">
-<div class="topbar"><a class="logo" href="{rel}index.html">成长手册</a>
-<form action="{rel}search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
-<button onclick="t()">◐</button></div>
-<div class="wrap"><h1>{html.escape(title)}</h1>
-<p class="meta"><span class="badge">核验 {date or "见文内"}</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
-{content}
-<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
-</div>
-<div class="footer"><div class="wrap"><p>{hot} ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
-{navline}</div></div>
-<script>
-function t(){{var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}}
-(function(){{var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);}})();
-</script>
-</body></html>"""
-
-
-TITLES = {}
-DATES = {}
-TLDRS = {}
-BODIES = {}
-
+TITLES, DATES, TLDRS, BODIES, HASH = {}, {}, {}, {}, {}
 for stem in ORDER:
-    title, date, tldr, body, raw = parse_article(os.path.join(HB, stem + ".md"))
-    TITLES[stem], DATES[stem], TLDRS[stem], BODIES[stem] = title, date, tldr, body
+    t, d, tl, b = parse_article(os.path.join(HB, stem + ".md"))
+    TITLES[stem], DATES[stem], TLDRS[stem], BODIES[stem] = t, d, tl, b
+    HASH[stem] = int(hashlib.md5(stem.encode()).hexdigest(), 16)
 
-# —— 文章页 ——
 os.makedirs(os.path.join(OUT, "articles"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-idx = ORDER.index
+for a in ["banner.svg", "overview.svg"]:
+    shutil.copy(os.path.join(ROOT, "assets", a), os.path.join(OUT, "assets", a))
+
+TAPE = ('<svg class="tape" viewBox="0 0 120 28"><rect width="120" height="28" fill="rgba(244,208,111,.65)"'
+        ' transform="rotate(-2 60 14)"/></svg>')
+ARROW = ('<svg viewBox="0 0 60 40" width="46"><path d="M6 8 C 24 2, 40 14, 50 30" stroke="#F59E0B" '
+         'stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M42 26 L50 30 L44 36" '
+         'stroke="#F59E0B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>')
+NOTE = ('<svg viewBox="0 0 60 60" width="52"><rect x="4" y="4" width="52" height="52" fill="#FEF3C7" '
+        'stroke="#E7E0D3"/><path d="M4 4 L14 14 M56 4 L46 14 M4 56 L14 46" stroke="#FDE68A" stroke-width="2"/></svg>')
+
+
+def page(title, body, rel="", date="", prev=None, nxt=None, bar=True):
+    i = ORDER.index
+    pv = f'<a class="navline-a" href="{rel}articles/{prev}.html">← {TITLES[prev]}</a>' if prev else ""
+    nx = f'<a class="navline-a" href="{rel}articles/{nxt}.html">{TITLES[nxt]} →</a>' if nxt else ""
+    sep = " ｜ " if prev and nxt else ""
+    navline = f'<p class="navline">{pv}{sep}{nx}</p>' if (prev or nxt) else ""
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<title>{html.escape(title)} · 成长手册</title><style>{CSS}</style></head>
+<body data-theme=""><div id="bar"></div>
+<div class="topbar"><a class="logo" href="{rel}index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="{rel}search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
+{body}
+<div class="footer"><div class="wrap">
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p style="font-size:13px">核验 {date or "2027-01-01"} · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+{navline}</div></div>
+<script>
+(function(){{var s=localStorage.getItem('theme')||'auto';apply(s);
+window.cycleTheme=function(){{var cur=localStorage.getItem('theme')||'auto';
+var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);}};
+function apply(v){{var dark=v==='dark'||(v==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+document.getElementById('tbtn').textContent=v==='auto'?'🌓':(v==='dark'?'🌙':'☀️');}}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){{if((localStorage.getItem('theme')||'auto')==='auto')apply('auto');}});
+window.markRead=function(id){{var r=JSON.parse(localStorage.getItem('readIds')||'[]');if(r.indexOf(id)<0){{r.push(id);localStorage.setItem('readIds',JSON.stringify(r));}}}};
+window.addEventListener('scroll',function(){{var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+document.getElementById('bar').style.width=p+'%';}});
+{f'window.markRead("{stem}");' if date else ""}
+}})();
+</script></body></html>"""
+
+
 for i, stem in enumerate(ORDER):
     prev = ORDER[i - 1] if i > 0 else None
     nxt = ORDER[i + 1] if i < len(ORDER) - 1 else None
-    tldr_card = f'<div class="tldr">读完你能拿走：{TLDRS[stem]}</div>' if TLDRS[stem] else ""
-    content = f"{tldr_card}{BODIES[stem]}"
-    html_out = page_html(TITLES[stem], content, "", DATES[stem], prev, nxt)
+    tldr = f'<div class="tldr">📌 读完你能拿走：{TLDRS[stem]}</div>' if TLDRS[stem] else ""
+    content = f"{tldr}{BODIES[stem]}"
+    q = QUOTES.get(stem, TITLES[stem])
+    no = str(ORDER.index(stem) + 1).zfill(2)
+    sign_js = (f"function makeSign(){{var c=document.createElement('canvas');c.width=1080;c.height=1440;"
+               f"var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);"
+               f"x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);"
+               f"x.fillStyle='#F1F5F9';x.font='700 54px \"Noto Serif SC\",\"SimSun\",serif';"
+               f"x.fillText('生存签 · {no}',60,170);"
+               f"x.fillStyle='#FBBF24';x.font='46px \"Noto Serif SC\",\"SimSun\",serif';"
+               f"var q={json.dumps(QUOTES.get(stem, TITLES[stem]), ensure_ascii=False)};"
+               f"var line='',lines=[],y=380;for(var ch of q){{if(x.measureText(line+ch).width>860){{lines.push(line);line=ch;}}else line+=ch;}}lines.push(line);"
+               f"lines.forEach(function(l){{x.fillText(l,60,y);y+=80;}});"
+               f"x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);"
+               f"x.fillText('核验 {DATES[stem]}',60,1380);"
+               f"var img=c.toDataURL('image/png');var im=document.getElementById('signimg');"
+               f"im.src=img;im.style.display='block';"
+               f"var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}}")
+    sign_block = (f'<div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3>'
+                  f'<p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p>'
+                  f'<img id="signimg" alt="生存签" style="display:none">'
+                  f'<p><button class="btn" onclick="makeSign()">生成我的生存签</button> '
+                  f'<a id="signdl" class="btn" style="display:none" download="生存签-{no}.png">下载图片</a></p></div>')
+    body = f"{BODIES[stem]}{sign_block}"
+    related = RELATED.get(stem, [])
+    if related:
+        cards = "".join(f'<a href="articles/{r}.html">{EMOJI.get(r, "📄")} {TITLES[r]}</a>' for r in related)
+        body += f'<h2>🧭 相关处境</h2><div class="rel">{cards}</div>'
+    html_out = page(TITLES[stem], body, "", DATES[stem], prev, nxt) + f"<script>{sign_js}</script>"
     open(os.path.join(OUT, "articles", stem + ".html"), "w", encoding="utf-8").write(html_out)
 
-# —— 静态资源 ——
-for a in ["banner.svg", "overview.svg"]:
-    src = os.path.join(ROOT, "assets", a)
-    if os.path.exists(src):
-        shutil.copy(src, os.path.join(OUT, "assets", a))
 
-# —— 首页 ——
-def group_html(name, stems):
-    cards = "".join(
-        f'<div class="card"><a href="articles/{s}.html">{TITLES[s]}</a><p>{(TLDRS[s] or " ")[:60]}</p></div>'
-        for s in stems)
-    return f'<h3 class="mode">{name}</h3><div class="grid">{cards}</div>'
+def cards_html(stems):
+    out = ""
+    for s in stems:
+        c = HASH[s] % 3
+        tape = TAPE if (HASH[s] + 1) % 3 == 0 else ""
+        mark = f'<span class="readmark" data-read="{s}">✓ 已读</span>'
+        out += (f'<div class="wcard fade">{tape}'
+                f'<div class="cover c{c}">{EMOJI.get(s, "📄")}</div>'
+                f'<h4><a href="articles/{s}.html">{TITLES[s]}</a></h4>'
+                f'<p>{(TLDRS.get(s) or "")[:46]}</p>{mark}</div>')
+    return out
 
-sections = ""
-for name, stems in GROUPS:
-    sections += group_html(name, stems)
-sections += '<h2 style="border:none;font-size:24px">要用 AI 时 · 工具箱（13 篇 · 五模式）</h2>'
-for name, stems in AI_MODES:
-    sections += group_html(name, stems)
 
-home = page_html("成长手册 · 首页", f"""
-<p class="kw"><b>三秒版</b>：挂科 ｜ 转专业 ｜ 资助 ｜ 保研 ｜ 求职 ｜ 恋爱 ｜ 宿舍 ｜ 入党 ｜ 信息检索 ｜ 出事先翻哪 —— 下面点卡片，直达。</p>
+def group_html(name, icon, stems):
+    return f'<h3 class="mode">{icon} {name}</h3><div class="waterfall">{cards_html(stems)}</div>'
+
+
+chips = "".join(f'<span class="qchip" onclick="go({json.dumps(pats[0], ensure_ascii=False)})">{pats[0]}</span>'
+                for pats, _ in SITUATIONS)
+situ_js = json.dumps([{"pats": p, "id": i} for p, i in SITUATIONS], ensure_ascii=False)
+
+modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall">{cards_html(stems)}</div>'
+                     for name, icon, stems in AI_MODES)
+
+home_body = f"""
+<div class="hero">{TAPE}<img class="imgfull" src="assets/banner.svg" alt="成长手册"></div>
+<p class="kw"><b>三秒版</b>：挂科 ｜ 转专业 ｜ 资助 ｜ 保研 ｜ 求职 ｜ 恋爱 ｜ 宿舍 ｜ 入党 ｜ 信息检索 —— 下面点卡片，直达。</p>
+<p style="font-size:15.5px;color:var(--muted)">⌨️ 或者，直接说说你的处境：</p>
+<div class="qchips">{chips}</div>
+<h2>🗺️ 项目全貌</h2>
 <img class="imgfull" src="assets/overview.svg" alt="项目全貌">
-<h2>你现在的问题是什么？</h2>
-{sections}
-<p class="kw">**还没有的题**：申诉实操 ｜ 医保报销 ｜ 校外租房与兼职 ｜ 失恋自救 ｜ 秋招冲刺 —— <a href="https://github.com/xpsmsn/awesome-college-student/issues">开个 Issue 点单</a>。</p>
-""", date="2027-01-01")
-open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(home)
+<h2>🫱 你现在的问题是什么？</h2>
+{"".join(group_html(n, i, s) for n, i, s in GROUPS)}
+<h2>🤖 要用 AI 时 · 工具箱</h2>
+<p style="font-size:15px;color:var(--muted)">五个模式，循序渐进，每个模式以一个落地案例收尾。先做 AI-00 自评定档。</p>
+{modes_html}
+<h2>🔜 点单池 · 下一批就写这些</h2>
+<p style="font-size:15.5px">申诉实操 ｜ 医保报销 ｜ 校外租房与兼职 ｜ 失恋自救 ｜ 秋招冲刺 ——
+<a href="https://github.com/xpsmsn/awesome-college-student/issues">想催更哪个，开 Issue</a>。</p>
+"""
+go_js = ("function go(k){" + situ_js + ";" +
+         "var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});" +
+         "if(s)location.href='articles/'+s.id+'.html';}")
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
+    page("成长手册 · 首页", home_body, date="2027-01-01") + "<script>" + go_js + "</script></body></html>")
 
-# —— 搜索页（内联索引，file:// 也能用）——
-entries = []
-SYN = {"挂科": ["补考", "重修", "学业预警"], "休学": ["延毕", "退学", "复学", "保留学籍"],
-       "资助": ["奖学金", "助学金", "贷款"], "恋爱": ["谈恋爱"], "找工作": ["求职", "校招", "秋招", "简历"],
-       "提问": ["求助", "沟通"], "心理": ["心理咨询", "情绪", "抑郁", "焦虑"]}
-for stem in ORDER:
-    raw = read_file(stem)
-    txt = clean_text(raw)
-    entries.append({"t": TITLES[stem], "u": f"articles/{stem}.html", "d": DATES[stem], "x": txt[:1400]})
-idx_js = json.dumps(entries, ensure_ascii=False)
-syn_js = json.dumps(SYN, ensure_ascii=False)
+# —— 搜索页 ——
+entries = [{"t": TITLES[s], "u": f"articles/{s}.html", "d": DATES[s],
+            "x": re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1",
+            re.sub(r"[|#>*`]", " ", read_file(s))))[:1400]} for s in ORDER]
+SITU_JSON = json.dumps([{"pats": pats, "id": sid} for pats, sid in SITUATIONS], ensure_ascii=False)
 search_html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>搜索 · 成长手册</title><style>{CSS}</style></head>
-<body data-theme="">
-<div class="topbar"><a class="logo" href="index.html">成长手册</a></div>
-<div class="wrap"><h1>搜索</h1>
-<p><input id="q" placeholder="试试：挂科、休学、资助、提问…" style="width:100%;padding:12px;font-size:17px"></p>
+<title>搜索 · 成长手册</title><style>{CSS}</style></head><body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a></div>
+<div class="wrap"><h1>🔍 搜索</h1>
+<p><input id="q" placeholder="说说你的处境：挂科、休学、资助、室友…" style="width:100%;padding:12px;font-size:16.5px"></p>
 <div id="r"></div></div>
 <script>
-const IDX={idx_js};const SYN={syn_js};
-function norm(s){{return s.toLowerCase();}}
-function render(){{const raw=norm(document.getElementById('q').value.trim());if(!raw){{document.getElementById('r').innerHTML='';return;}}
-let terms=raw.split(/\\s+/);terms=terms.concat(SYN[raw]||[]);for(const t of Object.keys(SYN)){{if(raw.includes(t))terms=terms.concat(SYN[t]);}}
-const hits=IDX.filter(e=>{{const hay=norm(e.t+' '+e.x);return terms.every(t=>hay.includes(t));}});
-document.getElementById('r').innerHTML=hits.length?hits.map(e=>'<div class="card" style="margin-bottom:14px"><a href="'+e.u+'">'+e.t+'</a><p>核验 '+e.d+'</p></div>').join(''):'<p>没有命中——换个说法，或去 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue 点单</a>。</p>';}}
+const IDX={json.dumps(entries, ensure_ascii=False)};
+const SITU={SITU_JSON};
+function render(){{var q=document.getElementById('q').value.trim().toLowerCase();
+if(!q){{document.getElementById('r').innerHTML='';return;}}
+var direct=SITU.filter(function(s){{return s.pats.some(function(p){{return q.indexOf(p)>=0;}});}});
+var hits=IDX.filter(function(e){{return q.split(/\\s+/).every(function(t){{return (e.t+e.x).toLowerCase().indexOf(t)>=0;}});}});
+var out='';direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)===0;}});if(e)out+='<div class="wcard"><h4><a href="'+e.u+'">'+e.t+'</a></h4></div>';}});
+hits.forEach(function(e){{out+='<div class="wcard"><h4><a href="'+e.u+'">'+e.t+'</a></h4><p>'+e.x.slice(0,80)+'…</p></div>';}});
+document.getElementById('r').innerHTML=out||'<p>没有命中——换个说法，或去 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue 点单</a>。</p>';}}
 document.getElementById('q').addEventListener('input',render);
 </script></body></html>"""
 open(os.path.join(OUT, "search.html"), "w", encoding="utf-8").write(search_html)
