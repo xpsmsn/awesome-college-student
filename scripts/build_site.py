@@ -117,6 +117,10 @@ GROUPS = [("人际 · 心态", "🫂", ["11-大学第一课-重新认识自己",
                                   "10-入党", "15-AI都能搜了还学信息检索吗"]),
           ("制度 · 事务", "📋", ["21-这份手册建议你在出事前翻一次", "23-该拿的资助大大方方拿",
                                   "25-休学这一年会影响找工作吗"])]
+GROUP_NAME = {}
+for _n, _i, _s in GROUPS:
+    for _x in _s:
+        GROUP_NAME[_x] = _n
 AI_MODES = [("模式一 · 起点", "🌱", ["AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药"]),
             ("模式二 · 提问", "💬", ["AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI",
                                       "AI-12-看不进去书让AI提问你"]),
@@ -124,6 +128,9 @@ AI_MODES = [("模式一 · 起点", "🌱", ["AI-00-先摸底", "AI-01-先立心
             ("模式四 · 场景协同", "🎬", ["AI-05-用AI学一门课", "AI-06-用AI写论文作业",
                                           "AI-07-用AI做竞赛项目", "AI-08-用AI找工作"]),
             ("模式五 · 造工具与沉淀", "🛠️", ["AI-10-你的第一个项目"])]
+for _n, _i, _s in AI_MODES:
+    for _x in _s:
+        GROUP_NAME[_x] = _n
 
 CSS = """
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
@@ -260,7 +267,9 @@ def page(title, body, rel="", date="", prev=None, nxt=None, bar=True):
 <div class="topbar"><a class="logo" href="{rel}index.html">📖 成长手册</a><span class="spacer"></span>
 <form action="{rel}search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
+<div class="wrap">
 {body}
+</div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 {date or "2027-01-01"} · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
@@ -320,12 +329,13 @@ def cards_html(stems):
     out = ""
     for s in stems:
         c = HASH[s] % 3
-        tape = TAPE if (HASH[s] + 1) % 3 == 0 else ""
-        mark = f'<span class="readmark" data-read="{s}">✓ 已读</span>'
-        out += (f'<div class="wcard fade">{tape}'
-                f'<div class="cover c{c}">{EMOJI.get(s, "📄")}</div>'
+        t = (TLDRS.get(s) or "全书入口 · 建议先读")[:52]
+        out += (f'<div class="wcard fade" data-id="{s}">'
+                f'<div class="cover c{c}"><span class="cemoji">{EMOJI.get(s, "📄")}</span>'
+                f'<span class="clabel">{GROUP_NAME.get(s, "")}</span></div>'
                 f'<h4><a href="articles/{s}.html">{TITLES[s]}</a></h4>'
-                f'<p>{(TLDRS.get(s) or "")[:46]}</p>{mark}</div>')
+                f'<p>{t}</p>'
+                f'<span class="readmark" data-read="{s}">✓ 已读</span></div>')
     return out
 
 
@@ -341,7 +351,7 @@ modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall"
                      for name, icon, stems in AI_MODES)
 
 home_body = f"""
-<div class="hero">{TAPE}<img class="imgfull" src="assets/banner.svg" alt="成长手册"></div>
+<div class="hero"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></div>
 <p class="kw"><b>三秒版</b>：挂科 ｜ 转专业 ｜ 资助 ｜ 保研 ｜ 求职 ｜ 恋爱 ｜ 宿舍 ｜ 入党 ｜ 信息检索 —— 下面点卡片，直达。</p>
 <p style="font-size:15.5px;color:var(--muted)">⌨️ 或者，直接说说你的处境：</p>
 <div class="qchips">{chips}</div>
