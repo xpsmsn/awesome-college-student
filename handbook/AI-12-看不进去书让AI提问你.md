@@ -87,7 +87,9 @@
 
 ### 资料来源与说明
 
-- OpenAI「Study Mode」发布公告（2025-07，免费版可用）；Anthropic「Learning Mode」（2025-04 教育版、2025-08 全量开放）；Google「Guided Learning」（2025-08，LearnLM）——各平台界面以官方最新版为准
+- 三家学习模式上线报道：[ChatGPT「Study Mode」（2025-07，免费版可用）](https://tech.udn.com/tech/story/123454/8907472)、[Claude「Learning Mode」（2025-08 全量开放）](https://www.163.com/dy/article/K70C9UU605566WT8.html)、Gemini「Guided Learning」（2025-08，LearnLM）——各平台界面以官方最新版为准
+- [「用 AI 学英语」开源文档](https://github.com/luckliu2007/English-study/blob/main/docs/ai-english.md)——三家学习模式对照表与模拟提示词的参考来源
+- [苏格拉底式导师提示词示例](https://chatgptskill.cn/prompts/academic-education-00480)、[五步 AI 学习系统（含可复制提示词）](https://ai-bio.cn/ai-learning-system-five-steps)
 - 学习科学依据：Kirschner, Sweller & Clark（2006）Why Minimal Guidance During Instruction Does Not Work, Educational Psychologist；测试效应与间隔重复相关研究
 - 批判视角参考朗西埃《无知的教师》（西北大学出版社 2020 中译本）——AI 导师的「无知」是装的、支架难以撤除，本文「什么时候别用」一节据此展开
 - 国产工具的功能以各 App 当年版本为准；万能提示词适用于任何对话型 AI
