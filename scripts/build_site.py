@@ -170,14 +170,29 @@ blockquote em{color:var(--ink)}
 [data-theme=dark] .footer .hot{color:var(--amber)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
 .wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
-.cover{height:52px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:-16px -16px 10px;border-radius:2px 2px 0 0}
+.wcard.read{border-left:3px solid var(--amber)}
+.cover{position:relative;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;
+margin:-16px -16px 12px;border-radius:2px 2px 0 0;border-bottom:1px solid var(--line)}
 .c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.clabel{position:absolute;left:12px;bottom:8px;font-size:11.5px;line-height:1.2;color:var(--ink);
+background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
 .wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
-.readmark{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--muted)}
+.readmark{display:none;margin-top:10px;font-size:12px;color:var(--amber-d);line-height:1.4}
+.wcard.read .readmark{display:block}
+[data-theme=dark] .readmark{color:var(--amber)}
+/* 搜索结果：紧凑列表行，与首页瀑布流卡片区分 */
+.sresult{padding:14px 0;border-bottom:1px dashed var(--line)}
+.sresult:first-child{border-top:1px dashed var(--line)}
+.sresult a{font-size:17px;font-weight:700;font-family:"Noto Serif SC","SimSun",serif}
+.sresult p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.sresult .sdate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400;font-family:sans-serif}
+.sresult.direct{background:var(--note);padding:14px 16px;border:1px solid var(--line);border-radius:2px;margin:0 0 12px}
+.sresult.direct a{color:var(--amber-d)}
 .sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
 .qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
 .qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
@@ -208,7 +223,7 @@ def parse_article(path):
     lines = raw.split("\n")
     title = lines[0].lstrip("# ").strip()
     rest = "\n".join(lines[1:])
-    m = re.search(r"^>\s*(Awesome[^\n]*)\n((?:^>[^\n]*\n?)*)", rest, re.M)
+    m = re.search(r"^>\s*([^\n]*Awesome[^\n]*)\n((?:^>[^\n]*\n?)*)", rest, re.M)
     tldr, date = "", ""
     if m:
         block = m.group(0)
@@ -216,7 +231,11 @@ def parse_article(path):
         dm = re.search(r"最近核验：(\d{4}-\d{2}-\d{2})", block)
         date = dm.group(1) if dm else ""
         lm = re.search(r"读完你能拿走：([^\n]*)", block)
-        tldr = lm.group(1).strip() if lm else ""
+        if lm:
+            tldr = lm.group(1).strip()
+        else:
+            bl = [l.lstrip("> ").strip() for l in block.split("\n") if l.startswith(">")]
+            tldr = re.sub(r"[*]", "", bl[1]).strip() if len(bl) > 1 else ""
     body = markdown.markdown(rest, extensions=["tables", "fenced_code"])
     return title, date, tldr, body
 
@@ -252,12 +271,19 @@ NOTE = ('<svg viewBox="0 0 60 60" width="52"><rect x="4" y="4" width="52" height
         'stroke="#E7E0D3"/><path d="M4 4 L14 14 M56 4 L46 14 M4 56 L14 46" stroke="#FDE68A" stroke-width="2"/></svg>')
 
 
-def page(title, body, rel="", date="", prev=None, nxt=None, bar=True):
-    i = ORDER.index
+def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, stem=""):
     pv = f'<a class="navline-a" href="{rel}articles/{prev}.html">← {TITLES[prev]}</a>' if prev else ""
     nx = f'<a class="navline-a" href="{rel}articles/{nxt}.html">{TITLES[nxt]} →</a>' if nxt else ""
     sep = " ｜ " if prev and nxt else ""
     navline = f'<p class="navline">{pv}{sep}{nx}</p>' if (prev or nxt) else ""
+    head = ""
+    if is_article:
+        ico = EMOJI.get(stem, "📄")
+        grp = GROUP_NAME.get(stem, "代序 · 全书入口")
+        tldr = f'<div class="tldr">📌 读完你能拿走：{TLDRS[stem]}</div>' if TLDRS.get(stem) else ""
+        head = (f'<h1>{ico} {html.escape(title)}</h1>'
+                f'<div class="meta"><span class="badge">{html.escape(grp)}</span>'
+                f'<span class="badge">核验 {date}</span></div>{tldr}')
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="{html.escape(title)}">
@@ -268,6 +294,7 @@ def page(title, body, rel="", date="", prev=None, nxt=None, bar=True):
 <form action="{rel}search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
+{head}
 {body}
 </div>
 <div class="footer"><div class="wrap">
@@ -285,7 +312,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',func
 window.markRead=function(id){{var r=JSON.parse(localStorage.getItem('readIds')||'[]');if(r.indexOf(id)<0){{r.push(id);localStorage.setItem('readIds',JSON.stringify(r));}}}};
 window.addEventListener('scroll',function(){{var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
 document.getElementById('bar').style.width=p+'%';}});
-{f'window.markRead("{stem}");' if date else ""}
+{f'window.markRead("{stem}");' if is_article else ""}
 }})();
 </script></body></html>"""
 
@@ -293,9 +320,6 @@ document.getElementById('bar').style.width=p+'%';}});
 for i, stem in enumerate(ORDER):
     prev = ORDER[i - 1] if i > 0 else None
     nxt = ORDER[i + 1] if i < len(ORDER) - 1 else None
-    tldr = f'<div class="tldr">📌 读完你能拿走：{TLDRS[stem]}</div>' if TLDRS[stem] else ""
-    content = f"{tldr}{BODIES[stem]}"
-    q = QUOTES.get(stem, TITLES[stem])
     no = str(ORDER.index(stem) + 1).zfill(2)
     sign_js = (f"function makeSign(){{var c=document.createElement('canvas');c.width=1080;c.height=1440;"
                f"var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);"
@@ -321,7 +345,8 @@ for i, stem in enumerate(ORDER):
     if related:
         cards = "".join(f'<a href="articles/{r}.html">{EMOJI.get(r, "📄")} {TITLES[r]}</a>' for r in related)
         body += f'<h2>🧭 相关处境</h2><div class="rel">{cards}</div>'
-    html_out = page(TITLES[stem], body, "", DATES[stem], prev, nxt) + f"<script>{sign_js}</script>"
+    html_out = page(TITLES[stem], body, "", DATES[stem], prev, nxt,
+                    is_article=True, stem=stem) + f"<script>{sign_js}</script>"
     open(os.path.join(OUT, "articles", stem + ".html"), "w", encoding="utf-8").write(html_out)
 
 
@@ -369,34 +394,57 @@ home_body = f"""
 go_js = ("var SITUATIONS=" + situ_js + ";" +
          "function go(k){" +
          "var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});" +
-         "if(s)location.href='articles/'+s.id+'.html';}")
+         "if(s)location.href='articles/'+s.id+'.html';}" +
+         "var r=JSON.parse(localStorage.getItem('readIds')||'[]');" +
+         "document.querySelectorAll('.wcard[data-id]').forEach(function(c){" +
+         "if(r.indexOf(c.getAttribute('data-id'))>=0)c.classList.add('read');});")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-    page("成长手册 · 首页", home_body, date="2027-01-01").replace("</body>",
+    page("成长手册 · 首页", home_body).replace("</body>",
     "<script>" + go_js + "</script></body>"))
 
 # —— 搜索页 ——
 entries = [{"t": TITLES[s], "u": f"articles/{s}.html", "d": DATES[s],
             "x": re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1",
-            re.sub(r"[|#>*`]", " ", read_file(s))))[:1400]} for s in ORDER]
+            re.sub(r"[|#>*`]", " ", strip_nav(read_file(s)))))[:2400]} for s in ORDER]
 SITU_JSON = json.dumps([{"pats": pats, "id": sid} for pats, sid in SITUATIONS], ensure_ascii=False)
 search_html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>搜索 · 成长手册</title><style>{CSS}</style></head><body data-theme="">
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a></div>
+<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap"><h1>🔍 搜索</h1>
-<p><input id="q" placeholder="说说你的处境：挂科、休学、资助、室友…" style="width:100%;padding:12px;font-size:16.5px"></p>
+<p><input id="q" placeholder="说说你的处境：挂科、休学、资助、室友…" style="width:100%;padding:12px;font-size:16.5px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></p>
+<p class="kw">输入关键词，按「处境直达」+「全文命中」列出，点标题进正文。</p>
 <div id="r"></div></div>
 <script>
 const IDX={json.dumps(entries, ensure_ascii=False)};
 const SITU={SITU_JSON};
+const EMOJI={json.dumps(EMOJI, ensure_ascii=False)};
+function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+var seen={{}};
 function render(){{var q=document.getElementById('q').value.trim().toLowerCase();
 if(!q){{document.getElementById('r').innerHTML='';return;}}
 var direct=SITU.filter(function(s){{return s.pats.some(function(p){{return q.indexOf(p)>=0;}});}});
 var hits=IDX.filter(function(e){{return q.split(/\\s+/).every(function(t){{return (e.t+e.x).toLowerCase().indexOf(t)>=0;}});}});
-var out='';direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)===0;}});if(e)out+='<div class="wcard"><h4><a href="'+e.u+'">'+e.t+'</a></h4></div>';}});
-hits.forEach(function(e){{out+='<div class="wcard"><h4><a href="'+e.u+'">'+e.t+'</a></h4><p>'+e.x.slice(0,80)+'…</p></div>';}});
+var out='';seen={{}};
+direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)===0;}});
+if(e&&!seen[e.u]){{seen[e.u]=1;out+='<div class="sresult direct"><a href="'+e.u+'">→ 处境直达：'+esc(e.t)+'</a><p>关键词「'+esc(s.pats[0])+'」对应这一篇</p></div>';}}}});
+hits.forEach(function(e){{if(seen[e.u])return;seen[e.u]=1;
+var k=e.u.replace('articles/','').replace('.html','');
+var t0=q.split(/\\s+/)[0],pos=e.x.toLowerCase().indexOf(t0);
+var snip=pos>28?e.x.slice(Math.max(0,pos-22),pos+72):e.x.slice(0,90);
+out+='<div class="sresult"><a href="'+e.u+'">'+(EMOJI[k]||'📄')+' '+esc(e.t)+'<span class="sdate">核验 '+e.d+'</span></a><p>'+esc(snip)+'…</p></div>';}});
 document.getElementById('r').innerHTML=out||'<p>没有命中——换个说法，或去 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue 点单</a>。</p>';}}
-document.getElementById('q').addEventListener('input',render);
+var m=location.search.match(/[?&]q=([^&]*)/);
+if(m){{document.getElementById('q').value=decodeURIComponent(m[1].replace(/\\+/g,' '));}}
+document.getElementById('q').addEventListener('input',render);render();
+(function(){{var s=localStorage.getItem('theme')||'auto';apply(s);
+window.cycleTheme=function(){{var cur=localStorage.getItem('theme')||'auto';
+var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);}};
+function apply(v){{var dark=v==='dark'||(v==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+document.getElementById('tbtn').textContent=v==='auto'?'🌓':(v==='dark'?'🌙':'☀️');}}}})();
 </script></body></html>"""
 open(os.path.join(OUT, "search.html"), "w", encoding="utf-8").write(search_html)
 

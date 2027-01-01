@@ -40,14 +40,29 @@ blockquote em{color:var(--ink)}
 [data-theme=dark] .footer .hot{color:var(--amber)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
 .wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
-.cover{height:52px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:-16px -16px 10px;border-radius:2px 2px 0 0}
+.wcard.read{border-left:3px solid var(--amber)}
+.cover{position:relative;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;
+margin:-16px -16px 12px;border-radius:2px 2px 0 0;border-bottom:1px solid var(--line)}
 .c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.clabel{position:absolute;left:12px;bottom:8px;font-size:11.5px;line-height:1.2;color:var(--ink);
+background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
 .wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
-.readmark{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--muted)}
+.readmark{display:none;margin-top:10px;font-size:12px;color:var(--amber-d);line-height:1.4}
+.wcard.read .readmark{display:block}
+[data-theme=dark] .readmark{color:var(--amber)}
+/* 搜索结果：紧凑列表行，与首页瀑布流卡片区分 */
+.sresult{padding:14px 0;border-bottom:1px dashed var(--line)}
+.sresult:first-child{border-top:1px dashed var(--line)}
+.sresult a{font-size:17px;font-weight:700;font-family:"Noto Serif SC","SimSun",serif}
+.sresult p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.sresult .sdate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400;font-family:sans-serif}
+.sresult.direct{background:var(--note);padding:14px 16px;border:1px solid var(--line);border-radius:2px;margin:0 0 12px}
+.sresult.direct a{color:var(--amber-d)}
 .sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
 .qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
 .qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
@@ -72,6 +87,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
+<h1>📖 考完就忘，这门课给你留下了什么？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「考核在问什么 / 认知在问什么」对照表 + 一条「先兜住六成、再学剩下四成」的路径 + 三个值得自问的问题</div>
 <hr />
 <p>期末周，图书馆坐满了人。桌上一水儿的打印店复习资料，十几页，划满重点。</p>
 <p>一周后考完，交卷铃响，那些内容开始从脑子里往外漏。寒假回来再问：这门课讲了什么？多数人想不起三件事。</p>
