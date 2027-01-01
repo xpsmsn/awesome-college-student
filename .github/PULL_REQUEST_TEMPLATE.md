@@ -12,4 +12,5 @@
 - [ ] 信息有官方来源，没有编造
 - [ ] 更新了 `verified` 日期（如果是 data/ai-perks.yml）
 - [ ] 没有涉及代认证、倒卖、隐私信息
-- [ ] 如果是新的一课：已按 CONTRIBUTING 的文风与开头格式写
+- [ ] 如果是新的一篇：已按 CONTRIBUTING 的文风、开头「读完你能拿走」、篇幅分档与尾部三行模板写
+- [ ] 改了正文或链接：已运行 `python scripts/build_site.py` 重建 `docs/`，且无死链

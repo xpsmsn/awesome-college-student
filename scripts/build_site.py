@@ -45,21 +45,21 @@ QUOTES = {"00-代序": "大学四年该主动抓什么，先把地图铺开",
           "15-AI都能搜了还学信息检索吗": "会提问、会找源头、会核实——差距只剩这些",
           "16-想保研从推免倒推校园规划": "规则都是公开的",
           "17-大一就聊找工作是不是想太早了": "越早看市场，纠偏的成本越低",
-          "18-大学要不要谈恋爱": "成了学相处，不成学告别，两种都不亏",
+          "18-大学要不要谈恋爱": "不劝你谈，也不替你担保结果",
           "19-考完就忘这门课给你留下了什么": "先兜住六成，再学剩下的四成",
-          "20-别再问老师在你吗": "不需要讨好任何人，靠谱就是你的姿态",
+          "20-别再问老师在你吗": "不需要讨好任何人，靠谱就是你的底气",
           "21-这份手册建议你在出事前翻一次": "出了什么事，翻哪一章",
           "22-挂科了我是不是完了": "别把一次 59 分，过成四年的阴影",
           "23-该拿的资助大大方方拿": "该拿的资助，大大方方拿",
           "24-心理咨询不影响评优评先但硬扛影响一切": "求助是正常的路，不用等撑不住",
-          "25-休学这一年会影响找工作吗": "学籍在，你的档期就还在",
+          "25-休学这一年会影响找工作吗": "学籍在，暂停仍有制度通道，复学时限以本校规定为准",
           "AI-00-先摸底": "地图不是考试，位置会随使用变化",
           "AI-01-先立心": "工具一直在换，动机从来没换过",
           "AI-02-什么是AI": "AI 是新来的同事，不是神",
           "AI-03-领弹药": "免费额度够用，别急着充钱",
           "AI-04-为什么别人AI做得好": "聊完之后，你手里要剩下什么",
           "AI-05-用AI学一门课": "主动测试产生的，才是真能力",
-          "AI-06-用AI写论文作业": "用了就承认，引了就去查",
+          "AI-06-用AI写论文作业": "先确认课程允许，用了就说明",
           "AI-07-用AI做竞赛项目": "AI 替不了你说：这个数据是我自己测的",
           "AI-08-用AI找工作": "摆出来的每一样，都得是真的",
           "AI-09-边界": "AI 是副驾驶，你是司机",
@@ -91,7 +91,7 @@ RELATED = {"11-大学第一课-重新认识自己": ["12-我不喜欢我的专�
            "AI-09-边界": ["AI-05-用AI学一门课", "AI-06-用AI写论文作业"]}
 
 SITUATIONS = [
-    (["室友", "阴阳", "被孤立", "宿舍矛盾"], "13-住在一个屋檐下"),
+    (["室友", "阴阳", "被孤立", "宿舍矛盾", "睡不着"], "13-住在一个屋檐下"),
     (["挂科", "重修", "补考", "绩点"], "22-挂科了我是不是完了"),
     (["撑不住", "睡不好", "心慌", "心理", "咨询"], "24-心理咨询不影响评优评先但硬扛影响一切"),
     (["休学", "延毕", "退学", "学籍", "留级"], "25-休学这一年会影响找工作吗"),
@@ -268,7 +268,7 @@ for stem in ORDER:
 
 os.makedirs(os.path.join(OUT, "articles"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-for a in ["banner.svg", "overview.svg"]:
+for a in ["banner.svg", "banner-mobile.svg", "overview.svg"]:
     shutil.copy(os.path.join(ROOT, "assets", a), os.path.join(OUT, "assets", a))
 
 TAPE = ('<svg class="tape" viewBox="0 0 120 28"><rect width="120" height="28" fill="rgba(244,208,111,.65)"'
@@ -308,7 +308,7 @@ def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, st
 {body}
 </div>
 <div class="footer"><div class="wrap">
-<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 {date or "2027-01-01"} · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 {navline}</div></div>
 <script>
@@ -328,7 +328,10 @@ document.getElementById('bar').style.width=p+'%';}});
 
 
 def fix_links(html_body):
-    """文章页在 docs/articles/ 下：把正文里的 .md 相对链接转成同目录 .html，目录链接回首页。"""
+    """文章页在 docs/articles/ 下：把正文里的 .md 相对链接转成同目录 .html，目录链接回首页；表格包横向滚动容器。"""
+    html_body = re.sub(r"<table>.*?</table>",
+                       lambda m: '<div class="tablewrap">' + m.group(0) + '</div>',
+                       html_body, flags=re.S)
     def _fix(m):
         u = m.group(1)
         if u == "../README.md":
@@ -364,7 +367,7 @@ for i, stem in enumerate(ORDER):
     sign_block = (f'<div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3>'
                   f'<p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p>'
                   f'<img id="signimg" alt="生存签" style="display:none">'
-                  f'<p><button class="btn" onclick="makeSign()">生成我的生存签</button> '
+                  f'<p><button class="btn" onclick="makeSign()">生成这篇的生存签</button> '
                   f'<a id="signdl" class="btn" style="display:none" download="生存签-{no}.png">下载图片</a></p></div>')
     body = fix_links(BODIES[stem]) + sign_block
     related = RELATED.get(stem, [])
@@ -414,19 +417,19 @@ modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall"
                      for name, icon, stems in AI_MODES)
 
 home_body = f"""
-<div class="hero"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></div>
+<div class="hero"><picture><source media="(max-width:639px)" srcset="assets/banner-mobile.svg"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></picture></div>
 <p class="lead">写给中国大学生的 30 个真问题：挂科、转专业、资助、室友、保研、求职、用 AI。<b>不按章节翻，遇到什么点什么。</b></p>
 <a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a>
 <div class="qchips">{chips}</div>
 <details class="map"><summary>🗺️ 想先看 30 篇全貌？点开地图</summary>
-<img class="imgfull" src="assets/overview.svg" alt="项目全貌"></details>
+<div style="overflow-x:auto"><img class="imgfull" style="min-width:720px" src="assets/overview.svg" alt="项目全貌"></div></details>
 <h2>🫱 你现在的问题是什么？</h2>
 {"".join(group_html(n, i, s) for n, i, s in GROUPS)}
 <h2>🤖 要用 AI 时 · 工具箱</h2>
 <p style="font-size:15px;color:var(--muted)">五个模式，循序渐进，每个模式以一个落地案例收尾。先做 AI-00 自评定档。</p>
 {modes_html}
 <h2>🔜 点单池 · 下一批就写这些</h2>
-<p style="font-size:15.5px">申诉实操 ｜ 医保报销 ｜ 校外租房与兼职 ｜ 失恋自救 ｜ 秋招冲刺 ——
+<p style="font-size:15.5px">复学准备 ｜ 失恋了怎么办 ｜ 申诉实操 ｜ 医保报销 ｜ 校外租房与兼职 ｜ 秋招冲刺 ——
 <a href="https://github.com/xpsmsn/awesome-college-student/issues">想催更哪个，开 Issue</a>。</p>
 """
 go_js = ("var SITUATIONS=" + situ_js + ";" +
@@ -442,8 +445,9 @@ open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
 
 # —— 搜索页 ——
 entries = [{"t": TITLES[s], "u": f"articles/{s}.html", "d": DATES[s],
+            "s": TLDRS.get(s, ""),
             "x": re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1",
-            re.sub(r"[|#>*`]", " ", strip_nav(read_file(s)))))[:2400]} for s in ORDER]
+            re.sub(r"[|#>*`]", " ", strip_nav(read_file(s)))))} for s in ORDER]
 SITU_JSON = json.dumps([{"pats": pats, "id": sid} for pats, sid in SITUATIONS], ensure_ascii=False)
 search_html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -463,14 +467,21 @@ var seen={{}};
 function render(){{var q=document.getElementById('q').value.trim().toLowerCase();
 if(!q){{document.getElementById('r').innerHTML='';return;}}
 var direct=SITU.filter(function(s){{return s.pats.some(function(p){{return q.indexOf(p)>=0;}});}});
-var hits=IDX.filter(function(e){{return q.split(/\\s+/).every(function(t){{return (e.t+e.x).toLowerCase().indexOf(t)>=0;}});}});
+var hits=IDX.filter(function(e){{return q.split(/\\s+/).every(function(t){{return (e.t+e.s+e.x).toLowerCase().indexOf(t)>=0;}});}});
+function score(e){{var t0=q.split(/\\s+/)[0],v=0;
+if(e.t.toLowerCase().indexOf(t0)>=0)v+=100;
+if(e.s.toLowerCase().indexOf(t0)>=0)v+=40;
+var p=e.x.toLowerCase().indexOf(t0);if(p>=0)v+=Math.max(0,30-p/100);
+return v;}}
+hits.sort(function(a,b){{return score(b)-score(a);}});
 var out='';seen={{}};
-direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)>=0;}});
-if(e&&!seen[e.u]){{seen[e.u]=1;out+='<div class="sresult direct"><a href="'+e.u+'">→ 处境直达：'+esc(e.t)+'</a><p>关键词「'+esc(s.pats[0])+'」对应这一篇</p></div>';}}}});
+direct.forEach(function(s){{var hp=s.pats.find(function(p){{return q.indexOf(p)>=0;}});
+var e=IDX.find(function(x){{return x.u.indexOf(s.id)>=0;}});
+if(e&&!seen[e.u]){{seen[e.u]=1;out+='<div class="sresult direct"><a href="'+e.u+'">→ 处境直达：'+esc(e.t)+'</a><p>关键词「'+esc(hp)+'」对应这一篇</p></div>';}}}});
 hits.forEach(function(e){{if(seen[e.u])return;seen[e.u]=1;
 var k=e.u.replace('articles/','').replace('.html','');
-var t0=q.split(/\\s+/)[0],pos=e.x.toLowerCase().indexOf(t0);
-var snip=pos>28?e.x.slice(Math.max(0,pos-22),pos+72):e.x.slice(0,90);
+var t0=q.split(/\\s+/)[0],src=e.s+' '+e.x,pos=src.toLowerCase().indexOf(t0);
+var snip=pos>28?src.slice(Math.max(0,pos-22),pos+72):src.slice(0,90);
 var hi=esc(snip);
 if(t0){{var tk=esc(t0),i=hi.toLowerCase().indexOf(tk.toLowerCase());
 if(i>=0)hi=hi.slice(0,i)+'<mark>'+hi.slice(i,i+tk.length)+'</mark>'+hi.slice(i+tk.length);}}

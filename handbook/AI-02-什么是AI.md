@@ -162,6 +162,6 @@ API Key 相当于调用凭证：
 
 ### 资料来源与说明
 
-- 本篇改编自 Solutions 站《什么是 AI：先把模型、客户端、API、MCP 和 Agent 分清楚》，案例改为学生场景。
+- 本篇由作者自编 Solutions 方案库改编《什么是 AI：先把模型、客户端、API、MCP 和 Agent 分清楚》，案例改为学生场景。
 - 核验日期：2027-01-01；涉及本校规则的一律以本校最新文件为准。
 - 发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）

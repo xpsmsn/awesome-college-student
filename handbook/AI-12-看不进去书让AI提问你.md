@@ -73,7 +73,7 @@ socratic-tutor/
 
 1. 打开本仓库的 `skills/socratic-tutor/SKILL.md`，点 **Code → Download ZIP**（或直接全选复制内容）；
 2. **改成你的版本**：用记事本打开 SKILL.md，改两处——`description`（把触发场景改成你的，比如「教我法硕专业课」）和规则节（比如「我考法硕，提问时请引用法条原文」）；改完就是你的技能；
-3. 学习科学的提醒（Kirschner 等，2006）：零基础先用普通模式讲解铺底，再用提问式深化；AI 的「不知道」是装的，支架搭了要撤。
+3. 学习科学的提醒（Kirschner 等，2006）：零基础先用普通模式讲解铺底，再用提问式深化。
 
 ### 怎么导入本地 AI 工具？
 
@@ -120,7 +120,6 @@ socratic-tutor/
 
 提问策略齐了，下一步立规矩：**哪些事不能让 AI 替你做。**
 
-> **下一篇：[《边界：AI 能帮你到哪一步，哪一步不能碰》](./AI-09-边界.md)**
 
 ---
 
@@ -131,7 +130,7 @@ socratic-tutor/
 - 三家国际学习模式上线报道（[ChatGPT「Study Mode」2025-07](https://tech.udn.com/tech/story/123454/8907472)、[Claude「Learning Mode」2025-08](https://www.163.com/dy/article/K70C9UU605566WT8.html)、Gemini「Guided Learning」2025-08）——国内访问受限，故本篇以国产工具方案为主线；能用者可直接使用其内置开关
 - [「用 AI 学英语」开源文档](https://github.com/luckliu2007/English-study/blob/main/docs/ai-english.md)——三家学习模式对照表与模拟提示词的参考来源
 - [苏格拉底式导师提示词示例](https://chatgptskill.cn/prompts/academic-education-00480)、[五步 AI 学习系统（含可复制提示词）](https://ai-bio.cn/ai-learning-system-five-steps)
-- 学习科学依据：Kirschner, Sweller & Clark（2006）Why Minimal Guidance During Instruction Does Not Work, Educational Psychologist；测试效应与间隔重复相关研究
+- 学习科学依据：Kirschner, Sweller & Clark（2006）[Why Minimal Guidance During Instruction Does Not Work](https://doi.org/10.1207/s15326985ep4102_1), *Educational Psychologist*（[ERIC 记录](https://eric.ed.gov/?id=EJ736299)）；测试效应与间隔重复相关研究
 - 批判视角参考朗西埃《无知的教师》（西北大学出版社 2020 中译本）——AI 导师的「无知」是装的、支架难以撤除，本文「什么时候别用」一节据此展开
 - WorkBuddy 技能目录位置以官方文档为准；国产工具功能以各 App 当年版本为准；万能提示词适用于任何对话型 AI
 - 核验日期：2027-01-01

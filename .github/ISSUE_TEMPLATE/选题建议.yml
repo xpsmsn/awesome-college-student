@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        欢迎提选题！也欢迎直接认领课表里「待写 / 待迁移」的课。
+        欢迎提选题！也欢迎直接认领 README「待写 · 写作计划（点单池）」里的篇目；认领前先搜一下已有 Issue，避免撞车。
   - type: input
     id: topic
     attributes:

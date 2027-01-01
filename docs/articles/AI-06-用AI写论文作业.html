@@ -156,7 +156,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>这不是形式主义。老师真正想知道的，是这篇文章里<strong>哪些是你想的</strong>。你主动说清楚，他反而放心；你遮遮掩掩，他才会多想。</p>
 <hr />
 <h2>一张表，贴在电脑旁边</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>环节</th>
@@ -206,7 +206,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <td>伪造引用、伪造脚注</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2>我自己带学生走的那套流程</h2>
 <p>下面这七步，我让来办公室找我改论文的学生都照着走过一遍。不快，但稳。</p>
@@ -303,7 +303,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>但我要提醒一句：<strong>去“AI 味”不是化妆。</strong> 如果内容本来就是它生成的，你怎么改都救不了——那不是你的文章，只是它的文章穿了一件你的衣服。</p>
 <hr />
 <h2>几个常见的误区</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>❌ 你可能这么想</th>
@@ -340,7 +340,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <td>用的人多，但交得出去的人，都是改过、查过、注明过的</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2>说个我编了名字的学生</h2>
 <p>前年有个大二的男生，化名叫小陆，半夜给我发消息：“老师，我论文是不是完了。”</p>
@@ -362,14 +362,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h3>资料来源与说明</h3>
 <ul>
 <li>文中室友、小陆均为化名与情境合成，不指向任何具体同学。（细节已做模糊处理）</li>
-<li>学术规范依据：《中华人民共和国学位法》《高等学校预防与处理学术不端行为办法》（教育部令第 40 号）及各高校学术诚信相关规定；具体到某一门课，以任课教师和开课学院的要求为准。</li>
+<li>学术规范依据：<a href="http://www.npc.gov.cn/npc/c2/c30834/202404/t20240426_436840.html">《中华人民共和国学位法》</a>（中国人大网）、<a href="https://www.moe.gov.cn/srcsite/A02/s5911/moe_621/201607/t20160718_272156.html">《高等学校预防与处理学术不端行为办法》</a>（教育部令第 40 号）及各高校学术诚信相关规定；具体到某一门课，以任课教师和开课学院的要求为准。</li>
 <li>各 AI 平台的功能与规则会更新，以应用内说明为准。核验日期：2027-01-01。</li>
 <li>涉及本校规则的一律以本校最新文件为准。</li>
 <li>发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-27.png">下载图片</a></p></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成这篇的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-27.png">下载图片</a></p></div>
 </div>
 <div class="footer"><div class="wrap">
-<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 <p class="navline"><a class="navline-a" href="AI-05-用AI学一门课.html">← 用 AI 学一门课：从课件到考场</a> ｜ <a class="navline-a" href="AI-07-用AI做竞赛项目.html">用 AI 做竞赛：从找赛道到答辩 →</a></p></div></div>
 <script>
@@ -385,4 +385,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("AI-06-用AI写论文作业");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 27',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="用了就承认，引了就去查";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 27',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="先确认课程允许，用了就说明";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
