@@ -10,7 +10,7 @@ body:
     id: entry
     attributes:
       label: 哪一条
-      placeholder: 例如：OpenRouter 免费模型 / Google AI Pro 学生计划 / 清华算力券
+      placeholder: 例如：华为云码道每日 50 积分 / 魔搭社区 200 魔粒 / 七牛云 Conatus 每天 1 亿 Token
     validations:
       required: true
   - type: textarea

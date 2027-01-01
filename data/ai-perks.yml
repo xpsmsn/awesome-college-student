@@ -31,7 +31,7 @@ meta:
   license: CC BY-NC-SA 4.0
 
 entries:
-- id: codearts-daily-100-202611
+- id: codearts-daily-50
   name: 华为云码道免费版每日签到领 50 积分
   cadence: daily
   benefit: 50 积分
@@ -226,7 +226,7 @@ entries:
 - id: tokenhub-new-1m
   name: 腾讯云 TokenHub 语言与多模态各送 100 万 Token
   cadence: oneoff
-  benefit: 免费
+  benefit: 语言与多模态各 100 万 Token
   models: TokenHub 全部语言模型与多模态理解模型（含 Hy4、Hy4 flash、DeepSeek V4 Pro／V4.1 Flash、GLM-5.4／5.3、Kimi K3.1 Pro／K3、MiniMax-M4 等），视觉生成另计额度
   rules:
   - 部分模型
@@ -446,7 +446,7 @@ entries:
 - id: qiniu-conatus-free-202612
   name: 七牛云 Conatus 每天免费用 1 亿 Token
   cadence: free_api
-  benefit: 免费
+  benefit: 每天 1 亿 Token
   models: 七牛云 Conatus Free（qiniu/conatus-free）
   rules:
   - 部分模型
