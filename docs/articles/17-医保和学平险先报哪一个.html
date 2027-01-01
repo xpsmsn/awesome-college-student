@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="医保和学平险，先报哪一个">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
+<title>医保和学平险，先报哪一个 · 成长手册</title><style>
+:root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
+--card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
+[data-theme=dark]{--paper:#0F172A;--ink:#E2E8F0;--amber:#FBBF24;--amber-d:#D97706;--line:#334155;
+--card:#1E293B;--muted:#94A3B8;--note:#3B3119;--ok:#12321F;--warn:#3B1D1D;--tape:rgba(244,208,111,.35)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--amber-d)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:99}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:var(--paper);z-index:20}
+.logo{font-family:"Noto Serif SC","SimSun",serif;font-weight:700;font-size:19px;flex-shrink:0}
+.spacer{flex:1}
+.btn{display:inline-block;background:var(--amber);color:#0B1220;padding:8px 14px;border-radius:2px;
+font-weight:700;font-size:14.5px;border:none;cursor:pointer}
+.btn:hover{background:var(--amber-d);color:#fff}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-family:"Noto Serif SC","SimSun",serif;font-size:32px;line-height:1.35;margin:30px 0 4px}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:46px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:28px 0 10px;font-weight:700}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:36px;padding-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 20px 56px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber-d)}
+[data-theme=dark] .footer .hot{color:var(--amber)}
+.navline{font-size:14.5px;margin:24px 0 2px}
+.kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
+.imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
+.waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
+.wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
+padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,41,59,.08)}
+.wcard.read{border-left:3px solid var(--amber)}
+.cover{position:relative;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;
+margin:-16px -16px 12px;border-radius:2px 2px 0 0;border-bottom:1px solid var(--line)}
+.c0{background:var(--note)}.c1{background:var(--ok)}.c2{background:var(--warn)}
+.clabel{position:absolute;left:12px;bottom:8px;font-size:11.5px;line-height:1.2;color:var(--ink);
+background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+.wcard h4{margin:4px 0 6px;font-size:16.5px}.wcard p{margin:0;font-size:14px;color:var(--muted)}
+.readmark{display:none;margin-top:10px;font-size:12px;color:var(--amber-d);line-height:1.4}
+.wcard.read .readmark{display:block}
+[data-theme=dark] .readmark{color:var(--amber)}
+/* 搜索结果：紧凑列表行，与首页瀑布流卡片区分 */
+.sresult{padding:14px 0;border-bottom:1px dashed var(--line)}
+.sresult:first-child{border-top:1px dashed var(--line)}
+.sresult a{font-size:17px;font-weight:700;font-family:"Noto Serif SC","SimSun",serif}
+.sresult p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.sresult .sdate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400;font-family:sans-serif}
+.sresult.direct{background:var(--note);padding:14px 16px;border:1px solid var(--line);border-radius:2px;margin:0 0 12px}
+.sresult.direct a{color:var(--amber-d)}
+.sticker{position:absolute;width:64px;right:6px;top:-10px;transform:rotate(6deg);opacity:.92}
+.qchips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.qchip{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:2px;font-size:14.5px;cursor:pointer}
+.qchip:hover{border-color:var(--amber);color:var(--amber-d)}
+.rel{display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px}
+.rel a{flex:0 0 220px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:14.5px;border-radius:2px}
+.mode{margin:34px 0 10px;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;color:var(--amber-d)}
+[data-theme=dark] .mode{color:var(--amber)}
+.sign{border:1px solid var(--line);background:var(--card);padding:16px;margin:18px 0}
+.sign img{width:100%;max-width:360px;display:none;border:1px solid var(--line)}
+.hero{position:relative;padding-top:8px}
+.hero .tape{position:absolute;width:120px;left:38%;top:2px;transform:rotate(-3deg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
+.fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
+</style></head>
+<body data-theme=""><div id="bar"></div>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
+<div class="wrap">
+<h1>🩺 医保和学平险，先报哪一个</h1><div class="meta"><span class="badge">制度 · 事务</span><span class="badge">核验 2027-01-02</span></div><div class="tldr">📌 读完你能拿走：两种保险的报销顺序 + 在校、转诊、异地备案三条路径的动作 + 交材料前对照清单 + 哪些钱报不了</div><details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>
+<hr />
+<p>开学办完报到，你手里可能会多出两份保险：一份是学校组织参保的<strong>大学生医保</strong>，一份是学校推荐的<strong>学平险</strong>。</p>
+<p>很多人第一反应是「买都买了，看病时到底先找谁」。答案很简单：<strong>医保先报，剩下的再拿去学平险问。</strong></p>
+<p>顺序反了，商保不受理；只买了学平险没交医保，等于把最兜底的那层先拆了。</p>
+<h2>两种保险各管什么</h2>
+<p>大学生医保不是学校自己办的保险，它是<strong>城乡居民基本医疗保险</strong>：个人缴一份、政府补一份，由学校统一组织参保，跟着高校所在地走。国家医保局和教育部专门发过通知，鼓励全日制本专科生、研究生在高校所在地参保。它管的是基础兜底——普通门诊、住院、门诊慢特病、大病，报销额度高，在定点医院可以直接刷医保码或社保卡结算。</p>
+<p>学平险全称「学生平安保险」，是<strong>商业补充险</strong>，自愿投保，学校可以提供一个投保渠道，但不能强制。它保额小，通常覆盖意外门诊、疾病住院、意外住院，还有意外身故和伤残，作用是补医保没报、报不完的那一块。</p>
+<p>所以两句话记住：</p>
+<ul>
+<li><strong>医保是地基</strong>，没有它，后面所有商业险都贵且难报；</li>
+<li><strong>学平险是补充</strong>，不是第二份医保，更替不了医保。</li>
+</ul>
+<p>不是每所学校都一定有学平险，也不是每所学校的承保公司、保额、免赔额都一样。报到时看清「学校统一组织参保」和「自愿投保」是两件事，别把两份当成一份交。</p>
+<h2>在校看病，从校医院开始</h2>
+<p>非急诊的普通门诊，先去校医院。</p>
+<p>校医院做的是<strong>首诊和分诊</strong>：能在这儿处理的，直接开药、治疗，你只交个人该交的那部分；处理不了的，由医生开<strong>转诊单</strong>，你再转去定点医院。</p>
+<p>转诊单有一个很容易踩的坑：<strong>离开校医院之前就要开好，回头补不开。</strong> 没有转诊单直接跑三甲，普通门诊多数学校不按转诊口径报，等级高也不等于报得多。</p>
+<p>急症不一样。高热、急性腹痛、严重外伤、突然呼吸困难这类情况，别为了开单耽误时间，直接去就近公立医院急诊，事后按急诊条款带材料办。国家跨省异地就医政策里也写明，<strong>异地急诊抢救视同已备案</strong>。</p>
+<p>还有个角色要分清：校医院既是首诊的地方，也是很多学校收报销材料、办理赔的窗口，但它不是审批机关，也不自己出钱。</p>
+<h2>异地看病，先备案再结算</h2>
+<p>回家、实习、假期外出时在异地看病，顺序是：<strong>先备案 → 选联网定点医院 → 持医保码或社保卡直接结算。</strong></p>
+<p>备案完成时间要早于入院登记时间。国家医保服务平台 App、国家异地就医备案小程序、国务院客户端小程序都能办；部分高校所在省市还有自己的小程序，比如安徽的「安徽医保公共服务」，选「其他临时外出就医人员」类，系统自动审核，不用等人工。</p>
+<p>按医保发〔2022〕22 号，跨省直接结算执行「<strong>就医地目录、参保地政策、就医地管理</strong>」：哪些药和项目能报看就医地，起付线、报销比例、封顶线看参保地。出院结算前补办备案的，联网医院仍应给你直接结算；已经自费出院后才补备案，就只能按参保地规定申请手工报销。</p>
+<p>没备案、也不属于急诊且未转诊的，待遇会往下调。国家文件规定这类跨省临时外出就医的支付比例降幅原则上不超过 20 个百分点；西北大学校医院 2025 年指南里也写了「降低二十个百分点」，各校各市具体口径以当年文件为准。</p>
+<p>如果来不及直接结算，就先垫付、走<strong>零星报销</strong>：出院后按规定时限把材料交到校医院医保办，由学校汇总报医保部门。中科大、安徽大学的公开流程都是<strong>出院后 6 个月内</strong>提交，不少表格还要辅导员签字。</p>
+<h2>交材料前对一遍</h2>
+<p>零星报销最费时间的不是跑窗口，是来回补材料。交之前按这张清单对一遍（具体以本校当年通知为准）：</p>
+<ul>
+<li><strong>医院发票</strong>：原件，或财政电子票据；自己先留一份复印件或拍照，原件交上去一般不退回；</li>
+<li><strong>出院小结 / 出院记录</strong>：医院盖章；</li>
+<li><strong>费用明细汇总清单</strong>：医院盖章，金额要和发票对得上；</li>
+<li><strong>备案单 / 转诊单</strong>：按本校表格填写，部分学校要辅导员签字；</li>
+<li><strong>门诊病历、检查报告或处方</strong>：门诊报销时用，日期要和发票一致；</li>
+<li><strong>本人银行卡号与开户行</strong>、身份证复印件；</li>
+<li><strong>外伤说明</strong>：摔伤、骨折、交通事故等，通常还要写清经过，并承诺无第三方责任人。</li>
+</ul>
+<p>电子发票能不能直接用、需不需要签承诺书，各校不一样；先问校医院医保办，别把原件交了两遍。</p>
+<h2>医保结完，学平险再报一次</h2>
+<p>学平险不是拿原始发票去报第二遍，而是<strong>在医保结算之后，报剩下的自付部分</strong>。</p>
+<p>以中南财经政法大学医院的中国人保学平险售后通知为例：就诊医院须为中国境内二级（含）以上公立医院，报销必须先医保、后商保；损失金额在 5000 元及以下的拍照线上申请，超过 5000 元的扫描成 PDF 发给理赔服务人员；索赔有效期是自出险之日起 <strong>180 天内</strong>。</p>
+<p>材料大致是这几样：医保结算单、发票（原件或电子票据，并在票据空白处手写「已在 XX 保险申请理赔」及签名日期）、费用清单、出院记录；意外门诊还要门诊病历、检查报告和学院盖章的意外事故证明；另附身份证和银行卡信息。浙江外国语学院的学平险指南走的是「平安好生活」App 自助理赔，逻辑一样：先报案，再上传材料。</p>
+<p><strong>发票原件只有一份。</strong> 医保结算单是用来算「还剩多少能报」的，不是第二张发票；原件交给医保后，商保通常凭结算单和盖章复印件办理，具体认不认复印件，以本校和承保公司条款为准。</p>
+<h2>哪些报不了，哪些数字别套</h2>
+<p>两份保险都有不赔的范围。学平险一般不含疾病门诊、牙齿治疗、体检、美容、矫正、康复、挂床，以及投保前已经发生的事故；意外案件还要看事故是否在保障期间、医院等级是否符合要求。医保也有起付线、目录外自费和封顶线。</p>
+<p>这篇给的是<strong>流程和查法</strong>，不是一张全国通用的价目表。缴费标准、起付线、报销比例、省内是否免备案、零星报销时限与材料、转诊单有效期、学平险保额与免赔额、到账时间，都在变——<strong>一律以参保地医保部门和本校当年通知为准</strong>，学平险另以承保条款为准。</p>
+<p>真要用到时，先打开学校校医院官网的「医保专栏」或问辅导员要当年那份通知，比问任何群里转发的截图都准。找不到官网入口，就按<a href="11-别再问老师在你吗.html">《别再问「老师，在吗」》</a>里的「五件套」问辅导员。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>国家政策：国家医保局办公室、教育部办公厅<a href="https://www.nhsa.gov.cn/art/2023/5/29/art_105_10679.html">《关于做好大学生参加基本医疗保险相关工作的通知》政策解读</a>（2023-05-29）；国家医保局、财政部<a href="https://www.nhsa.gov.cn/art/2022/7/26/art_104_8629.html">《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》（医保发〔2022〕22 号）</a>——备案分类、急诊视同已备案、支付比例降幅与「就医地目录、参保地政策」</li>
+<li>国家平台：<a href="https://fuwu.nhsa.gov.cn/">国家医保服务平台</a>——异地就医备案与医保电子凭证入口</li>
+<li>高校样本（仅作流程参照，以本校最新文件为准）：<a href="https://xsybw.sysu.edu.cn/ybzsxc/51309.htm">中山大学广州校区门诊就医及理赔指引</a>、<a href="https://xyy.xidian.edu.cn/info/1069/3136.htm">西安电子科技大学 2025 年大学生医保门诊报销通知</a>、<a href="https://xsybxt.ustc.edu.cn/S_Article?id=7">中国科学技术大学大学生异地住院备案及报销流程</a>与<a href="https://xsybxt.ustc.edu.cn/S_Article?id=1057">2025 学年大学生医保手册</a>、<a href="https://xyy.ahu.edu.cn/2025/0124/c25608a356993/page.htm">安徽大学参保大学生异地住院报送材料流程</a>、<a href="https://hospital.nwu.edu.cn/info/1010/2783.htm">西北大学大学生医保就医指南（2025 年最新）</a></li>
+<li>本校补充险样本：<a href="https://xyy.zuel.edu.cn/2025/0102/c697a383322/page.htm">中南财经政法大学医院《中国人保学平险售后服务通知》</a>；<a href="https://xsc.zisu.edu.cn/info/1011/3191.htm">浙江外国语学院 2026–2027 学年学生平安保险报销指南</a></li>
+<li>核验日期：2027-01-02；参保地政策与各校流程、材料、时限差异大，一律以参保地医保部门和本校当年通知为准，学平险以承保条款为准；本文不构成理赔或报销承诺</li>
+<li>发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）</li>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成这篇的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-18.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="12-这份手册建议你在出事前翻一次.html">📋 这份手册，建议你在出事前翻一次</a><a href="14-该拿的资助大大方方拿.html">🛡️ 该拿的资助，大大方方拿</a></div>
+</div>
+<div class="footer"><div class="wrap">
+<p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
+<p style="font-size:13px">核验 2027-01-02 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="16-休学这一年会影响找工作吗.html">← 休学这一年，会影响找工作吗？</a> ｜ <a class="navline-a" href="AI-00-先摸底.html">先摸底：你的 AI 使用能力在哪一档 →</a></p></div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
+<script>
+var STEMS=["00-代序", "02-大学第一课-重新认识自己", "03-我不喜欢我的专业", "04-住在一个屋檐下", "09-大学要不要谈恋爱", "10-考完就忘这门课给你留下了什么", "11-别再问老师在你吗", "15-心理咨询不影响评优评先但硬扛影响一切", "05-大学生活本质是一次精力管理", "01-入党", "06-AI都能搜了还学信息检索吗", "07-想保研从推免倒推校园规划", "08-大一就聊找工作是不是想太早了", "12-这份手册建议你在出事前翻一次", "13-挂科了我是不是完了", "14-该拿的资助大大方方拿", "16-休学这一年会影响找工作吗", "17-医保和学平险先报哪一个", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}
+
+(function(){var s=localStorage.getItem('theme')||'auto';apply(s);
+window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
+var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};
+function apply(v){var dark=v==='dark'||(v==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+document.getElementById('tbtn').textContent=v==='auto'?'🌓':(v==='dark'?'🌙':'☀️');}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if((localStorage.getItem('theme')||'auto')==='auto')apply('auto');});
+window.markRead=function(id){var r=JSON.parse(localStorage.getItem('readIds')||'[]');if(r.indexOf(id)<0){r.push(id);localStorage.setItem('readIds',JSON.stringify(r));}};
+window.addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+document.getElementById('bar').style.width=p+'%';});
+window.markRead("17-医保和学平险先报哪一个");
+})();
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 18',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="医保先报，剩下的再拿去学平险问";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-02',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
