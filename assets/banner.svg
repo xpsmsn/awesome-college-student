@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="Awesome College Student · 成长手册">
+  <rect width="1280" height="320" fill="#1E293B"/>
+  <rect x="0" y="0" width="10" height="320" fill="#F59E0B"/>
+
+  <path d="M 850 252 L 935 196 L 1010 236 L 1090 152 L 1170 186 L 1240 128"
+        stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="850" cy="252" r="8" fill="#10B981"/>
+  <circle cx="935" cy="196" r="8" fill="#3B82F6"/>
+  <circle cx="1010" cy="236" r="8" fill="#EF4444"/>
+  <circle cx="1090" cy="152" r="8" fill="#F97316"/>
+  <circle cx="1170" cy="186" r="8" fill="#8B5CF6"/>
+  <circle cx="1240" cy="128" r="11" fill="#F59E0B"/>
+
+  <text x="72" y="126" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="66" font-weight="700" fill="#F1F5F9">Awesome College Student</text>
+  <text x="74" y="192" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="42" font-weight="700" fill="#F59E0B">成 长 手 册</text>
+  <text x="74" y="246" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="25" fill="#94A3B8">每篇一个真问题 · 先给一条心法 · 再告诉你具体怎么做</text>
+  <text x="74" y="288" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="19" fill="#64748B">吴章凡 · 中南财经政法大学辅导员 · 开源给全国大学生</text>
+</svg>
