@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么别人 AI 做得好，我一用就拉胯？ · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>为什么别人 AI 做得好，我一用就拉胯？</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一张「任务交代单」+ 一轮三轮改到能交的示范 + 把好用的存下来的方法</div><blockquote>
+<p><strong>同一个 AI，差距就三层：交代任务、存下方法、给材料与边界</strong></p>
+</blockquote>
+<hr />
+<p>弹药领了，也烧了几次。但你可能还是发现——</p>
+<p>同一份课件、同一个豆包：室友给你一份 30 页的复习提纲，你得到三句正确的废话。</p>
+<p>你回去，照着他那句提示词一字不差地贴进去，换了你的课件。</p>
+<p>结果还是三句话。</p>
+<p><strong>「为什么别人 AI 做得好，我一用就拉胯？」</strong></p>
+<p>先说结论：<strong>多数时候不是模型偏心，是交代任务的方式有差别。</strong> 这种差别可以练，也不用背什么「提示词咒语」。</p>
+<hr />
+<h2>差距拆开看：其实就三层</h2>
+<h3>第一层：提示词——有没有把需求说清楚</h3>
+<p>同一款豆包，有人只问「帮我整理下课件」，有人会问：</p>
+<blockquote>
+<p>「你是我的复习搭子。把这份《XX》的课件整理成 10 个考点，每个考点三句话；最后出 5 道单选题考我，先别给答案。」</p>
+</blockquote>
+<p>后者没用任何隐藏功能——只是<strong>没有让 AI 靠猜去补全信息</strong>。</p>
+<h4>为什么你总觉得「我说了啊」</h4>
+<p>因为我们说话时天然会省略背景。对人，同学可能会追问；对 AI，你不补充，它就只能按常见情况推测。</p>
+<p>你：「帮我把这篇课程论文改得好一点。」
+AI：（开始输出一版「好一点」的通用稿）
+你：（看完还是觉得不满意）</p>
+<p>问题不在「好一点」三个字，而在于 AI 不知道：好一点是更学术，还是更通顺，是补上论证，还是删掉套话。</p>
+<h4>最小可用的交代单</h4>
+<pre><code>【你是谁】大二学生，课程论文场景
+【背景】这是《XX》课的期末作业，老师要求……（题目、字数、评分点）
+【任务】请……（列提纲 / 找漏洞 / 改表达 / 对照评分点）
+【格式】字数、分几段、必须包含什么
+【不要】编造文献、套话、你没提供的数据
+【参考】（可选）老师的评分要求 / 范文 / 你的初稿
+</code></pre>
+<p>不用每次写满六行。优先级是：<strong>任务和格式 &gt; 背景 &gt; 参考 &gt; 不要</strong>。时间紧的时候，前两项说清楚，已经超过很多随口一问。</p>
+<h4>复习提纲：三轮改到能交</h4>
+<p><strong>第一轮（信息太少）</strong>：</p>
+<blockquote>
+<p>帮我整理一下课件。</p>
+</blockquote>
+<p>→ 出来的是「本课程包括三个部分……」——像目录，没法背。</p>
+<p><strong>第二轮（补全要求）</strong>：</p>
+<blockquote>
+<p>你是我的复习搭子。把这份《XX》课件整理成 10 个考点，每个考点三句话，覆盖 PPT 上打星号的部分；最后出 5 道单选题，先别给答案。</p>
+</blockquote>
+<p>→ 能看了，但顺序不对，重点也不准。</p>
+<p><strong>第三轮（补参考、加自查）</strong>：</p>
+<blockquote>
+<p>参考我附的往年考纲：优先保留标「掌握」的章节；删掉你没把握的细节。
+最后用列表帮我核对：10 个考点是否都来自课件？有没有编造的内容？</p>
+</blockquote>
+<p>第三轮多了一个动作：<strong>让 AI 先自查，你再终审。</strong> 这比反复说「再改改」有效得多。</p>
+<h4>迭代比一次完美更重要</h4>
+<p>很多人觉得效果不好，真正原因是<strong>只问一轮就下结论</strong>：「AI 不行」。</p>
+<p>更顺的流程通常是：</p>
+<ol>
+<li>先出一版初稿，哪怕粗糙；</li>
+<li>指出具体问题：「太像教科书了」「第二段和课件原文重复」；</li>
+<li>针对局部重写，而不是整篇推倒；</li>
+<li>自己核对人名、时间、数据，然后交。</li>
+</ol>
+<p>迭代时可以这样说——</p>
+<ul>
+<li>❌ 不够有效：「再好一点」「再专业一点」「不太行」</li>
+<li>✅ 更明确：「开头两句删掉，直接从第二个考点开始」</li>
+<li>✅ 更明确：「第二段和课件重复，压缩成一句」</li>
+<li>✅ 更明确：「语气像给同学讲的，少用『综上所述』」</li>
+<li>✅ 更明确：「只重写第五题，其他部分保持不变」</li>
+</ul>
+<hr />
+<h3>第二层：预设 / Skill——把好用的方法存下来</h3>
+<h4>什么时候值得存</h4>
+<p>一句话判断：<strong>同一件事，你一周内已经用 AI 做过三次以上。</strong> 那就值得存下来。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>可以存下来的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期末复习</td>
+<td>输出格式（考点 + 三句话 + 自测题）、覆盖范围</td>
+</tr>
+<tr>
+<td>课程论文</td>
+<td>提纲模板、老师评分要求、不要出现的表达</td>
+</tr>
+<tr>
+<td>简历 / 面试</td>
+<td>岗位关键词、STAR 结构、不能吹的边界</td>
+</tr>
+<tr>
+<td>小组作业</td>
+<td>分工表模板、汇报结构、会议纪要格式</td>
+</tr>
+</tbody>
+</table>
+<p>存下来的不是「魔法咒语」，而是<strong>你已经想清楚的任务交代单</strong>。</p>
+<h4>预设和 Skill 有什么区别</h4>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>提示词预设</th>
+<th>Skill（技能包）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形态</td>
+<td>一段保存好的话</td>
+<td>一包更完整的说明：步骤、格式、红线、示例</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>单次任务话术稳定</td>
+<td>同类任务多步处理、格式要求稳定</td>
+</tr>
+<tr>
+<td>上手成本</td>
+<td>几乎为零</td>
+<td>略高，产品里已有相关能力</td>
+</tr>
+</tbody>
+</table>
+<p><strong>起步建议</strong>：先用好预设，再试 Skill。</p>
+<p>把最近一次「改到能交」的提示词存进备忘录或产品的自定义预设区。下次同类任务，粘贴、换变量（课程名、章节、老师要求）。</p>
+<p><strong>真事</strong>：我把自己每学期都要发的十几类通知，做成了一个企微应用——把通知正文发给它，它还你一条排版好的趣味通知；又搭了一个 AI 辅导员「鹿晓南」，学生常问的事它先答。预设和 Skill 的终点就是这种：<strong>把重复劳动固化成一个入口。</strong></p>
+<hr />
+<h2>从对话框到文件夹：把用法沉淀下来</h2>
+<p>先说一个很多同学都有的现状：和 AI 的对话记录散落在各个会话里，桌面上躺着「新建文件夹(3)」，上次的提示词再也找不到，文件过期了还得求人重发。</p>
+<p>对话框里的东西，会话一关就散了。<strong>AI 用得好的标志，不是聊得多漂亮，是聊完之后你手里剩下什么。</strong> 所以从今天起，建一个文件夹——这是 AI 使用的沉淀层。</p>
+<h3>最小版：一个文件夹，三个格子</h3>
+<p>在桌面（或你的网盘）建一个文件夹，名字直接叫「AI 工作室」，里面三个格子：</p>
+<table>
+<thead>
+<tr>
+<th>格子</th>
+<th>放什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>喂过的料</strong></td>
+<td>给 AI 看过的原始文件，只读不改</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>成品，命名带日期和版本，如「2027-01-05-v1-开题报告」——<strong>绝不叫「最终版」</strong></td>
+</tr>
+<tr>
+<td><strong>以后还用</strong></td>
+<td>用顺的提示词、改好的模板，按任务命名，如「论文降重-v2」</td>
+</tr>
+</tbody>
+</table>
+<p>配套两条规则：桌面随便堆，每周日清一次进文件夹；所有素材<strong>先脱敏再入库</strong>——含同学姓名、成绩、家庭信息的文件，把敏感列删掉再存（呼应<a href="./AI-09-边界.md">《边界》</a>的隐私线）。</p>
+<h3>复盘：每次项目结束的十分钟</h3>
+<p>每次用 AI 做完一件事，花十分钟在文件夹里建一个 <code>复盘.md</code>，只写四行：</p>
+<ol>
+<li>这次做了什么（一句话）；</li>
+<li>哪句提示词好用（<strong>原文粘贴</strong>）；</li>
+<li>踩的坑和改法（比如「AI 编造了参考文献，改法：让它只基于我给的文献回答」）——坑要写成改法，不是抱怨；</li>
+<li>下次同类任务，直接抄哪一条。</li>
+</ol>
+<p>这个文档唯一的读者，是三个月后的你自己。没人检查它，它也不算绩点。</p>
+<h3>Skill 化：问到第三遍，就该存下来</h3>
+<p>同一个任务，你问 AI 问到<strong>第三遍</strong>以上——把问法沉淀成一个模板。一个能跑通的 Skill 最小三件套：<strong>提示词模板（留好占位符）＋ 步骤清单（交代背景 → 给素材 → 验收）＋ 验收标准</strong>（如「文献必须来自我的文献文件夹」）。落在哪？产品的预设区里、或文件夹里一个「我的 Skills」文档，用哪个粘哪个。</p>
+<p>两条边界：<strong>适合沉淀的是重复、固定类型的任务</strong>（格式转换、固定模板、每周流程）；探索性的学习和创作别流程化——流程会把意外的发现提前掐死。检验句：<strong>如果流程让你不再思考，它就该被删掉。</strong></p>
+<h3>工具的话</h3>
+<p>用支持关联本地文件夹的工具（WorkBuddy 这类），可以把整个文件夹直接喂给 AI，比逐个传文件省事得多；纯对话型工具（豆包、DeepSeek 网页版）就手动附文件，一样能沉淀。至于 Notion、Obsidian 那类笔记软件——不推荐入门，系统自带的文件夹就够了，装了也没人坚持得下来。</p>
+<p>最后一句实话：<strong>先干完活，再沉淀。</strong> 空文件夹毫无价值——结构再漂亮，不复盘、不迭代，Skill 永远出不来。</p>
+<p>连续用两周，如果发现还缺固定步骤（比如「必须先列考点再出题」），再把它扩成 Skill。</p>
+<hr />
+<h3>第三层：给足材料，也划清边界</h3>
+<h4>空手提问，不如带着材料提问</h4>
+<table>
+<thead>
+<tr>
+<th>只给一句要求</th>
+<th>同时附上材料和标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「帮我写一段课程论文的摘要」</td>
+<td>附上论文正文，说明老师要求的摘要结构</td>
+</tr>
+<tr>
+<td>「帮我总结这份文件」</td>
+<td>附上原文，列出必须保留的字段</td>
+</tr>
+<tr>
+<td>「翻译这段内容」</td>
+<td>说明受众、语气、术语表</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上下文越充分，输出越贴近你想要的东西。</strong> 你手里有的背景和材料不提供，它就只能按「常见写法」补全。</p>
+<h4>必须说清的「不要」</h4>
+<ul>
+<li>不要编造我没有提供的参考文献、数据和人名；</li>
+<li>少用「首先 / 其次 / 最后」「综上所述」这类凑字数的表达；</li>
+<li>拿不准的地方标「【待确认】」，不要自己补全。</li>
+</ul>
+<h4>哪一步必须由人完成</h4>
+<p><strong>事实闸</strong>：时间、人名、引用、数据——AI 可以起草，必须由你核对。
+<strong>口径闸</strong>：老师的要求、学校的规定，以正式文件和通知为准，不以 AI 的记忆为准。
+<strong>提交闸</strong>：要交上去、要发出去的东西，最后一遍必须你自己读完。</p>
+<hr />
+<h2>常见误区对照</h2>
+<table>
+<thead>
+<tr>
+<th>❌ 这样用</th>
+<th>✔️ 改成这样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一个问题换个问法试几次，就断定「模型不行」</td>
+<td>给出具体反馈：哪一句不对、希望改成什么样</td>
+</tr>
+<tr>
+<td>看到同学效果好，就觉得人家用了更强的模型</td>
+<td>先问：「你怎么描述需求的？有没有存模板？」</td>
+</tr>
+<tr>
+<td>一上来就研究 Skill、MCP、换模型</td>
+<td>先把任务交代单用熟、存一次有效预设</td>
+</tr>
+<tr>
+<td>AI 初稿不改就直接交</td>
+<td>过一遍事实、口径、提交三道闸</td>
+</tr>
+<tr>
+<td>存了二十个预设，乱到自己都不用</td>
+<td>同类只留一个最新版，标出每次要替换的变量</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>学生的最短路径：课程论文 / 小组作业</h2>
+<ol>
+<li><strong>先自己写 200 字真实想法</strong>，哪怕乱——这是「人主导」的部分。</li>
+<li>用交代单让 AI 帮你列提纲、找逻辑漏洞、改语句，<strong>不是让它替你写全文</strong>。</li>
+<li>迭代两轮，重点改「哪一节看不懂、哪一句像套话」。</li>
+<li>数据、引用、结论自己核对后再提交——<strong>引用要查得到原文才算数</strong>。</li>
+</ol>
+<hr />
+<p>我也有过很多次效果不理想的时候。</p>
+<p>有段时间看别人用 AI 出活又快又完整，第一反应也是「是不是我不会用，是不是模型不一样」。后来把几次不满意的结果摊开对比，发现差距很少来自神秘功能，更多来自三件事：</p>
+<p><strong>我没有把话说完整；我没有把上一次说完整的内容留下来；我没有给它该给的材料。</strong></p>
+<p>这三件事都不算炫酷，但都可以练。</p>
+<p>下一篇，继续在「提问」这个模式里进阶：<strong>一套更完整的对话策略</strong>——复述对齐、反向采访、100 倍目标，来自一线 AI 团队负责人的实战方法。</p>
+<blockquote>
+<p><strong>下一篇：《收藏了 100 条提示词，还是用不好 AI？》</strong></p>
+</blockquote>
+<hr />
+<p><em>本篇改编自 Solutions 站《为什么别人 AI 做得那么好，我一用就不顺？》，案例改为学生场景。</em></p>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-03-领弹药.html">← 上一篇：先别急着充钱：0 元拿到国内 AI 的免费额度</a> ｜ <a class="navline-a" href="articles/AI-11-收藏了100条提示词还是用不好AI.html">下一篇：收藏了 100 条提示词，还是用不好 AI？ →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

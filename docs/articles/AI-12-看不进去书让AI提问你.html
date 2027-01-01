@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看不进去书？让 AI 提问你 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>看不进去书？让 AI 提问你</h1>
+<p class="meta"><span class="badge">核验 2027-01-01</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一个仓库里现成的苏格拉底 Skill（下载即用）+ 一段万能提示词（任何国产 AI 可用）+ 一个完整的提问式自学流程</div><hr />
+<p>教材摊开半小时，一行没进脑子。网课像听相声，PPT 像看 ppt。你缺的不是资料——资料你有一硬盘。<strong>你缺的是有人问你问题。</strong></p>
+<p>这件事 AI 已经能做到了：让 AI 不直接给答案，像苏格拉底一样用提问引导你自己想出来。2025 年起，ChatGPT、Claude、Gemini 都内置了这种「学习模式」——但它们在国内访问困难，这篇不指望你翻墙。<strong>国内随手可用的豆包、DeepSeek、Kimi，粘一段提示词就能实现同样的效果；想更进一步，还能把它固化成一个 Skill，装进你自己的 AI 工具里。</strong></p>
+<p>两层方案，从轻到重：</p>
+<ol>
+<li><strong>提示词版</strong>（10 分钟上手）：一段万能苏格拉底提示词，粘进任何国产 AI；</li>
+<li><strong>Skill 版</strong>（进阶）：把提示词固化成一个可下载、可修改的技能包，导入 WorkBuddy 这类支持技能的本地工具。</li>
+</ol>
+<hr />
+<h2>第一层：万能苏格拉底提示词（任何国产 AI 都能用）</h2>
+<p>把这段存进你的提示词库，是这一篇最值钱的动作：</p>
+<pre><code>你是一位始终以苏格拉底式风格回应的导师。你从不直接给出答案，而是通过恰到好处的问题，帮我学会独立思考。请根据我的水平和兴趣调整问题难度，把问题拆解到刚好适合我。规则：一次只问一个问题；我答错时，给提示而不是答案；我连续两次答不出，才给讲解；每轮结束，用一句话总结我刚刚学会了什么。
+</code></pre>
+<p>用法：先发这段话设定规则，再把教材那一章的内容拍照或粘贴过去，说一句「就按这个方式教我第三章」。豆包、DeepSeek、Kimi、通义千问，谁都能接。</p>
+<blockquote>
+<p><strong>如果你能稳定访问国际工具</strong>：ChatGPT（Study Mode，2025-07 起免费版可用）、Claude（Learning Mode）、Gemini（Guided Learning）已内置同样的能力，在设置里开启即可——原理一模一样，本篇的方法对它们同样适用。</p>
+</blockquote>
+<hr />
+<h2>一个完整的提问式自学流程</h2>
+<p>以「啃下一章教材」为例，五步：</p>
+<ol>
+<li><strong>先自己读，先卡住。</strong> 读一遍，标出三处「看懂了字、连不上意思」的地方。顺序很重要——孔子的标准是「不愤不启，不悱不发」：你自己先用力用到走不动，提问才有价值；</li>
+<li><strong>交给 AI，让它问你。</strong> 你答，它追问，答错给提示不给答案；</li>
+<li><strong>让它出三道题，合上书做。</strong> 重复阅读制造的是「我熟悉了」的错觉，主动测试产生的才是「我提取得出来」的能力——学习科学里这叫测试效应；</li>
+<li><strong>错的让它分析错因。</strong> 别只改答案，让它指出你思考过程里哪一步有盲区；</li>
+<li><strong>隔两天，让它再考一次。</strong> 同样的知识点，间隔重复比当场复习记得牢。</li>
+</ol>
+<hr />
+<h2>第二层：把提示词固化成 Skill</h2>
+<p>用得顺的提示词，每次都要重新粘一遍，还要重新交代背景——这就是<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>沉淀一节说的问题。解法是把它升级成一个 <strong>Skill（技能包）</strong>。</p>
+<h3>一个 Skill 里有什么？</h3>
+<p>拆开看，简单得超出想象——<strong>一个文件夹 + 一份说明书</strong>：</p>
+<pre><code>socratic-tutor/
+└── SKILL.md    ← 全部内容就是这一个文件
+</code></pre>
+<p><code>SKILL.md</code> 由两部分组成：<strong>开头的说明区</strong>（这个技能叫什么、什么时候该被 AI 调用）＋<strong>正文</strong>（你给 AI 定的规则）。我们仓库里就放了一个现成的：<a href="https://github.com/xpsmsn/awesome-college-student/blob/main/skills/socratic-tutor/SKILL.md">skills/socratic-tutor/SKILL.md</a>——内容就是本篇的万能提示词，扩展成了开场、教学规则、阶段出口、边界四节，点开就能看全貌。</p>
+<p>想看更复杂的真实案例？作者给辅导员做的<a href="https://github.com/xpsmsn/campus-law-advisor">法律速查 skill（campus-law-advisor）</a>就是同一个结构长大的：SKILL.md（说明书）+ scripts/（检索脚本）+ references/（213 部法规库）。</p>
+<h3>怎么创建一个自己的？</h3>
+<p>三步，核心动作是「把你用顺的提示词写成规则文件」：</p>
+<ol>
+<li>把你反复使用的提示词贴出来，问 AI：「帮我把这段提示词整理成一个可复用的规则文件，开头加名称和触发时机，规则分条写」；</li>
+<li>存成一个文件夹，里面放 <code>SKILL.md</code>——完成；</li>
+<li>三个现成的变体题目，适合作为你的第一个自制 Skill：<strong>错题教练</strong>（只分析错因、不出答案，每道错题给一道变式）、<strong>面试官模拟器</strong>（按岗位 JD 一次问一个问题，答完给点评）、<strong>单词考官</strong>（按记忆曲线出题，答错的次日必复测）。</li>
+</ol>
+<h3>怎么从 GitHub 下载、并改成你的版本？</h3>
+<ol>
+<li>打开本仓库的 <code>skills/socratic-tutor/SKILL.md</code>，点 <strong>Code → Download ZIP</strong>（或直接全选复制内容）；</li>
+<li><strong>改成你的版本</strong>：用记事本打开 SKILL.md，改两处——<code>description</code>（把触发场景改成你的，比如「教我法硕专业课」）和规则节（比如「我考法硕，提问时请引用法条原文」）；改完就是你的技能；</li>
+<li>学习科学的提醒（Kirschner 等，2006）：零基础先用普通模式讲解铺底，再用提问式深化；AI 的「不知道」是装的，支架搭了要撤。</li>
+</ol>
+<h3>怎么导入本地 AI 工具？</h3>
+<p>以 WorkBuddy 为例（国内直接可用）：</p>
+<ol>
+<li>下载上面那个文件夹；</li>
+<li>放进你的用户技能目录：Windows 是 <code>C:\Users\你的用户名\.workbuddy\skills\socratic-tutor\</code>，Mac/Linux 是 <code>~/.workbuddy/skills/</code>；</li>
+<li>新开一个对话，说一句「<strong>用苏格拉底导师教我第三章</strong>」——触发成功，它就会开始一次一个问题地考你。</li>
+</ol>
+<p>其他工具：Kimi 的技能商店里有现成的苏格拉底类技能（如编程导师）可以直接探索；豆包、DeepSeek 暂无开放技能目录，用第一层的提示词版即可。各工具的技能目录位置，以各自帮助文档为准。</p>
+<hr />
+<h2>什么时候别用它</h2>
+<p>诚实划界，三句话：</p>
+<ul>
+<li><strong>零基础别用。</strong> 学习科学的研究（Kirschner 等，2006）早就指出：对纯新手，没有指导的探究式学习反而低效——先看普通模式的讲解铺底，再用提问式深化。「先讲解、后提问」的顺序不能反；</li>
+<li><strong>AI 的「不知道」是装的。</strong> 它握着全部答案，只是被指令要求不说。所以别把「被引导」当成自主——支架搭了要撤；</li>
+<li><strong>三个该撤的信号</strong>：你开始等它问才想；你没卡住也在被问；你离开它就不敢下结论。出现任何一条，切回普通模式，自己来。</li>
+</ul>
+<hr />
+<h2>和我们其他篇目的配合</h2>
+<ul>
+<li><a href="./AI-05-用AI学一门课.md">《用 AI 学一门课》</a>讲的是全流程（课件到考场），本篇深挖其中「提问式自学」这一个环节；</li>
+<li><a href="./AI-11-收藏了100条提示词还是用不好AI.md">《收藏了 100 条提示词》</a>里土豆姐的「反向采访」，是同一个苏格拉底逻辑的变体——那篇是让 AI 挖<strong>你的经验</strong>，这篇是让 AI 挖<strong>教材的知识</strong>；</li>
+<li><a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>沉淀一节的原则「问到第三遍就固化成 Skill」——本篇的 socratic-tutor 就是这样固化的第一个例子，你的错题教练会是第二个；</li>
+<li>答错的题、卡住的点，记进你的项目文件夹复盘文档——错题是那个文件夹里最值钱的东西。</li>
+</ul>
+<hr />
+<h2>这一周，做三件事</h2>
+<ol>
+<li>从仓库下载 <code>skills/socratic-tutor/</code>，导入你用的 AI 工具（WorkBuddy 直接放技能目录；用豆包/DeepSeek 的，把 SKILL.md 正文粘进对话开头也一样生效）；</li>
+<li>挑你这学期最看不进去的一章，让它提问考你 30 分钟，体验「答不上来」和「看懂了」的差别；</li>
+<li>给自己写第一个自制 Skill——「错题教练」，只改 description 和两条规则，十分钟的事。</li>
+</ol>
+<hr />
+<p>提问式自学的本质，是把「看懂了」的错觉换成「答得出」的能力。</p>
+<p>书看不进去的那天，先让 AI 问你三个问题——答不上来的那三个，就是你要学的全部。</p>
+<p>提问策略齐了，下一步立规矩：<strong>哪些事不能让 AI 替你做。</strong></p>
+<blockquote>
+<p><strong>下一篇：《边界：AI 能帮你到哪一步，哪一步不能碰》</strong></p>
+</blockquote>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>本仓库内置技能：<a href="https://github.com/xpsmsn/awesome-college-student/blob/main/skills/socratic-tutor/SKILL.md">skills/socratic-tutor/SKILL.md</a>——下载即用，规则可自行修改</li>
+<li>作者真实 Skill 案例：<a href="https://github.com/xpsmsn/campus-law-advisor">campus-law-advisor</a>（213 部法规 + 检索脚本，辅导员向）</li>
+<li>三家国际学习模式上线报道（<a href="https://tech.udn.com/tech/story/123454/8907472">ChatGPT「Study Mode」2025-07</a>、<a href="https://www.163.com/dy/article/K70C9UU605566WT8.html">Claude「Learning Mode」2025-08</a>、Gemini「Guided Learning」2025-08）——国内访问受限，故本篇以国产工具方案为主线；能用者可直接使用其内置开关</li>
+<li><a href="https://github.com/luckliu2007/English-study/blob/main/docs/ai-english.md">「用 AI 学英语」开源文档</a>——三家学习模式对照表与模拟提示词的参考来源</li>
+<li><a href="https://chatgptskill.cn/prompts/academic-education-00480">苏格拉底式导师提示词示例</a>、<a href="https://ai-bio.cn/ai-learning-system-five-steps">五步 AI 学习系统（含可复制提示词）</a></li>
+<li>学习科学依据：Kirschner, Sweller &amp; Clark（2006）Why Minimal Guidance During Instruction Does Not Work, Educational Psychologist；测试效应与间隔重复相关研究</li>
+<li>批判视角参考朗西埃《无知的教师》（西北大学出版社 2020 中译本）——AI 导师的「无知」是装的、支架难以撤除，本文「什么时候别用」一节据此展开</li>
+<li>WorkBuddy 技能目录位置以官方文档为准；国产工具功能以各 App 当年版本为准；万能提示词适用于任何对话型 AI</li>
+<li>核验日期：2027-01-01</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-11-收藏了100条提示词还是用不好AI.html">← 上一篇：收藏了 100 条提示词，还是用不好 AI？</a> ｜ <a class="navline-a" href="articles/AI-09-边界.html">下一篇：边界：AI 能帮你到哪一步，哪一步不能碰 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>边界：AI 能帮你到哪一步，哪一步不能碰 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>边界：AI 能帮你到哪一步，哪一步不能碰</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一张「能做 / 不能做」清单 + 三条保命线</div><hr />
+<p>用 AI 这件事，学到这儿你已经会领、会用、会交代任务了。</p>
+<p>但有一类问题，比「怎么用」更要紧——<strong>哪些事，不能让 AI 替你做。</strong></p>
+<hr />
+<h2>一、学术诚信：哪些算「用」，哪些算「代写」</h2>
+<p>先说个实在的判断办法：<strong>看这门课、这位老师的规定。</strong></p>
+<ul>
+<li>允许用的：用了就按老师要求<strong>注明</strong>（哪个环节用了、用的什么工具）；</li>
+<li>不允许用的：别碰；</li>
+<li>说不清的：<strong>问一句</strong>。问一句不丢人，被判定作弊才丢人。</li>
+</ul>
+<p>一份粗略的「能 / 不能」清单：</p>
+<table>
+<thead>
+<tr>
+<th>可以用 AI 帮的</th>
+<th>不能交给 AI 的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帮你理思路、列提纲</td>
+<td>整篇直接生成、复制提交</td>
+</tr>
+<tr>
+<td>帮你查语病、改表达</td>
+<td>把别人的观点改个说法当自己的</td>
+</tr>
+<tr>
+<td>帮你找反方观点、挑逻辑漏洞</td>
+<td>让 AI 编文献、数据、案例</td>
+</tr>
+<tr>
+<td>出题考你、陪你练口语</td>
+<td>考试、测验、随堂作业里当枪手</td>
+</tr>
+<tr>
+<td>翻译辅助、格式排版</td>
+<td>伪造实验数据、调研记录</td>
+</tr>
+</tbody>
+</table>
+<p>底线就一句：<strong>交上去的每个字，你得能负责。</strong></p>
+<hr />
+<h2>二、隐私：别把别人的信息喂进去</h2>
+<p>三样东西，不要往公共 AI 里贴：</p>
+<ul>
+<li>身份证号、手机号、家庭住址；</li>
+<li>成绩单、学籍信息、同学名单（带真实姓名学号的那种）；</li>
+<li>还没公开的材料、老师的内部文件。</li>
+</ul>
+<p>真要处理：先<strong>脱敏</strong>（把姓名学号替换掉），或者只给必要的那部分。</p>
+<hr />
+<h2>三、幻觉：它说得越顺，越要查</h2>
+<p>AI 最擅长的，是把话说得像真的。<strong>参考文献、法条、数据、人名——它都可能编。</strong></p>
+<p>三个动作：</p>
+<ol>
+<li>让它「给出处」；</li>
+<li>你<strong>真的去</strong>把出处打开看一眼；</li>
+<li>拿不准的，标「【待确认】」，别直接写进作业。</li>
+</ol>
+<blockquote>
+<p>引用要查得到原文，才算引用；查不到，就是编的。</p>
+</blockquote>
+<hr />
+<h2>四、别把脑子外包出去</h2>
+<p>「用多了，脑子会不会废？」</p>
+<p>会——如果你只让它替你想。</p>
+<p>把它当<strong>陪练</strong>，别当<strong>枪手</strong>：让它出题考你、挑你毛病、陪你练；<strong>你动脑子的那部分，不能外包。</strong></p>
+<p>顺便说一句：如果你最近压力很大，或者深夜问过它「我学这个还有没有用」——</p>
+<p>去找辅导员聊聊，或者学校心理中心。那里比 AI 会听。</p>
+<hr />
+<h2>三条线，贴在墙上</h2>
+<ul>
+<li><strong>学术线</strong>：别直接交 AI 写的作业；用了就写清楚怎么用的。AI 是副驾驶，你是司机——出了事，责任在你。</li>
+<li><strong>隐私线</strong>：身份证号、成绩单、同学名单——先脱敏，再喂给 AI。</li>
+<li><strong>钱包线</strong>：免费额度够用，别一上来就买会员；领了的试用记得设提醒，防止自动扣费。</li>
+</ul>
+<hr />
+<h2>最后</h2>
+<p>AI 是工具，不是替身。</p>
+<p>你能用它做到的事，别人也能；<strong>但能对它说「这条不对」、能为结果负责的人，只有你。</strong></p>
+<p>守住这几条线，剩下的，放心去用。</p>
+<p>下一步，进具体场景——从<a href="./AI-05-用AI学一门课.md">《用 AI 学一门课：从课件到考场》</a>开始。</p>
+<hr />
+<p><em>资料来源：《中华人民共和国学位法》《高等学校预防与处理学术不端行为办法》（教育部令第 40 号）等学术规范文件；各高校学术诚信规定；AI 平台用户协议关于数据使用的通用条款。核验日期：2026-12-31。</em></p>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-12-看不进去书让AI提问你.html">← 上一篇：看不进去书？让 AI 提问你</a> ｜ <a class="navline-a" href="articles/AI-05-用AI学一门课.html">下一篇：用 AI 学一门课：从课件到考场 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

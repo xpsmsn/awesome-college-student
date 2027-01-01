@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 造一个小工具：你的第一个项目 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>用 AI 造一个小工具：你的第一个项目</h1>
+<p class="meta"><span class="badge">核验 2027-01-01</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一条从「反复出现的麻烦」到「能分享的小工具」的完整路径 + 三个手把手案例 + 卡死时的自救三步</div><hr />
+<p>先交代身份：写下这些字的人，体育专业出身，没受过一天科班训练。但过去一段时间，我在 GitHub 上传了十来个自己写的东西——把 Excel 通讯录十秒变成手机能导入的名片文件、给学院做奖学金评选工作台、搭通知订阅页。</p>
+<p>起点从来不是「我要学编程」，而是<strong>「这件事我不想再做第二遍」</strong>：不想手动抄通讯录，就有了第一个工具；不想让学生错过通知，就有了第二个。工具一直在换，动机从来没换过。</p>
+<p><strong>如果你也有一个反复出现的麻烦，那就是你的第一个项目。</strong> 这一篇手把手带你把它做出来。</p>
+<p>两句前置话：</p>
+<ul>
+<li>先读<a href="./AI-09-边界.md">《边界》</a>再动手——尤其涉及别人的信息时；</li>
+<li>不做这个，你并没有落后于谁。「你也能做」是邀请，不是要求；不做工具，你的大学一样成立。</li>
+</ul>
+<hr />
+<h2>先分工：哪些交给 AI，哪些必须你来</h2>
+<table>
+<thead>
+<tr>
+<th>人来定</th>
+<th>AI 来管</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要解决谁的、什么麻烦</td>
+<td>代码与格式细节</td>
+</tr>
+<tr>
+<td>做出来长什么样</td>
+<td>报错解释与修复方案</td>
+</tr>
+<tr>
+<td><strong>验收标准</strong>（真机能用才算完）</td>
+<td>界面美化</td>
+</tr>
+</tbody>
+</table>
+<p>诚实划界，这不是万能的：2025 年有安全机构测试发现，近半数 AI 生成的代码样本没通过安全测试；某个低代码平台上线的上千个应用里，也查出过批量数据泄露。所以三条线记牢——<strong>自用小工具、一次性原型，放手做；涉及他人数据、登录、支付的功能，逐行人审；AI 只实现你描述的需求，你没说的安全约束，它不会主动写。</strong></p>
+<p>保命规则，先学再开工：<strong>每次改动之前，把当前能跑的版本另存一份。</strong> 新手的第一个项目大多死于「越改越烂」——存档让你永远有退路。</p>
+<p>卡死了？自救三步：</p>
+<ol>
+<li>把<strong>完整报错原文</strong>（浏览器按 F12 打开控制台，整段复制）连同「我刚才做了什么」贴回给 AI，问：「怎么修，只改这一处」；</li>
+<li>重述需求：「我没说清楚，重新来——我要的是……」；</li>
+<li>降级目标：「先删掉 XX 功能，只保留 XX，能跑就行」。</li>
+</ol>
+<p><strong>开工第一步：建一个项目文件夹。</strong> 三个格子就够——「喂过的料」「产出」「以后还用」，素材里有同学的名单、成绩，先脱敏再存（细节见<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>的沉淀一节）。这个文件夹会跟着项目一起长大：提示词、版本、复盘，最后攒成你自己的 Skill。</p>
+<hr />
+<h2>案例一：班级名单转 vcf——顺手学会「复刻」（15 分钟）</h2>
+<p><strong>麻烦</strong>：开学建班群，班长把「姓名+手机号」名单发群里，每人手动存通讯录存到眼瞎。
+<strong>做完你手里有什么</strong>：一个 .vcf 文件，手机一键导入全班联系人；外加人生第一次「复刻」一个真实开源项目。</p>
+<ol>
+<li><strong>先复刻</strong>：打开 <a href="https://github.com/xpsmsn/phone-hero">Phone Hero 仓库</a>——一个真实开源项目的全部源码。点右上角 <strong>Fork</strong>（复刻一份到你自己的账号），或 Code → Download ZIP 直接下载。你的校园网一般可以直连 GitHub；打不开也别慌，ZIP 下载有时会卡住——怎么开启访问，市面有 Watt Toolkit（原名 Steam++）这类工具，<strong>自己搜、自己试</strong>，这就是你的第一次检索实战（方法见<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>）。</li>
+<li><strong>读懂它</strong>：README 是项目说明书，先读它。看不懂的词扔给 AI：「用高中生能懂的话，解释这个 README 在讲什么。」</li>
+<li><strong>跑起来</strong>：按 README 的方式运行（成品一般放在 Releases 里，双击即用），转一份你的班级名单，手机导入，<strong>抽查三个人的姓名和电话</strong>——「看起来对」和「能用」是两回事。</li>
+<li><strong>改一处</strong>：嫌输出文件名不合适？打开仓库里的源码文件让 AI：「这段代码把输出文件名固定成了 contacts.vcf，帮我改成按班级命名，比如『数学2301.vcf』，只改这一处。」改完在网页上提交（commit）——<strong>这就是你的第一次 Git 提交</strong>，全程不用命令行。</li>
+<li>卡点：iPhone 要先把 vcf 存进「文件」App 再导入；Fork 按钮没反应，先确认自己登录了 GitHub。</li>
+</ol>
+<p><strong>进阶</strong>：把「从 Excel 复制粘贴」也省掉——让 AI 教你怎么把带表头的整段 Excel 内容直接清洗成名单；再进一步做成网页版（做法见案例二），同学自己粘贴自己导，不用每次找你。</p>
+<p>做完了？文件直接发班群——你刚刚复刻、修改并分享了一个开源工具。GitHub 三板斧（Fork、Commit、Pages），你已经拿到两把。</p>
+<hr />
+<h2>案例二：本地课表客户端——手机、Windows、安卓三端（40 分钟）</h2>
+<p><strong>麻烦</strong>：课表锁在教务系统里，手机看不方便，Windows 上更没法看；期末和 DDL 也老忘。
+<strong>做完你手里有什么</strong>：一个属于你的<strong>本地课表客户端</strong>——同一份单文件网页，Windows 双击打开、手机扫码使用。技术路径和我的<a href="https://github.com/xpsmsn/zuel-student-workstation">学生工作台</a>一模一样：单文件 HTML + 原生 JS。</p>
+<ol>
+<li>对 AI 说：<strong>「做一个单文件 HTML 本地课表：顶部显示当前周次和距 2027-06-28 期末考试的倒计时；中间是课程表格，星期一到星期日各一列，每门课用不同颜色区分，包含时间、地点、老师；课程数据写在代码里，方便我以后自己改。手机打开也要好看，不要引用外部资源。」</strong></li>
+<li><strong>验证</strong>：存成 <code>index.html</code>，双击打开——倒计时在动，课表颜色分明；再<strong>核对课表内容</strong>（数据正确性由你验收，AI 不知道你的课）；</li>
+<li>不满意就改，一次一处：「周三的课不对，替换为……」「背景太压抑，换清爽蓝白校园风」；</li>
+<li><strong>发布到 GitHub Pages</strong>：新建仓库 → 网页上传 <code>index.html</code> → Settings → Pages → 选 main 分支 root → Save——三板斧的最后一把，你集齐了；</li>
+<li><strong>扫码同步到手机</strong>：Pages 生效后（最长 10 分钟），电脑浏览器打开你的网址，用地址栏的分享/二维码功能（或任意免费二维码工具）生成二维码——手机扫一下，课表就到了手机上。安卓、iOS 都可以「添加到主屏幕」，它就成了一个「App」。Windows 双击本地文件、手机扫码在线版，<strong>同一份代码，三个端</strong>；</li>
+<li><strong>进阶（原生多端）</strong>：想做成真正的桌面/手机应用？我的工作台就是用 <a href="https://github.com/xpsmsn/zuel-student-workstation">Tauri</a> 把同一份网页打包成 Windows 客户端的——技术路径已经趟平，想跟就让 AI 带你走。</li>
+</ol>
+<p>卡点：注册验证邮件收不到，等一分钟换浏览器；页面白屏先强刷缓存；课表写错了别怪 AI——数据是你给的，它只负责排版。</p>
+<h3>新手四大坑，速查表</h3>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>多半是</th>
+<th>一句话解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面打开白屏</td>
+<td>缓存没刷 / HTML 结构断了</td>
+<td>强制刷新；F12 看控制台红色报错贴回给 AI</td>
+</tr>
+<tr>
+<td>网址 404</td>
+<td>文件名不是 index.html，或 Pages 还没生效</td>
+<td>改名重传；等满 10 分钟再刷</td>
+</tr>
+<tr>
+<td>手机导入联系人失败</td>
+<td>vcf 格式或编码不对</td>
+<td>让 AI「按 vCard 3.0 标准重新输出」</td>
+</tr>
+<tr>
+<td>中文全是乱码</td>
+<td>保存编码不是 UTF-8</td>
+<td>记事本另存为，编码选 UTF-8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>案例三：班级主页，挂上 GitHub（2 小时）</h2>
+<p>班群每学期重复回答同样二十个问题，通知永远沉底。干脆给班级做一个<strong>主页</strong>，挂上 GitHub Pages：公告区（最新通知置顶）、课表共享（直接嵌案例二的页面）、常见问题（选课 / 奖助 / 报销 / 办卡，点击展开）、班委名单与值日表。</p>
+<p>做法同案例二：把内容整理好喂给 AI，生成单文件页面，挂上 Pages，二维码发进班群。<strong>验证</strong>：搜索「报销」能命中对应条目；手机打开不 404。</p>
+<p>进阶是真正的 Git 协作：把仓库共享给班委，谁有新通知，谁自己在网页上改一行、提交一次——提交记录就是班务日志。<strong>隐私线</strong>：成员名单只留姓名和角色，手机号、学号、宿舍号不上页面。</p>
+<p>这个做完，它就是你留给下一届的东西。</p>
+<hr />
+<h2>下一个项目</h2>
+<p>三个案例走完，你已经体会到了那个范式：<strong>你定需求和验收，AI 出活和解释；一轮一轮迭代，直到「这版解决了我的麻烦」。</strong></p>
+<p>下一个项目从哪来？还是那个办法——<strong>找一件你不想再做第二遍的事。</strong> 社团排班、班费记账、讲座抢票提醒、背单词记录：每一件反复出现的麻烦，都是一个项目。</p>
+<p>每做完一个，回到你的项目文件夹，花十分钟填一页复盘——攒到同一个问法出现第三次，它就该变成你的 Skill 了（怎么攒，见<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>）。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>作者开源项目：<a href="https://github.com/xpsmsn/phone-hero">Phone Hero</a>、<a href="https://github.com/xpsmsn/zuel-student-workstation">zuel-student-workstation</a> 等，思路可复用，代码以仓库最新版为准；本文思路重于截图</li>
+<li>AI 生成代码的安全数据来自 2025 年公开报道与第三方安全测试，引用以提醒人审，不构成对任何平台的评价</li>
+<li>GitHub Pages 界面可能更新，以官方文档为准</li>
+<li>核验日期：2027-01-01；案例在不同机型与浏览器上的表现可能有差异，卡住欢迎提 Issue</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-08-用AI找工作.html">← 上一篇：用 AI 找工作：简历、面试、看岗位</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

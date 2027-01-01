@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我也有豆包，怎么没这个效果？ · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>我也有豆包，怎么没这个效果？</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一张「新来的同事」对照表 + 一份名词速查表</div><blockquote>
+<p><strong>什么是 AI：先把模型、客户端、提示词和 Agent 分清楚</strong></p>
+</blockquote>
+<hr />
+<p>你终于忍不住了，问室友：「你那个复习提纲怎么弄的？提示词发我一下。」</p>
+<p>他发来一句：「你是我的复习搭子。帮我把这份课件整理成 10 个考点，每个考点三句话；最后出 5 道单选题考我，先别给答案。」</p>
+<p>你照着贴进去，换了你的课件。</p>
+<p>它回你的……还是三句话。</p>
+<p><strong>「我也有豆包，怎么没这个效果？」</strong></p>
+<p>类似的对话还有很多：</p>
+<blockquote>
+<p>「我用的是 DeepSeek。」</p>
+<p>「是不是 GPT 更强？」</p>
+<p>「豆包、DeepSeek、GPT……到底谁是哪个？」</p>
+</blockquote>
+<p>日常聊天这么讲没问题。但真要学别人怎么用，名字混在一起，经验就传不过来。</p>
+<p>这一篇做件基础的事：把模型、客户端、提示词、预设、联网、Skill、MCP、API、Agent 这些词，用人话捋一遍。</p>
+<p>先说结论：</p>
+<p><strong>用得好，不一定靠什么神秘工具。多数差距，首先来自需求有没有说清楚；其次才是模板、联网、技能包和接口。</strong></p>
+<hr />
+<h2>一个比喻：把 AI 想成新来的同事</h2>
+<p>后面的概念，都挂在这个比喻上。</p>
+<p>新来的同事学历很好、记性很好、随叫随到。但你不说清楚，他只能猜；你给的背景和标准越具体，他交出来的结果越靠谱。</p>
+<table>
+<thead>
+<tr>
+<th>新同事的什么</th>
+<th>对应 AI 概念</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>他的脑子</td>
+<td><strong>模型</strong></td>
+<td>真正负责理解和生成内容的能力</td>
+</tr>
+<tr>
+<td>你和他沟通的窗口</td>
+<td><strong>客户端 / App</strong></td>
+<td>豆包、DeepSeek、ChatGPT 这些对话界面</td>
+</tr>
+<tr>
+<td>他所属的单位</td>
+<td><strong>模型服务商</strong></td>
+<td>提供模型和服务的公司</td>
+</tr>
+<tr>
+<td>跨单位协作的标准手续</td>
+<td><strong>API</strong></td>
+<td>让程序按标准方式调用模型能力</td>
+</tr>
+<tr>
+<td>手续上的凭证</td>
+<td><strong>API Key</strong></td>
+<td>证明调用者身份，不能外传</td>
+</tr>
+<tr>
+<td>你交代任务时说的话</td>
+<td><strong>提示词</strong></td>
+<td>你给 AI 的任务说明</td>
+</tr>
+<tr>
+<td>常用办事模板</td>
+<td><strong>提示词预设</strong></td>
+<td>保存下来、可重复使用的提示词</td>
+</tr>
+<tr>
+<td>允许他查资料</td>
+<td><strong>联网搜索</strong></td>
+<td>让 AI 先检索网页，再回答</td>
+</tr>
+<tr>
+<td>岗前培训材料</td>
+<td><strong>Skill（技能包）</strong></td>
+<td>某类任务的步骤、格式和规范</td>
+</tr>
+<tr>
+<td>可访问的业务系统权限</td>
+<td><strong>MCP</strong></td>
+<td>连接文档、数据、浏览器等外部工具的标准接口</td>
+</tr>
+<tr>
+<td>能独立跑完一段流程</td>
+<td><strong>Agent（智能体）</strong></td>
+<td>能规划步骤、调用工具并执行任务的 AI 应用</td>
+</tr>
+</tbody>
+</table>
+<p>这张表可以先收藏。后面再遇到新名词，大多能放回这个框架里。</p>
+<hr />
+<h2>一、公司、模型和软件不是一回事</h2>
+<p>我们常说的豆包、DeepSeek、GPT，其实可能分别指公司、模型或软件。</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>更准确的理解</th>
+<th>比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>豆包</strong></td>
+<td>字节跳动提供的 AI 应用，背后运行相应模型</td>
+<td>沟通窗口</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>可能指公司、模型，也可能指同名应用</td>
+<td>公司、大脑、窗口共用一个名字</td>
+</tr>
+<tr>
+<td><strong>GPT</strong></td>
+<td>OpenAI 的模型系列名称</td>
+<td>「大脑」的系列名</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>OpenAI 提供的对话应用</td>
+<td>沟通窗口</td>
+</tr>
+</tbody>
+</table>
+<p>一个简单的判断方法：</p>
+<ul>
+<li>听起来像<strong>应用名</strong>的，通常是客户端；</li>
+<li>带<strong>版本 / 型号</strong>的，通常是模型；</li>
+<li>听起来像<strong>公司 / 机构</strong>的，通常是模型服务商；</li>
+<li>带 Code、Copilot、Design 等<strong>任务词</strong>的，通常是面向某类工作的产品功能。</li>
+</ul>
+<p>具体型号更新很快，这里不罗列版本号。判断时以各官网和应用内说明为准。</p>
+<hr />
+<h2>二、效果差距一般出在这六个地方</h2>
+<p>回到开头的问题：「我也有豆包，为什么效果不一样？」</p>
+<p>对学生来说，差距一般出在这六个地方：</p>
+<table>
+<thead>
+<tr>
+<th>差距在哪儿</th>
+<th>一句话说清</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>提示词</strong></td>
+<td>有没有把「你是谁、背景、要做什么、什么格式、给谁看」说完整</td>
+</tr>
+<tr>
+<td><strong>提示词预设</strong></td>
+<td>有没有把好用的交代存成模板，下次只换变量</td>
+</tr>
+<tr>
+<td><strong>联网搜索</strong></td>
+<td>需不需要它先查最新的通知、校历、网页资料</td>
+</tr>
+<tr>
+<td><strong>Skill</strong></td>
+<td>有没有一份「这类事该怎么做」的规范</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>要不要它连你的文档、知识库、日程</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>要不要它按目标自己跑多步，最后把结果交给你验收</td>
+</tr>
+</tbody>
+</table>
+<p>前三个，读完可以自己练；后三个，等真遇上了再学。</p>
+<blockquote>
+<p>其中「提示词」「预设」「给材料与划边界」这三层具体怎么练，见 AI 协作 04《为什么别人 AI 做得好，我一用就拉胯》。</p>
+</blockquote>
+<hr />
+<h2>三、API 和 API Key 是什么</h2>
+<p>API 是程序之间调用模型能力的标准接口。</p>
+<p>平时用网页或 App，一般碰不到 API。但如果你以后想自己写个小工具、接个小程序，或者进实验室做项目，就会看到 API 地址和密钥。</p>
+<p>API Key 相当于调用凭证：</p>
+<ul>
+<li>不要发到公开文章、截图或代码仓库；</li>
+<li>不要贴进大群和非信任对话；</li>
+<li>发现泄露，及时去服务商后台吊销或重置。</li>
+</ul>
+<hr />
+<h2>四、学生先掌握三件事就够了</h2>
+<p>概念很多，但真正影响日常使用的动作很少：</p>
+<ol>
+<li><strong>先固定一个顺手的主力工具。</strong> 先把一个客户端用熟，不必注册所有产品。</li>
+<li><strong>把任务说完整。</strong> 至少说清角色、背景、任务、格式、受众。</li>
+<li><strong>重要内容必须人工核对。</strong> 时间、人名、数字、政策表述、引用——不能直接用 AI 初稿。</li>
+</ol>
+<p>至于预设、Skill、MCP、API、本地部署：等真遇上了再学。工具是拿来解决问题的，不是拿来给你添一门课的。</p>
+<hr />
+<h2>名词速查表</h2>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>通俗理解</th>
+<th>学生需要掌握到什么程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI</td>
+<td>能理解和生成内容的一类技术</td>
+<td>会用常见应用即可</td>
+</tr>
+<tr>
+<td>大模型 / LLM</td>
+<td>提供理解和生成能力的模型</td>
+<td>知道它不是数据库，也可能出错</td>
+</tr>
+<tr>
+<td>客户端 / App</td>
+<td>对话和操作界面</td>
+<td>要会基本使用</td>
+</tr>
+<tr>
+<td>提示词</td>
+<td>给 AI 的任务说明</td>
+<td>要会写清楚需求</td>
+</tr>
+<tr>
+<td>提示词预设</td>
+<td>可复用的提示词模板</td>
+<td>会保存和替换变量</td>
+</tr>
+<tr>
+<td>联网搜索</td>
+<td>先检索网页再回答</td>
+<td>会开启并核对来源</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>某类任务的工作规范</td>
+<td>知道用途，会用现成技能包</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>连接外部工具和数据的标准接口</td>
+<td>知道它是受控连接方式</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>能执行多步任务的智能体</td>
+<td>会描述目标，也会验收</td>
+</tr>
+<tr>
+<td>API</td>
+<td>程序调用服务的接口</td>
+<td>了解即可</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>调用接口的密钥</td>
+<td>不公开、不转发</td>
+</tr>
+<tr>
+<td>本地模型</td>
+<td>在本机或服务器运行的模型</td>
+<td>有数据需求再考虑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>我刚开始听到 Skill、MCP、Agent 这些词时，也担心自己是不是落伍了。后来把它们放回真实的事里，发现核心并不神秘：</p>
+<p><strong>把需求说清楚，把有效方法存下来，把该核对的内容核对好。</strong></p>
+<p>工具会不断换名字，但这三件事不会很快过时。</p>
+<p>现在你已经认识这位「新同事」了。下一篇，我们去给它把「弹药」领来。</p>
+<blockquote>
+<p><strong>下一篇：《先别急着充钱：0 元拿到国内 AI 的免费额度》</strong></p>
+</blockquote>
+<hr />
+<p><em>本篇改编自 Solutions 站《什么是 AI：先把模型、客户端、API、MCP 和 Agent 分清楚》，案例改为学生场景。</em></p>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-01-先立心.html">← 上一篇：AI 来了，先被替代的不是你</a> ｜ <a class="navline-a" href="articles/AI-03-领弹药.html">下一篇：先别急着充钱：0 元拿到国内 AI 的免费额度 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

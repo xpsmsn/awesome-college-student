@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 做竞赛：从找赛道到答辩 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>用 AI 做竞赛：从找赛道到答辩</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<hr />
+<p><strong>先说结论</strong></p>
+<ul>
+<li>比赛评的是你做出来了什么；AI 能帮你少走弯路，不能替你上场。</li>
+<li>大创是项目，不是比赛；先找往年通知，按截止日倒推。</li>
+<li>AI 最好的位置：坐在角落里的「挑剔评委」。</li>
+</ul>
+<p><strong>今天就能做</strong>：去学校教务或团委官网，搜一次「大创」或「挑战杯」的往届通知，把时间和条件抄下来。</p>
+<hr />
+<p>这个场面我每年都要见上几回。</p>
+<p>宿舍里你正刷手机，室友抱着一台笔记本回来，随手往桌上一放，一张证书滑出来——大二，进了实验室，名字还挂在某个比赛的获奖名单里。你问了句「什么比赛呀」，他说了个简称，你点点头，假装听懂了。等他出门，你打开班群往回翻，翻到上学期发过的一条通知，写着「大创申报」，你当时划过去了。</p>
+<p>现在你心里真正的问题是这两句：</p>
+<p><strong>「『大创』到底是什么？我连从哪儿报名都不知道，是不是已经晚了？」</strong></p>
+<p>不晚。但我得先把一句话拍在这儿：<strong>比赛这件事，AI 帮不了你「赢」，只能帮你「少走弯路」。</strong> 谁要是跟你说用了哪个工具就能拿奖，你离他远一点。</p>
+<hr />
+<h2>先把「比赛」这两个字拆开</h2>
+<p>学生嘴里的「比赛」，其实是三样东西混着说。混着说，人就容易慌。</p>
+<table>
+<thead>
+<tr>
+<th>你听到的</th>
+<th>到底是什么</th>
+<th>谁在管</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「大创」</td>
+<td>大学生创新创业训练计划。它是<strong>项目</strong>，不是比赛：申报立项 → 做一年 → 中期检查 → 结题</td>
+<td>学校本科生院（教务处）/ 创新创业学院</td>
+</tr>
+<tr>
+<td>「挑战杯」「创新大赛」这一类</td>
+<td>拿作品或项目去比的<strong>竞赛</strong>，先有东西，再去比</td>
+<td>团委 / 教务 / 主办单位</td>
+</tr>
+<tr>
+<td>「数模」「电赛」这一类</td>
+<td>学科<strong>竞赛</strong>，按赛题在规定时间里做出来</td>
+<td>学院 / 学会</td>
+</tr>
+</tbody>
+</table>
+<p>先把最大的误会纠正过来：<strong>「大创」不是一场考试，它是一笔给你做项目的经费，一个「立项」的名分。</strong> 很多竞赛作品，就是从大创立项里长出来的。你把它当成比赛，就会一直等一个报名入口；其实它在等你的，是一个选题。</p>
+<p>那目录去哪儿看？就三个地方：</p>
+<ul>
+<li>学校<strong>教务处、团委</strong>网站的「通知公告」，搜关键词：大创、学科竞赛、创新创业；</li>
+<li>学院的<strong>学科竞赛认定目录</strong>（有的挂在教务网，有的只在学院群文件里）——这张表才决定哪些奖算数、算哪一类、保研加不加分；</li>
+<li>中国高等教育学会每年发布的<strong>高校竞赛榜单（竞赛目录）</strong>，可以拿来了解全国层面大致认哪些。</li>
+</ul>
+<p><strong>这件事别问 AI。</strong> 你问它「我们学校哪些比赛能加分」，它答得越流畅你越要当心——它没见过你们学院今年的文件。目录只认学校和学院发的原文，AI 只用来帮你<strong>读</strong>目录、<strong>理</strong>时间，不是用来<strong>生成</strong>目录的。</p>
+<hr />
+<h2>我的判断：AI 是坐在角落里的评委，不是你的参赛队员</h2>
+<p>我做了几年辅导员，见过两种用 AI 的学生。</p>
+<p>一种，把比赛名往 AI 里一丢：「帮我写一份大创申报书，人工智能方向，字数不限。」出来一万字，结构漂亮、术语齐全，他改了几个标题就交了。评审翻两页就放下了——<strong>里面没有一个数字是他自己测的，没有一个坑是他自己踩的</strong>。这种稿子有个共同特征：它什么都说了，但换一个题目贴上去也成立。</p>
+<p>另一种，脑子里揣着一个真问题：实训楼那台设备老是排队、学院的二手教材流转全靠微信群接龙、社区里老人不会用手机挂号。他把问题丢给 AI，不是让它「写」，是让它<strong>挑刺</strong>：「这个题目是不是早就有人做了？一个本科生一年做得完吗？评委会追着问什么？」</p>
+<p><strong>比赛看的是你做出来了什么。</strong> 这话听着像废话，但我见过的大多数落选稿子，死因都是「只有想法，没有做过的事」。</p>
+<p>所以这一篇里，AI 的位置很固定：一个<strong>专门找你茬的评委</strong>，一个<strong>帮你把表格填齐的助教</strong>。它不上场。</p>
+<hr />
+<h2>具体怎么用：六个动作，按顺序来</h2>
+<h3>动作一：把往年通知喂给它，做一张倒推时间表</h3>
+<p>别问 AI「什么时候开始报名」。自己去教务、团委网站，把<strong>近两年</strong>的通知原文存下来（老师手机号、群号删掉），丢给它：</p>
+<pre><code>你是我的竞赛助理。下面是我校近两年的 XX 比赛通知原文。
+请整理成一张表：比赛全称 / 主办单位 / 报名截止 / 要交的材料 /
+组队人数要求 / 对年级和专业的限制 / 获奖名单是否公示。
+通知里没写清的，写「通知未说明」，不要猜。
+最后按今天倒推：我还剩几周，每周各要完成什么。
+</code></pre>
+<p>读通知是 AI 的强项，<strong>前提是它读的是真通知</strong>。它脑子里那句「一般三月份开始」，不作数。</p>
+<h3>动作二：让它当「挑剔评委」，帮你筛选题</h3>
+<p>选题阶段最容易自嗨。你觉得自己这个点子绝了，其实上一届就有人做完了。把 AI 摆成一个不留情面的评委：</p>
+<pre><code>你是一个很挑剔的评审，带过很多本科生项目，最烦「大而空」。
+我的题目是：______。
+我的真实情况：大二，每周大约能投 10 小时，会用的工具是 ______，
+指导老师的方向是 ______，我手头能拿到的资源是 ______。
+请逐条回答：
+1. 这个题目用一句话说清要解决什么问题？说不清就直接说「说不清」。
+2. 给我 10 个评审最可能当场问倒我的问题，按刁钻程度排序。
+3. 对本科生来说，这题最大的风险是「太大」「太小」还是「没新意」？
+4. 如果只能保留一个创新点，保留哪个、砍掉哪些？
+不要安慰我，直接说问题。
+</code></pre>
+<p>它抛的十个问题，你能接住七个，这题还能做；只能接住两三个，要么缩小，要么换。</p>
+<p>它还会顺嘴说「这类项目往届可能已有类似工作」——<strong>这句只能当线索，不能当结论</strong>。它记不住你们学校的往届立项名单，也说不准全国谁做过。接下来你得自己去翻：学校的大创项目库、往届获奖公示、知网里搜一搜同题目的论文。<strong>真查过一遍，再决定换不换题。</strong></p>
+<h3>动作三：列申报书结构，但学校模板永远排在前面</h3>
+<p>申报书的目录，学校基本都给模板。顺序永远是：<strong>学校模板 &gt; AI 给的结构</strong>。把模板目录贴给它：</p>
+<pre><code>这是我校《大学生创新创业训练计划项目申报书》的目录：
+（粘贴目录，如：项目简介 / 立项依据 / 研究内容与目标 / 实施方案 /
+创新点 / 进度安排 / 预期成果 / 经费预算 / 团队分工）
+请逐项告诉我：这一栏评审最想看到什么、最不想看到什么、常见的失分点。
+每项给一条 50 字以内的写作要点，不要替我写正文。
+</code></pre>
+<p>它给你的是「每一栏该往哪儿使劲」，正文还得你自己写。<strong>申报书里最打动人的那句，往往是「我们试了三次都失败，第四次是因为……」。</strong> 这种句子 AI 写不出来，它没试过。</p>
+<h3>动作四：分工表，直接要一张能贴到群里的表</h3>
+<p>组队最常见的死法：所有人都以为别人在做。用 AI 把分工落到纸上：</p>
+<pre><code>我们是一个 4 人本科生团队，周期 8 个月，目标是在 ____ 前做出 ____。
+成员：A（擅长 ____，每周可投 __ 小时）、B ……、C ……、D ……。
+请生成一张分工表，列：任务模块 / 负责人 / 配合人 / 开始时间 /
+截止时间 / 交付物 / 验收标准。
+要求：每人同时在手的任务不超过 2 项；关键节点前留 1 周缓冲；
+标出哪些环节必须经指导老师确认后才能往下走。
+</code></pre>
+<p>表拿到手，<strong>发到群里，让每个人回一句「收到，我负责的是……」。</strong> 没回的那位，第一次开会就当面问清楚。</p>
+<h3>动作五：答辩 PPT 大纲，再让它当评委盘你十轮</h3>
+<p>答辩最怕的不是没做出来，是做了却讲不明白。PPT 先让 AI 出骨架，肉你自己填：</p>
+<pre><code>我要做一个 8 分钟的答辩，题目是 ____，评委是 ____ 方向的老师。
+请给一份 10 页以内的 PPT 大纲，每页写清：标题、这一页只讲哪一件事、
+配什么图（照片 / 流程图 / 数据图 / 对比表）、口播不超过几句话。
+要求：第 2 页讲清「要解决什么问题」，第 3 页讲「别人怎么做、我们哪里不一样」，
+最后两页讲「做到了哪一步、下一步怎么走」。
+</code></pre>
+<p>然后是最值钱的一步——<strong>模拟评委提问</strong>：</p>
+<pre><code>你现在是答辩现场的评委。你只有 10 分钟，你很不耐烦，你会打断我。
+先问第一个问题，只问一个；等我回答完再问下一个，并且针对我的回答追问。
+一共问 10 个。全部问完后给我一份点评：
+哪些问题我答得含糊、哪些数据我没说来源、哪个地方我在硬撑。
+</code></pre>
+<p>一定要一问一答地来。<strong>它要是一次把十个问题全吐出来，你也就一眼扫完，等于没练。</strong> 最好拿手机架着录一遍，回放时你会发现自己「嗯……那个……」了二十次。</p>
+<h3>动作六：招募队友的文案 AI 写，人得你自己去找</h3>
+<pre><code>帮我写一段招队友的文案，发学院群和朋友圈。
+项目：______（一句话说清做什么、做到哪一步了）
+缺的人：______（具体到会什么：剪视频 / 写前端 / 跑问卷 / 做财务测算）
+投入：每周约 __ 小时，持续 __ 个月，有 / 无 经费或补贴
+我们已有的：______
+要求：150 字以内，不喊口号，不写「有梦想你就来」，讲清楚来了要干什么。
+</code></pre>
+<p>文案发出去，<strong>接下来靠人</strong>。一个一个私聊，就问三句：你每周能投多少时间？你之前干过什么类似的事？你想从这件事里拿走什么？——第三个问题答不上来的人，多半第三周就消失了。</p>
+<hr />
+<h2>我带的那个学生，是这么起步的</h2>
+<p>化名叫小许，大二，成绩中游，来找我时第一句话是：「老师我啥也没有，是不是不用想比赛了。」</p>
+<p>我让他先别想奖，干一件事：把学院近三年的大创立项名单和结题题目拉出来，一条一条看。看完他说了句实话——「原来我们学院每年有一半的题目，长得都差不多。」</p>
+<p>然后他把自己那个点子丢给 AI，当评委盘了三轮。被问到「你这个和去年那个有什么区别」时，他卡住了。他没硬撑，回去把切口缩小了：原来想做「校园二手交易平台」，缩成「只做教材循环」。再拿去找老师，老师说这个可以做，还帮他指了一个能借数据的实验室。</p>
+<p>后面没什么戏剧性：报了校级，做了大半年，中期检查被批「进度太慢」，熬夜补了一轮。<strong>结果不重要</strong>——重要的是他大二结束时，清楚自己明年要做什么了，而不是像年初那样，连「大创」两个字什么意思都要偷偷搜。</p>
+<hr />
+<h2>几个坑，我提前给你挑明</h2>
+<table>
+<thead>
+<tr>
+<th>❌ 别这么干</th>
+<th>✔️ 该这么干</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>让 AI 编一组「看起来很漂亮」的实验数据、问卷结果、用户量</td>
+<td>数据必须是你真测出来、真问出来的；没有就写「暂无」，写清下一步怎么测</td>
+</tr>
+<tr>
+<td>抄往届获奖作品，改个标题换个封面</td>
+<td>往届立项和获奖作品基本都公开，查重、比对都做得到；结构可以借鉴，内容不能搬</td>
+</tr>
+<tr>
+<td>等报完名再去找指导老师</td>
+<td>立项前就去。老师一句话能帮你砍掉一半弯路，也能告诉你这方向他带不带得了</td>
+</tr>
+<tr>
+<td>署名随便排，谁有空谁上</td>
+<td>立项、结题、获奖名单的顺序提前说清；挂名不干活的人，答辩现场第一个露馅</td>
+</tr>
+<tr>
+<td>把实验室未发表的数据、企业合作的数据整段贴进公共 AI</td>
+<td>先问老师；涉及保密或别人的数据，宁可不用 AI，或者只给脱敏后的部分</td>
+</tr>
+<tr>
+<td>让 AI 列「适合我的比赛清单」</td>
+<td>目录只认学校和学院发的文件；AI 列的，十有八九是你学校不认的比赛</td>
+</tr>
+<tr>
+<td>答辩稿让 AI 写成书面语，上台照着念</td>
+<td>大纲可以让它给，话得你自己说顺；念稿子，评委一眼看得出来</td>
+</tr>
+</tbody>
+</table>
+<p>还有一条跟署名、公示有关的，单独说：不少比赛的获奖名单、大创立项名单都要<strong>公示</strong>。公示期里，你的名字在不在、排第几、指导老师写的是谁，<strong>自己去官网看，别等别人转给你</strong>。有异议得在公示期内提，过了就定了。这条跟 AI 没关系，但每年都有学生栽在这儿。</p>
+<h3>真项目长什么样：一个功能改四版</h3>
+<p>给你看一个真东西的迭代史。我给学院做过一个奖学金评选工具（<a href="https://github.com/xpsmsn/zuel-student-workstation">开源仓库</a>），单文件 HTML，数据只存本机。第一版能用但丑；第二版把「自动处理兼得」的规则写错，评选结果出了偏差，推翻重写；第三版加了按专业细分名额；第四版才敢给同事用。<strong>没有一个版本是「想好了再做」的——全是用了发现问题，改。</strong></p>
+<p>这就是和 AI 做项目的真实节奏：不是一次生成完美作品，而是你提需求、AI 出活、你验收、挑毛病、再来一轮。评判标准从来不是「牛不牛」，是「这版解决我的麻烦了吗」。</p>
+<p>顺带一个检索技巧：找竞赛和大创的往年通知，用「中国国际大学生创新大赛 site:你学校.edu.cn」并把时间限定在一年内——官方通知里藏着评分细则和加分认定，比任何攻略都准。检索指令的完整用法，见<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>。</p>
+<hr />
+<h2>本周就去做的三件事</h2>
+<ol>
+<li>打开学校本科生院（教务处）、团委网站，搜「大创」，把最近一期通知<strong>原文</strong>存下来；</li>
+<li>找到学院的竞赛认定目录，看你想报的那个在不在里面；</li>
+<li>打开一个你用顺手的国产 AI（豆包、DeepSeek、Kimi、千问、腾讯元宝、智谱都行），把你现在最想做的那个点子，按上面「挑剔评委」那段话问一遍。</li>
+</ol>
+<hr />
+<h2>最后</h2>
+<p>室友大二进实验室、拿奖，是他的节奏；你大二才搞明白「大创」是个啥，不丢人。<strong>大学里大多数人，都是先看见别人跑起来，才知道起跑线在哪。</strong></p>
+<p>我只提醒一句：别把「用 AI」当成参加比赛的捷径。评审见过太多漂亮的空壳，一眼就闻得出来。</p>
+<p>你要做的，是把那个真问题想清楚，然后一步一步把它做出来。AI 会蹲在旁边帮你挑刺、帮你填表、帮你改到第三版答辩稿——但它替不了你说出那句「这个数据是我自己测的」。</p>
+<p>如果你也有一个反复出现的麻烦，那就是你的第一个项目——手把手怎么做，看<a href="./AI-10-你的第一个项目.md">《用 AI 造一个小工具：你的第一个项目》</a>。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>文中「小许」为化名，经历据学生情况合成，不指向任何具体同学；</li>
+<li>竞赛的名称、类别与认定范围，以主办单位当年通知和你所在学校教务处 / 团委发布的文件为准；</li>
+<li>报名时间、材料要求、加分政策各校不同，本文<strong>不构成任何获奖或保研承诺</strong>；</li>
+<li>核验日期：2026-12-31。</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-06-用AI写论文作业.html">← 上一篇：用 AI 写论文，到底算不算作弊？</a> ｜ <a class="navline-a" href="articles/AI-08-用AI找工作.html">下一篇：用 AI 找工作：简历、面试、看岗位 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

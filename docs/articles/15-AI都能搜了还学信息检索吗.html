@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 都能帮我搜了，我还学什么信息检索？ · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>AI 都能帮我搜了，我还学什么信息检索？</h1>
+<p class="meta"><span class="badge">核验 2027-01-01</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一套「先想清楚再搜」的四问思维 + 一页搜索指令速查表 + 一个「官方来源」习惯</div><hr />
+<p>开学季，有个学生拿着手机来找我。</p>
+<p>「老师，AI 都能帮我搜了，为什么还让我们学什么信息检索？这不是上个时代的东西吗？」</p>
+<p>我问他：「那你查到的保研要求是什么？」</p>
+<p>他说：「六级 500 分以上，AI 告诉我的。」</p>
+<p>我说：「你去把教务处官网上的细则原文找出来，截图给我。」</p>
+<p>二十分钟后他回来了，有点尴尬。我们学校的要求是四级 425 起步、按综合排名择优，跟「六级 500」半毛钱关系都没有——AI 说的不知道是哪所学校哪一年的规矩，说得还特别像真的。</p>
+<p>这就是这篇要讲的事：<strong>AI 时代，检索不是过时了，是更重要了。</strong></p>
+<p>因为以前你搜不到，会去找人问；现在 AI 给你一个特别流畅、特别自信的答案，你连「找人对一下」这一步都省了。省掉的那一步，恰恰是最要命的一步。</p>
+<hr />
+<h2>结论：AI 时代，检索更重要了</h2>
+<ol>
+<li><strong>AI 是个博学、健谈、但会记错的同事。</strong> 它适合帮你解释概念、理清思路；不适合告诉你「你们学校今年的具体规定」。它没上过你们学校。</li>
+<li><strong>检索的本质不是「会搜」，是「想清楚」。</strong> 输入框前面那三分钟，比任何搜索技巧都值钱。</li>
+<li><strong>学校的事，最终只认两个东西：官方原文，和电话。</strong> 辅导员也只是中转，不是权威。</li>
+</ol>
+<hr />
+<h2>搜之前，先问自己四个问题</h2>
+<p>想清楚这四个问题，你就知道该去哪儿找了。这是整篇的核心，比下面所有技巧加起来都重要。</p>
+<h3>问题一：我要问的，到底是什么？</h3>
+<p>听起来像废话，但九成的「搜不到」，是因为问题本身是糊的。</p>
+<ul>
+<li>❌「保研难不难？」——没法搜，也没法答</li>
+<li>✔️「我们学校 2027 届推免实施细则里，对六级有没有硬性要求？」</li>
+</ul>
+<p>把大问题切成小问题，每个小问题都能落到「一个文件、一个人、一个页面」上，才搜得动。AI 在这里能帮上忙：把你的模糊焦虑丢给它，让它帮你拆成几个具体的问题——但拆完之后，别让它接着回答，你去搜。</p>
+<h3>问题二：这东西，网上出现过吗？</h3>
+<ul>
+<li>出现过 → 一定找得到，比的是技巧（下面教）；</li>
+<li>没出现过（今年新增的政策、还没发的通知）→ 搜是白搜，只能「等」，或者「问」。</li>
+</ul>
+<p>搜不到不代表你笨，可能只是东西还没出生。这时候别在网上瞎刨，去问该问的人。</p>
+<h3>问题三：这东西，每年都会有吗？</h3>
+<p>这一问被严重低估。<strong>周期性的东西，去年的通知就是今年的模板。</strong></p>
+<p>推免细则、奖学金评定、开学注册、考试安排……这些事每年都来一遍，文件结构大差不差。政策没变的部分，去年文件照样管用；变的部分，等今年文件出来对着看就行。</p>
+<p>所以「还没出通知」不等于「没法准备」——去翻去年的，先把不变的八成摸清楚。</p>
+<h3>问题四：这东西，只在我们学校有，还是全国高校都有？</h3>
+<ul>
+<li>全国性的（四六级报名、考研大纲、教师资格证）→ 找主管部门官网，全国一个口径；</li>
+<li>各校普遍都有的（推免、评奖、资助）→ 可以参考别校文件，但<strong>最终只认你自己的</strong>；</li>
+<li>只有你们学校有的（选课规则、学分绩算法）→ 别处搜不到，只能上本校官网 + 打电话。</li>
+</ul>
+<p>四个问题问完，渠道自己就浮出来了：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>该去的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全国性政策</td>
+<td>主管部门官网、官方文件原文</td>
+</tr>
+<tr>
+<td>周期性事务</td>
+<td>去年的通知（官网档案栏目）</td>
+</tr>
+<tr>
+<td>本校规定</td>
+<td>本校教务处（本科生院）/ 学工部官网 + 电话</td>
+</tr>
+<tr>
+<td>经验和坑</td>
+<td>论坛、社群——当线索用，不当答案用</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>一页搜索指令速查</h2>
+<p>技巧不多，这几个够用四年。主流搜索引擎大多支持，个别指令支持程度有差异，试一下就知道：</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site:</code></td>
+<td>限定在某个网站里搜</td>
+<td><code>推免 site:xxx.edu.cn</code></td>
+</tr>
+<tr>
+<td><code>" "</code></td>
+<td>精确匹配整句</td>
+<td><code>"推荐免试实施细则"</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>排除干扰词</td>
+<td><code>保研 -中介 -机构</code></td>
+</tr>
+<tr>
+<td><code>intitle:</code></td>
+<td>标题里必须含这个词</td>
+<td><code>intitle:推免 细则</code></td>
+</tr>
+<tr>
+<td><code>filetype:</code></td>
+<td>限定文件类型</td>
+<td><code>推免细则 filetype:pdf</code></td>
+</tr>
+<tr>
+<td><code>inurl:</code></td>
+<td>网址里含某词</td>
+<td><code>inurl:jwc 推免</code>（jwc = 教务处）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最值钱的一招</strong>：查学校的事，先上 <code>site:学校域名</code>。教务处官网一般在 <code>xxx.edu.cn</code> 域名下，往里一限定，九成的中介软文、二手信息全部消失，剩下的就是官方文件。</p>
+<p><strong>按平台换地方搜</strong>：</p>
+<ul>
+<li>找<strong>公众号文章</strong>（官方通知常发公众号）→ 搜狗微信搜索；</li>
+<li>找<strong>经验帖和坑</strong>（某门课、某个比赛、某栋宿舍楼）→ 贴吧、小红书、知乎，搜「学校名 + 关键词」，很多人用话题标签发；</li>
+<li>找<strong>官方文件</strong> → 搜索引擎 + <code>site:</code> + <code>filetype:pdf</code>，一步到位。</li>
+</ul>
+<p>联网的 AI 搜索（能给出来源链接的那种）比纯 AI 靠谱——至少能点回原文。但记住：<strong>给了来源 ≠ 答案正确。来源才是答案，你要点开来源看原文。</strong></p>
+<hr />
+<h2>把「官方来源」刻进习惯</h2>
+<p>论坛和社群里有个规律：<strong>抛问题的人很多，整理做法的人很少。</strong> 十个帖子里九个在问「怎么办」，剩下那一个的回答还互相打架。</p>
+<p>但你只要相信一件事：<strong>任何正经事的做法，都一定有官方出处。</strong> 文件有文号，发布有部门，部门有电话。网上讨论得再热闹，源头永远是一个安静的官网页面。</p>
+<p>所以看到任何「说法」，先要三样东西：</p>
+<ol>
+<li><strong>文号</strong>——正经文件都有，比如「教学厅函〔2025〕20 号」；</li>
+<li><strong>原文链接</strong>——能点开、来自官网；</li>
+<li><strong>电话</strong>——发布部门的咨询电话。</li>
+</ol>
+<p>要不到这三样，就把它当线索，别当答案。</p>
+<p><strong>打电话这件事，多数人高估了它的门槛。</strong> 教务处、学院教务办公室的老师，本职工作就是回答这些事。话术就三句：</p>
+<blockquote>
+<p>「老师您好，我是 XX 学院 X 级的学生×××。想确认一下：XX 这件事，是以咱们官网这份文件为准吗？里面有一点我没看明白，是指……吗？」</p>
+</blockquote>
+<p>自报家门、问题具体、顺手记下来。两分钟的事。</p>
+<table>
+<thead>
+<tr>
+<th>❌ 不要</th>
+<th>✔️ 要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在群里问「有人知道吗」，然后干等</td>
+<td>官网搜原文，找不到就打电话</td>
+</tr>
+<tr>
+<td>信学长学姐的「内部消息」</td>
+<td>请他们<strong>指路</strong>（去年怎么走的），结论以文件为准</td>
+</tr>
+<tr>
+<td>把 AI 的话当答案</td>
+<td>让 AI 拆问题、给检索词，答案回原文拿</td>
+</tr>
+<tr>
+<td>转发群里的文件截图</td>
+<td>找到文号和原文链接再转</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：涉及个人信息的事——成绩单、学籍异动、资助材料——网上根本查不到，也不该查得到，只能走流程、带证件、当面办。至于「网上帮你查成绩」「内部渠道改学分」，那不是信息，是骗局。</p>
+<hr />
+<h2>十分钟，三件事</h2>
+<ol>
+<li>搜一下 <code>推免 site:你们学校.edu.cn</code>（或者直接进教务处官网找「推荐免试」栏目），把本校最新的推免细则原文存下来——大三才看就晚了；</li>
+<li>随便问 AI 一个你们学校的具体规定，然后<strong>找到文号去核对一次</strong>。感受一下它有多自信，也多能编；</li>
+<li>把学院教务办公室的电话存进手机。下次有疑问，先打这个电话，再在群里问。</li>
+</ol>
+<hr />
+<p>有人觉得：都 AI 时代了还学这些，是不是太笨了。</p>
+<p>我不这么看。工具越强，<strong>会提问、会找源头、会核实的人就越值钱</strong>——因为工具对所有人都一样强，人跟人的差距，只剩这些。</p>
+<p>AI 把「搜」这个动作的成本降到了零，把「判断」的成本升到了全部。</p>
+<p>四个问题，六条指令，三样东西。这就是我想教你的信息检索，一共占你十分钟。剩下的四年，慢慢练。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li><code>site:</code> / <code>filetype:</code> / <code>intitle:</code> / <code>inurl:</code> / 精确匹配 / 排除符，为各主流搜索引擎公开支持的标准语法，支持程度以各引擎帮助页为准</li>
+<li>搜狗微信搜索：微信公众号文章检索入口</li>
+<li>文中案例细节已做脱敏处理</li>
+<li>核验日期：2027-01-01；各引擎对个别指令的支持可能变化，欢迎提 Issue 告诉我们</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/10-入党.html">← 上一篇：大学入党：从申请书到转正，时间线长什么样？</a> ｜ <a class="navline-a" href="articles/16-想保研从推免倒推校园规划.html">下一篇：想保研：从推免倒推，这四年该怎么走？ →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

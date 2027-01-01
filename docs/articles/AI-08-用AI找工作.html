@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 找工作：简历、面试、看岗位 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>用 AI 找工作：简历、面试、看岗位</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<hr />
+<p><strong>先说结论</strong></p>
+<ul>
+<li>AI 只帮你把已有的经历说清楚，不能替你编一段没有的经历。</li>
+<li>先用 JD 拆「必备 / 加分」，再对照自己打分；简历按岗位改 3 版，不是编 3 份。</li>
+<li>面试：让它当面试官，10 题、一题一追问。</li>
+</ul>
+<p><strong>今天就能做</strong>：找一份你想投的岗位 JD，让 AI 把它拆成「必备要求 / 加分项」两列。</p>
+<hr />
+<p>大三下刚开学，你第一次把简历模板打开，光标在「实习经历」那一栏闪了半天，一个字没打出来。</p>
+<p>教育经历，一行；校园经历，「XX 协会干事」「参加过志愿活动」；获奖情况，「无」；技能，「会用 Office」。整份简历加起来，不够半页。</p>
+<p>同一时间，群里有人甩进来一条推送：「暑期实习网申已开启」。下面紧跟着一句：「暑期实习就是秋招的提前批，现在不投，九月更没戏。」</p>
+<p>你关掉文档，打开手机，刷了十分钟，越刷越慌。</p>
+<p>你心里的原话大概是：</p>
+<p><strong>「简历是空的，秋招眼看着就要来了，我是不是已经输在起跑线上了？」</strong></p>
+<p>先说一句实在的：秋招不是唯一的门。校招、春招、实习转正、考研考公、基层项目，都有人走，也都能走通。<strong>但「简历空白」这件事，躲是躲不过去的——不管走哪条路，你都得先把自己干过什么，一条一条摊开。</strong></p>
+<p>这一篇就讲怎么摊开。用 AI，但只用一个用法：<strong>帮你把已有的东西说清楚，而不是帮你造出没有的东西。</strong></p>
+<hr />
+<h2>我的判断：AI 是帮你说话的，不是帮你编话的</h2>
+<p>我先讲一个每年都有的反面例子。有学生把 AI 改过的简历发我，让我帮忙看看。我一眼看到「独立负责某公司新媒体账号，半年涨粉 3 万，转化率提升 40%」。我问他：这个账号叫什么？你去实习了几个月？他支支吾吾。</p>
+<p>我说，你这简历，面试官只要顺着问三个问题——「账号是你一个人管的吗」「3 万粉是怎么算的」「转化率拿什么做分母」——你一句都答不上来。</p>
+<p><strong>AI 最擅长的，恰恰是把没有的事也写得像真的。</strong> 这是它的本事，也是它的坑。</p>
+<p>所以我对学生只有一个要求：<strong>简历上的每一个字，你都得能在面试里站着讲五分钟。</strong> 讲不出来的，删掉。</p>
+<hr />
+<h2>第一步：把 JD 喂给它，拆「必备 / 加分」，再对照自己打分</h2>
+<p>别一上来就让 AI「帮我写简历」。先让它读懂你要投的岗位。</p>
+<p>去招聘网站的官方页面，把岗位描述（JD）复制下来——把 HR 的手机号、邮箱删掉，别整张截图往里贴。然后：</p>
+<pre><code>下面是一份岗位描述（JD）。请拆成两张表：
+表一「要求清单」：每行写「要求原文 / 属于必备还是加分 / 它真正在考什么」。
+表二「评分」：把每项要求对应到我的经历上，我 0 分 = 完全没证据，
+1 分 = 沾边但说不清，2 分 = 做过且能说出细节，3 分 = 做得好、有结果。
+我的经历如下，只许用我写的事实，缺的地方标【待补】，不许编：
+（粘贴你的真实经历，一段一段写，越具体越好）
+最后告诉我：总分多少？哪 3 项是硬伤、短期内补得上还是补不上？
+</code></pre>
+<p>得到的东西大概长这样（示例，不是谁的真实简历）：</p>
+<table>
+<thead>
+<tr>
+<th>要求原文</th>
+<th>必备 / 加分</th>
+<th>我的证据</th>
+<th>分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熟练使用 Excel 做数据分析</td>
+<td>必备</td>
+<td>统计学课上用数据透视表做过一份作业，做过图表</td>
+<td>2</td>
+</tr>
+<tr>
+<td>有用户增长相关实习经验</td>
+<td>必备</td>
+<td>无</td>
+<td>0</td>
+</tr>
+<tr>
+<td>会写公众号推文</td>
+<td>必备</td>
+<td>社团宣传部，一年写了十几篇</td>
+<td>2</td>
+</tr>
+<tr>
+<td>会用 SQL</td>
+<td>加分</td>
+<td>没学过</td>
+<td>0</td>
+</tr>
+<tr>
+<td>能独立做汇报</td>
+<td>加分</td>
+<td>课程小组汇报主讲过两次</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>这张表最值钱的地方，不是分数，是让你<strong>看清自己该不该投</strong>。</p>
+<ul>
+<li><strong>必备项里有 0 分，又短期补不上</strong>——这岗位现在投，大概率是陪跑。换个要求更贴的投。</li>
+<li><strong>必备项 1–2 分</strong>——能投，重点是把它们在简历里写清楚。</li>
+<li><strong>加分区 0 分但一两个月能补</strong>——去补。SQL、剪辑、看板工具，不少是能自己学出个样子、然后写进简历的（写上「自学」和「做出过什么」，别写「精通」）。</li>
+</ul>
+<p><strong>别让 AI 替你决定「我能不能投」。</strong> 它不知道你手里还有几个机会、心里能接受什么。打分它来，判断你来。</p>
+<hr />
+<h2>第二步：用 STAR 改简历——只重述，不增料</h2>
+<p>STAR 是老东西了，但它治的正好是「简历写不出东西」这个病：</p>
+<table>
+<thead>
+<tr>
+<th>字母</th>
+<th>是什么</th>
+<th>你要写出来的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>ituation</td>
+<td>当时什么情况</td>
+<td>哪件事、在什么背景下、多大规模</td>
+</tr>
+<tr>
+<td><strong>T</strong>ask</td>
+<td>你负责哪块</td>
+<td>明确到「我」，不是「我们组」</td>
+</tr>
+<tr>
+<td><strong>A</strong>ction</td>
+<td>你做了什么动作</td>
+<td>用了什么方法、工具、跟谁对接、做了几轮</td>
+</tr>
+<tr>
+<td><strong>R</strong>esult</td>
+<td>结果是什么</td>
+<td>能量化的量化，不能量化的写清楚变化</td>
+</tr>
+</tbody>
+</table>
+<p>看一个示例改法（化名，数字为示意）：</p>
+<blockquote>
+<p><strong>改之前</strong>：在学生会宣传部负责公众号运营，工作认真负责，有较强团队协作能力。</p>
+<p><strong>改之后</strong>：学院公众号运营（宣传部，1 年）：负责「每周活动预告」栏目，从选题、排版到发布独立完成；把推送从一周 1 篇改为固定 2 篇，累计排版发布 30 余篇，其中 3 篇被校团委平台转载。</p>
+</blockquote>
+<p>差别在哪？改之前那句，换谁都能写；改之后那句，「3 篇被转载」这个数，只有真干过的人才写得出来。</p>
+<p>那怎么让 AI 帮你改？关键在<strong>把「不许加」写在前面</strong>：</p>
+<pre><code>你是简历编辑。下面是我的一段真实经历，请用 STAR 结构把它重写为简历条目。
+硬性要求：
+1. 只能使用我提供的事实。不许添加我没提到的数字、公司名、奖项、职位。
+2. 我描述里缺的关键信息（比如篇数、人数、周期），用【待补：需要你确认什么】标出来，让我自己填。
+3. 每条不超过两行，动词开头，删掉「认真负责」「沟通能力强」这类空话。
+4. 改完给我两个版本：一版保守（只陈述事实），一版强调结果（但只能用我给的结果）。
+我的经历：______
+</code></pre>
+<p>这一步，AI 真正替你干的事是：<strong>把你口语里那句「就是帮着弄弄推送、排版什么的」，翻译成人话「负责栏目选题、排版与发布」。</strong> 事还是那件事，只是说清楚了。</p>
+<p>至于数字——<strong>填你自己真记得的</strong>。记不清就写「十余篇」，别为了好看凑个整数。面试官追着问细节时，你会庆幸自己没编。</p>
+<hr />
+<h2>第三步：按岗位改 3 版，不是编 3 份</h2>
+<p>很多人以为「多版简历」是编出好几个自己。不是。<strong>是你手里只有 2–3 个目标方向，每个方向只想看你跟它最沾边的那部分。</strong></p>
+<p>改之前先排优先级：跟岗位最相关的那段经历，放最前面；不相关的删短甚至删掉。同样一段社团经历，投内容岗时突出「自己写自己排」，投行政岗时突出「对接了几个部门、组织了几场活动」。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>目标岗位</th>
+<th>这一段放最前</th>
+<th>关键词照这个写</th>
+<th>投给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本 A</td>
+<td>内容 / 新媒体运营</td>
+<td>公众号运营那一段</td>
+<td>选题、排版、阅读量、转载</td>
+<td>媒体、品牌、互联网运营</td>
+</tr>
+<tr>
+<td>版本 B</td>
+<td>行政 / 管培 / 综合岗</td>
+<td>组织活动、跨部门对接那一段</td>
+<td>统筹、协调、落地、流程</td>
+<td>国企、事业单位、集团管培</td>
+</tr>
+<tr>
+<td>版本 C</td>
+<td>和你专业对口的那类</td>
+<td>课程项目、专业实习</td>
+<td>专业术语按 JD 里的写法</td>
+<td>对口企业、事务所</td>
+</tr>
+</tbody>
+</table>
+<p>三个提醒：</p>
+<ul>
+<li><strong>关键词照 JD 里的词写</strong>。很多公司用系统筛简历，筛的就是关键词。JD 写「数据看板」，你别写「报表」——但前提是你真做过。</li>
+<li><strong>只改重点和顺序，别改事实</strong>。三版可以有不同的侧重，不能有互相矛盾的时间线。</li>
+<li><strong>三版就够</strong>。改到第七版，你会连自己投的哪版都记不得。每版文件命名清楚：<code>姓名_学校_岗位_版本日期.pdf</code>，发出去的时候脑子清醒一点。</li>
+</ul>
+<hr />
+<h2>第四步：让 AI 当面试官，10 题，一题一追问</h2>
+<p>简历通了，就该练嘴了。面试最难受的不是不会，是<strong>明明做过却讲不清</strong>。让 AI 当那个不客气的人：</p>
+<pre><code>你现在是 XX 公司面试这个岗位的面试官，你只有 30 分钟。
+你面前是我的简历（附后）。规则：
+1. 一次只问一个问题，等我回答完再问下一个。
+2. 针对我的回答追问，尤其追问我写的数字是怎么来的、我在里面到底做了哪部分。
+3. 一共 10 题，其中至少 3 题是「你为什么这么做」「如果重来一次你会怎么改」。
+4. 全部问完，给我一份点评：哪三题答得最差、问题出在哪、
+   我的简历上有哪些地方会招来追问、有没有我自己给自己挖的坑。
+你不能替我回答，也不能安慰我。
+我的简历：______
+</code></pre>
+<p>练的时候记住三件事：</p>
+<ul>
+<li><strong>一次一题，别让它一口气把十题列完。</strong> 列出来你只会「心里过一遍」，那不叫练。</li>
+<li><strong>说出口，别在脑子里说。</strong> 脑子里过一遍觉得都会，一张嘴就卡壳。手机录音，回放一遍，你会听见自己说了七个「然后」。</li>
+<li><strong>它追问的那个点，就是面试官会追问的点。</strong> 比如「你说涨了 30%，分母是什么」，答不上来，回去把那段经历重写成你答得上的版本。</li>
+</ul>
+<p>顺带让它帮你磨一分钟自我介绍：</p>
+<pre><code>根据我的简历和这个岗位的 JD，帮我写一个 1 分钟的自我介绍口播稿，
+结构：我是谁 → 我做过哪两件和这个岗位最相关的事 → 我为什么投这里。
+口语，不要「尊敬的面试官」，不要排比句。说完给我标出：哪句它最可能接着追问。
+</code></pre>
+<p>念三遍，改成你自己的话。<strong>照念的自我介绍，面试官听两句就听出来了。</strong></p>
+<hr />
+<h2>第五步：查行业和岗位，AI 给的数字一个都别直接信</h2>
+<p>你想知道「这个行业到底怎么样」「这个岗位去了都干嘛」「薪资大概多少」。这三件事，恰恰是 AI 最容易一本正经胡说的地方——它会给你一个很像样的区间，但说不清数据哪来的。</p>
+<p>我的用法是：<strong>让 AI 列问题，不让 AI 给结论。</strong></p>
+<pre><code>我准备投 XX 行业的 XX 岗位。请不要给我任何数字结论。
+只帮我列 15 个问题：我该去问在职的学长学姐、或者在宣讲会上问 HR 的问题。
+按「工作内容 / 成长路径 / 真实作息 / 薪酬结构 / 这个岗位最看重的能力」分成五组。
+每个问题后面注明：我该从哪个渠道去核实（官网招聘页 / 年报 / 宣讲会 / 在职的人）。
+</code></pre>
+<p>那数字从哪儿查？按这个顺序：</p>
+<ol>
+<li><strong>公司官网的招聘页和宣讲会</strong>——岗位到底干什么，写得最准；</li>
+<li><strong>上市公司年报、招股书</strong>——业务结构和员工构成，白纸黑字；</li>
+<li><strong>学校就业信息网、国家大学生就业服务平台（教育部的「24365 校园招聘」）</strong>——岗位是真的，不是钓鱼的；</li>
+<li><strong>在职的学长学姐</strong>——「你一天大概几点下班」这种问题，只有人答得出来；</li>
+<li>行业报告，要看清<strong>发布机构是谁、统计的是哪一年</strong>。说不清的，当没看过。</li>
+</ol>
+<p>一条铁律：<strong>AI 说「这个岗位平均月薪 X 元」，你当它没说。</strong> 你要么找到来源，要么去问人。</p>
+<hr />
+<h2>第六步：求职邮件和投递话术，AI 三十秒能给你</h2>
+<p>邮件这东西不决定成败，但写砸了很掉分。给 AI 一段话就够：</p>
+<pre><code>帮我写一封求职邮件。
+岗位：______（公司 + 岗位全称）；我是：______（学校、专业、毕业时间）；
+一句话匹配点：______；附件有：简历、成绩单（按实际写）。
+要求：主题行格式「应聘 XX 岗位-姓名-学校-专业-可到岗时间」；
+正文 150 字以内，三段：我是谁、我为什么匹配、附件清单。
+不要「贵公司如日中天」这类话，不要感叹号。
+</code></pre>
+<p>发之前自己读一遍：主题写清岗位和名字，附件命名规范，<strong>别把公司名写错</strong>——错公司名是每年都有人犯的事，AI 不会替你背这个锅。</p>
+<hr />
+<h2>红线：这几件事，别碰</h2>
+<table>
+<thead>
+<tr>
+<th>❌ 别这么干</th>
+<th>✔️ 该这么干</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编实习、编奖项、编学生干部职务</td>
+<td>没实习就写课程项目、小组作业、志愿、兼职；这些是真的，就能写</td>
+</tr>
+<tr>
+<td>把身份证号、银行卡号、手持证件照发给 AI，让它填表</td>
+<td>这些只在用人单位<strong>官方</strong>的入职系统里填；AI 对话里一个字都别出现</td>
+</tr>
+<tr>
+<td>把整份成绩单、学信网截图、带家庭住址的简历原样贴进去</td>
+<td>真要给它看，先把身份证号、手机号、住址删干净，只留要改的那几段</td>
+</tr>
+<tr>
+<td>付费「内推」「保过」「包 Offer」，先交钱</td>
+<td>凡是先交钱的招聘，基本可以判定是坑；正规招聘不向求职者收费</td>
+</tr>
+<tr>
+<td>简历上写「精通 Python」「精通 SQL」</td>
+<td>写你实际做过的：「用 Python 做过一份数据清洗作业」</td>
+</tr>
+</tbody>
+</table>
+<p>关于背调，多说一句：校招环节，<strong>不少公司会核学历、实习时间线、有没有拿过你说的那个奖</strong>。查得不复杂，但一查一个准。被查出来，轻则收回 offer，入职之后被发现，同样可能被解除。<strong>这不是吓唬，是这行的常规操作。</strong></p>
+<hr />
+<h2>我见过的一个学生</h2>
+<p>化名叫小唐，大四上，来找我的时候简历真的只有半页，张口就是「老师我没实习过，完了」。</p>
+<p>我让他先别写简历，干一件事：把大学四年干过的所有事，哪怕再小，一条一条打出来。打了两小时，列了十九条：课程小组作业他做的财务测算、社团招新他排的班、暑假在亲戚店里帮着理过三个月的账、在社区做过一个假期的志愿……</p>
+<p>一条条用 STAR 过了一遍。那条「亲戚店里理账」，被他写成了：「连续 3 个月，每周整理门店进货与销售台账，发现两类长期对不上的账目并整理成表交给店主核对。」——没编一个字，但一看就知道这人能干活。</p>
+<p>后来他去面试，面试官真的追着问了那条「你发现的两类账目是什么」。他答得上来，因为那是他自己对出来的。<strong>他最后拿到的 offer，不是什么大厂</strong>，但他跟我说了一句话我记到现在：「原来我不是没东西写，是没好好想过我干过什么。」</p>
+<hr />
+<h2>三件事，从今天开始</h2>
+<ol>
+<li>打开备忘录，把你干过的所有事列出来，不算简历，只列事实，列够十条；</li>
+<li>挑一个你真想投的岗位，把 JD 复制下来，按上面「要求清单 + 评分」跑一遍；</li>
+<li>把打分表里分数最低的那条硬伤写下来，问自己一句：接下来两周，我补得上吗？补得上就去补，补不上就换一个岗位投。</li>
+</ol>
+<hr />
+<h2>最后</h2>
+<p>简历空白这件事，我不打算跟你说「别怕」。这话不负责。</p>
+<p>我只会说：<strong>你才二十出头，手里不是没有东西，是还没人教你怎么把它摆出来。</strong> AI 可以帮你摆——摆得整齐一点、清楚一点、像样一点。</p>
+<p>但摆出来的每一样，都得是真的。因为你骗得过筛选系统，骗不过坐在你对面那个问了十年问题的人，更骗不过三年后的你自己。</p>
+<p>工作落定之前，还可以顺手做一个属于自己的小工具——<a href="./AI-10-你的第一个项目.md">《用 AI 造一个小工具：你的第一个项目》</a>，把它变成简历上的又一行。</p>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>文中「小唐」为化名，经历据学生情况合成，不指向任何具体同学；评分表为示例，非真实简历；</li>
+<li>招聘渠道、背调范围、应届生身份与择业期政策，以教育部、你所在学校就业指导中心及用人单位官方公告为准；</li>
+<li>本文不构成任何录用或薪酬承诺；</li>
+<li>核验日期：2026-12-31。</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-07-用AI做竞赛项目.html">← 上一篇：用 AI 做竞赛：从找赛道到答辩</a> ｜ <a class="navline-a" href="articles/AI-10-你的第一个项目.html">下一篇：用 AI 造一个小工具：你的第一个项目 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

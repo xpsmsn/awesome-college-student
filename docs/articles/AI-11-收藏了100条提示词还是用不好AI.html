@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收藏了 100 条提示词，还是用不好 AI？ · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>收藏了 100 条提示词，还是用不好 AI？</h1>
+<p class="meta"><span class="badge">核验 2027-01-01</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：一套「动手前—动手时—交付后」的提问流程 + 六条可直接抄的提示词原句</div><hr />
+<p>你的收藏夹里躺着 100 条提示词。用的时候，还是那句「帮我优化一下」。</p>
+<p>问题不在收藏，在你和 AI 的对话方式。这篇借一套 2026 年底刷屏的方法论，把「会提问」拆成三段讲清。方法的作者是 Lauren Tan——网名土豆姐，SpaceX Grok Bot 负责人，前 Meta React Compiler 工程师，靠跟机器对话，一个月往生产环境合了两千多个改动。她的原话都标在每条后面，可以直接抄。</p>
+<hr />
+<h2>动手前：先别让它开工</h2>
+<h3>一、复述对齐——最便宜的防跑偏</h3>
+<p>土豆姐自己最高频的提示词只有一句：</p>
+<blockquote>
+<p><strong>「用你自己的话复述：你认为我的目标是什么、我正在解决什么问题。我确认之前，先别动手。」</strong></p>
+</blockquote>
+<p>用法：打开语音，把脑子里的碎片想法一股脑倒给它，想到哪说到哪，最后补上这一句。然后盯着它的复述看——漏了什么前提、哪里理解歪了，当场纠正。</p>
+<p>学生场景：你让 AI 帮你准备竞赛申报书。不复述，它默认你要「获奖」；复述完你才发现，你真正要的是「立项」——评奖和立项的写法完全是两个方向。<strong>生成一次很便宜，方向跑偏重做三遍才贵。</strong></p>
+<h3>二、词穷，就让它采访你</h3>
+<p>土豆姐的原话：「我只能 Prompt 出你想象得到的东西。我缺乏描述我想要的东西的词汇。」<strong>你只能要到你想象得到的东西——词汇就是上限。</strong></p>
+<p>解法是反过来，让 AI 采访你：</p>
+<blockquote>
+<p><strong>「帮我看看，这个流程里还有哪些我没交代清楚的——关于我要做什么、你怎么会做得更好，以及该以什么顺序向我提问。请一次只问一个问题，我回答几个例子、给你反馈后，再开始。」</strong></p>
+</blockquote>
+<p>「一次只问一个问题」这句别删——它一口气甩十个问题，你的注意力就不够用了。</p>
+<p>学生场景：想让 AI 帮你规划保研材料，只会说「要好看」。让它采访你，问出「目标院校、加分项、时间线、现有素材」——问完，需求自己就清楚了。</p>
+<h3>三、缺术语，先补词</h3>
+<p>不知道一个领域怎么称呼东西，别硬挤。让 AI 教你：这个行话叫什么、一般要考虑哪些问题、相邻领域怎么解这类问题。然后<strong>用新词把需求重写一遍</strong>。土豆姐给游戏配乐，完全不懂作曲，只会说「要老式 Game Boy 那种感觉」——先让 AI 补术语，再重写。</p>
+<hr />
+<h2>动手时：把目标抬高，把底线锁死</h2>
+<p>土豆姐最出圈的一条，带点狂想：</p>
+<blockquote>
+<p><strong>「让这段快 100 倍；不破坏任何功能，删掉一半代码；把修过的每个 bug 变成一个测试。」</strong></p>
+</blockquote>
+<p>为什么目标越离谱，结果反而越好？你要求「优化 20%」，AI 找到第一个小毛病修一修就交差；你要求提升 100 倍，它没法靠小修小补交差，<strong>只能重看整个流程</strong>：哪些步骤最耗时、哪些只是因为「一直这么做」才被保留、哪些能直接删掉。</p>
+<p>学生场景：与其说「帮我优化一下周报」，不如说——</p>
+<blockquote>
+<p><strong>「假设要把做周报的效率提升 100 倍，不增加成本、不牺牲质量。从第一性原理重审整个流程：哪些环节最耗时？哪些步骤只是惯性保留？哪些能自动化？做不到 100 倍，说清楚真正的极限在哪。」</strong></p>
+</blockquote>
+<p>它优化的就不再是文字，而是你干活的方式。</p>
+<p>但许愿要系安全绳，四条底线写死：<strong>不删核心功能；不改数据口径；现有的检查必须通过；做不到，直接说极限在哪。</strong> 再补一个词：<strong>empirical（实证）</strong>——「用数字证明」，把它的「应该更快」逼成前后对比。</p>
+<p>还有一条高级用法：「想一个<strong>更深入</strong>的任务版本，而不是更大的版本。」问三个问题：这个领域的顶级专家会做什么而我没做？他们从哪些一手材料入手？除了你我之外，什么客观证据能证明结果是好的？</p>
+<hr />
+<h2>交付后：让错误长成资产</h2>
+<p>她还有一个说法，跟我们的<a href="./AI-04-为什么别人AI做得好.md">沉淀方法</a>完全同源：<strong>从零开始，裸跑</strong>——别急着装插件、抄模板，用最朴素的提示词跑，观察它反复翻车的模式；<strong>同一个错误重复出现时，才把它固化成 Skill</strong>。「Skill 本质上只是保存下来的提示词。」</p>
+<p>再配一条「反向验收」：不急着让 AI 做需求，先让它学会找问题，再用你的标准卡交付质量。</p>
+<hr />
+<h2>三条提醒，别神化</h2>
+<ol>
+<li><strong>100 倍是方向，不是承诺。</strong> 它是逼 AI 重审流程的目标设定——谁保证你效率立刻翻 100 倍，那是卖课的。做到多少，用数字说话。</li>
+<li><strong>新手别一上来就 100 倍。</strong> 先把<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>的基本交代练熟，再玩目标放大——地基不稳，狂想就是空中楼阁。</li>
+<li><strong>她自己在 2026 年底，把 60 个 Skill 精简到了 3 个。</strong> 理由：模型越来越强，教它「怎么按步骤做」的技能回报在下降，值得写下来的只有「模型猜不出来的判断依据」。这和我们说的「问到第三遍才存」是一个道理——沉淀的是判断，不是步骤。</li>
+</ol>
+<hr />
+<h2>对应到我们手册的场景</h2>
+<table>
+<thead>
+<tr>
+<th>你的任务</th>
+<th>用哪几条</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学一门课</td>
+<td>复述对齐 + 让 AI 提问你（见<a href="./AI-12-看不进去书让AI提问你.md">《看不进去书？让 AI 提问你》</a>）</td>
+</tr>
+<tr>
+<td>写论文</td>
+<td>底线四条（不改数据口径）+ empirical</td>
+</tr>
+<tr>
+<td>做竞赛</td>
+<td>100 倍目标逼流程重构（先用它审你的备赛计划，再动手）</td>
+</tr>
+<tr>
+<td>攒自己的方法</td>
+<td>裸跑观察 + 问到三遍就存（见 AI-04 沉淀节）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>这一周，做三件事</h2>
+<ol>
+<li>把你最近一次没跑偏的 AI 对话翻出来，看看它是不是「复述过」——大概率没有。下次先让它复述；</li>
+<li>挑一件你烦了三次的重复工作，用那段「100 倍」模板问一遍，只要方案，不让它动手；</li>
+<li>把这六条提示词原句存进你的「以后还用」文件夹——收藏夹里的 100 条可以删了。</li>
+</ol>
+<hr />
+<p>收藏 100 条，不如把一条用到第三遍。</p>
+<p>下一篇，把这套提问策略用在你最需要的地方——<strong>自学</strong>。当 AI 的提问者，而不是回答的搬运工。</p>
+<blockquote>
+<p><strong>下一篇：《看不进去书？让 AI 提问你》</strong></p>
+</blockquote>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>Lauren Tan（@poteto）X 平台帖文（2026-11、2026-12）及其开源技能库 <a href="https://github.com/backnotprop/pstack">pstack</a></li>
+<li>中文拆解：<a href="https://finance.sina.com.cn/tech/roll/2026-11-27/doc-inkacksq7900228.shtml">新浪财经（AI 员工养成指南）</a>、<a href="https://view.inews.qq.com/a/20261208A0ANK800">腾讯新闻（复述提示词拆解）</a>、<a href="https://juejin.cn/post/7722435957589639178">掘金（六条心法）</a>、<a href="https://www.51cto.com/article/863339.html">51CTO（八个对话技巧）</a>、<a href="https://developer.aliyun.com/article/1795739">阿里云开发者社区（/bro 与并行项目）</a>、<a href="https://www.helpaio.com/guides/pstack-guide">HelpAIO（pstack 使用实践）</a>、<a href="https://davidyin.dev/writing/poteto-pstack-three-skills">David Yin（三大基础 Skill 实测）</a>——均为 2026-11 至 2026-12 报道</li>
+<li>文中提示词均有英文原句对应，翻译以传达方法为准；效果因任务而异，文中数据为报道所载个案</li>
+<li>核验日期：2027-01-01</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-04-为什么别人AI做得好.html">← 上一篇：为什么别人 AI 做得好，我一用就拉胯？</a> ｜ <a class="navline-a" href="articles/AI-12-看不进去书让AI提问你.html">下一篇：看不进去书？让 AI 提问你 →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>

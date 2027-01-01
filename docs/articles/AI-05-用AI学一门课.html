@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 学一门课：从课件到考场 · Awesome College Student</title>
+<style>
+:root{--bg:#FAF7F0;--ink:#1E293B;--muted:#64748B;--amber:#F59E0B;--line:#E2E8F0;--card:#FFFDF9;--mark:#FEF3C7}
+[data-theme=dark]{--bg:#0F172A;--ink:#E2E8F0;--muted:#94A3B8;--amber:#FBBF24;--line:#334155;--card:#1E293B;--mark:#3B3119}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--amber)}
+a:hover{background:var(--amber);color:#0B1220}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+.topbar .logo{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-weight:700;font-size:19px}
+.topbar form{flex:1;display:flex}.topbar input{flex:1;max-width:340px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font-size:15px}
+.topbar button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:2px;cursor:pointer}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:30px;line-height:1.4;margin:34px 0 6px}
+h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--amber)}
+h3{font-size:19px;margin:30px 0 10px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.badge{font-size:13px;background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:2px;color:var(--muted)}
+.tldr{border-left:3px solid var(--amber);background:var(--card);padding:12px 16px;margin:18px 0;font-size:16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto}pre code{border:none;background:none;padding:0}
+blockquote{margin:22px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote em{color:var(--ink)}
+.sitenote{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:40px;padding-top:14px}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 22px 60px;font-size:15px;color:var(--muted)}
+.footer .hot{color:var(--amber)}
+.footer navline,.navline{font-size:14.5px;margin:26px 0 4px}
+.pagefoot{max-width:760px;margin:0 auto;padding:0 22px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--card);padding:14px 16px;border-radius:2px}
+.card a{border:none;font-weight:700}.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.kw{font-size:15px;margin:10px 0 26px;color:var(--muted)}.kw b{color:var(--ink)}
+.mode{margin:30px 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:var(--amber)}
+.imgfull{width:100%;border:1px solid var(--line);margin:14px 0}
+</style></head>
+<body data-theme="">
+<div class="topbar"><a class="logo" href="index.html">成长手册</a>
+<form action="search.html"><input name="q" placeholder="搜：挂科 / 资助 / 休学 / 提问…"></form>
+<button onclick="t()">◐</button></div>
+<div class="wrap"><h1>用 AI 学一门课：从课件到考场</h1>
+<p class="meta"><span class="badge">核验 2026-12-31</span><span class="badge">辅导员写的 · 不灌鸡汤</span></p>
+<div class="tldr">读完你能拿走：五句能直接复制的话 + 一张从考试日倒推的复习表</div><blockquote>
+<p><strong>考试还剩两周：让 AI 当老师，别让它当枪手</strong></p>
+</blockquote>
+<hr />
+<p><strong>先说结论</strong></p>
+<ul>
+<li>复习时，AI 当老师、当陪练，别当枪手。</li>
+<li>真正有用的三句：讲到你「能复述」；把课件砍成 10 个考点、出 5 道题；错题让它问「你当时怎么想的」。</li>
+<li>复习计划从考试日往回倒排，别从今天往后数。</li>
+</ul>
+<p><strong>今天就能做</strong>：打开一门课的课件，挑一个你最不懂的概念，让它「用三句话、加一个例子讲给我听」，讲完让它反过来考你 3 题。</p>
+<hr />
+<p>期末前一个月，我办公室门口开始排队。</p>
+<p>来的学生课不一样，话却像一个模子刻的：</p>
+<p>「老师，我不是没听。课都去了，笔记也记了。可老师一开口『由上文可知』——我上文就没懂。回宿舍打开课件，二百一十八页，翻到第三十页，手机就自己跳到我手里了。」</p>
+<p>另一个坐下就说：「还剩十四天，四门课。我现在不想知道为什么了，我就想知道它考什么。」</p>
+<p>前一句是「听不懂」，后一句是「来不及」。每年这个时候，两件事一起压过来，谁都得慌。</p>
+<p>我要先说一句可能让你意外的话：这两件事，AI 还真能帮上忙。但它帮你的方式，跟大多数人想的不一样。</p>
+<hr />
+<h2>先立规矩：它是老师，是陪练，不是枪手</h2>
+<p>大多数人第一次拿 AI 复习是这样的：整份课件丢进去，打一句「帮我总结重点」，等它吐出三页纸，读一遍，觉得「嗯，有道理」，关掉，去吃饭。</p>
+<p>三天后我问你「第三章讲了啥」，你还是说不出来。</p>
+<p>因为那三页纸，是你的眼睛读过的，不是你的脑子做过的。</p>
+<p>我给学生立了条规矩：</p>
+<p><strong>复习的时候，AI 只能坐两把椅子：一把是老师，讲到你懂；一把是陪练，考你个够。它一旦坐到你手上替你写，你花的时间就白花了。</strong></p>
+<p>道理不复杂：考场里手机要交，AI 进不去，能带进去的只有你脑子里的东西。它讲得再清楚，你没复述过，就还是它的。凡是让你「不用动脑」的用法——直接要答案、让它写好了你抄——都是拿复习时间换考场里用不上的东西。</p>
+<p>工具不用挑：豆包、DeepSeek、Kimi、千问、腾讯元宝、智谱清言，我班上学生都在用，拿来复习都够用。长课件丢给 Kimi 读，语音对练用豆包或腾讯元宝，看推导用 DeepSeek；哪个顺手用哪个。</p>
+<p>下面五件事，我带着学生一遍遍做过。每句都能直接复制，把【】换成你自己的。</p>
+<hr />
+<h2>听不懂的那一段：让它讲到你「能复述」</h2>
+<p>上课听懂了、一做题就不会；或者每个字都认识，连起来不知道在说什么——这是最常见的卡点。</p>
+<p>别问它「这段话什么意思」，它会换个说法把原文还给你，你还是不懂。要给它三个约束：说人话、举例子、讲完考我。</p>
+<pre><code>你是我的《XX》课老师，我是大二学生。下面这段我没听懂：
+【粘贴课件原文，或把老师板书拍下来转成文字】
+请做三件事：
+1. 用大白话讲一遍，200 字以内，句子短一点，别用你没解释过的术语；
+2. 举一个我生活里见过的例子（食堂、点外卖、抢课都行），说清它对应哪个概念；
+3. 讲完出 2 个问题考我，只问，先别给答案，等我答完你再判对错、说哪里没懂。
+拿不准的地方标【待确认】，不要自己编。
+</code></pre>
+<p>「举个生活里的例子」，是把它挂到你已经有的东西上；「讲完考我」，是防着你点头——点头是最便宜的懂。</p>
+<p>它答起来大概是这样：</p>
+<blockquote>
+<p>我：机会成本是什么？
+它：你今晚这两个小时用来刷剧，就不能写作业。机会成本不是你花了多少，而是你为了这件事放弃掉的、本来能选的那个最好的选项。答我：你周末兼职一天赚 150 块，机会成本是这 150 块吗？
+我：不是，是那一天本来能做的事。
+它：对了一半。是那一天本来能做的、最值钱的那件事；要是本来也只是睡到中午，机会成本就低得多。</p>
+</blockquote>
+<p>它把「本来能做的事」收紧成「最值钱的那件事」——选择题里两个双胞胎选项，差别常在这儿。</p>
+<p>有一点要提醒：它讲的和老师讲的不一样时，<strong>以课件、教材和老师为准</strong>。AI 没上过你们班的课；拿不准的，去问老师一句，多半还能换回一句考点。</p>
+<hr />
+<h2>二百页课件：先砍成 10 个考点</h2>
+<p>「你是我的复习搭子。把这份课件整理成 10 个考点，每个考点三句话；最后出 5 道单选题考我，先别给答案。」</p>
+<p>这句话你在前面几篇里见过。今天把它用足，再加三个细节：</p>
+<pre><code>你是我《XX》课的复习搭子。只根据我上传的这份课件，做三件事：
+1. 挑出 10 个最可能考的考点，每个考点三句话：是什么、为什么、怎么考；
+2. 每个考点后面标上它来自第几页。课件里找不到原文的，不要写；
+3. 出 5 道单选题，只出题，答案先别给，等我全答完再一起对。
+纯目录、纯案例、纯故事的页，直接跳过，不要为了凑满 10 个硬写。
+</code></pre>
+<p>为什么卡死在 10 个？你今晚背不完八十个点，背得完十个。十个是能一口气过一遍、第二天还想得起来的量。AI 默认很勤快，你不设上限，它给你三十个「重点」，等于一个都没给。</p>
+<p>为什么要页码？因为它会编。说得最像那么回事的那条，课件里可能根本没有。标了页码，翻回去十秒就能对；对不上，当场删。</p>
+<p>为什么先别给答案？答案跟题目一起出来，眼睛先看到答案，大脑就告诉你「哦，这个我会」。那是错觉。先答后对，错的那道才是今天该花时间的地方——这是我带学生看下来的。</p>
+<p>对答案时别只问「对吗」。要让它说清：第 2 题你选的 B，错在把「结果」当成了「原因」；再追一句，被你排除掉的那两个选项，错在哪？</p>
+<p>蒙对的题比错题还危险：蒙对一次，你就以为自己会了。</p>
+<hr />
+<h2>错题：先别让它讲答案，让它问你「当时怎么想的」</h2>
+<p>错题是复习里最值钱的东西，多数人却只有一步：把正确答案抄在旁边。抄完还是不知道为什么错，下次接着错。</p>
+<p>错在哪只有你知道，你不说它只能猜。让它先当提问的人：</p>
+<pre><code>这道题我选了 B，正确答案是 C。你先别讲正确解法。
+按这个顺序问我三个问题，一次只问一个，等我答完再问下一个：
+1. 你觉得这道题在问什么？用你自己的话把题干复述一遍。
+2. 你当时是怎么想的？为什么选了 B、排除了 C？
+3. 你卡在哪一步：概念不认识、条件看漏了，还是把某个判据用反了？
+三个问题问完，你再告诉我：我的根本原因是什么（一句话），正确思路是什么（三句话以内）；然后只改一个条件，出 1 道同类题给我做。
+</code></pre>
+<p>上学期有个学生（化名，小陈，大二，学《会计学原理》）拿一道选择题来问我，我让他先跟 AI 走一遍上面那段话。题是：某公司 12 月 28 日收到客户预付的明年货款 3 万元，问 12 月 31 日资产负债表上这笔钱算什么。他选了「收入」，答案是「负债」。</p>
+<p>AI 问：「这道题在问什么？」
+小陈：「问这笔钱算什么。」
+AI ：「那你当时是怎么想的？」
+小陈：「钱 12 月就到账了。到账了不算收入吗？」
+AI ：「你用的判断标准是什么？」
+小陈：「收到钱就算。」
+AI ：「那你用的是『收付实现制』。这门课现在讲的是哪种记账基础？」
+小陈：「……权责发生制。」
+AI ：「所以你不会做的不是这道题，是拿另一套制度的尺子量了它。这笔钱 12 月 31 日还没赚到手，服务还没提供，是一笔欠客户的债，记『预收账款』，是负债。」</p>
+<p>小陈说，那句「收付实现制的尺子」让他后背一凉：两个词他背过、默写过，做题时拿的却是错的那把。</p>
+<p>它不补一个答案，它帮你把用错的尺子找出来。</p>
+<p>错题本只记四行：</p>
+<ul>
+<li><strong>题目</strong>：剪短，只留条件。</li>
+<li><strong>我当时怎么想的</strong>：写原话，写「钱到账就算收入」这种，不写「粗心」。</li>
+<li><strong>根因</strong>一句话：「把收付实现制的判据用在了权责发生制上」。</li>
+<li><strong>下次看到什么词要停一下</strong>：「预付」「预收」「赊销」「次月」这类跟时间有关的词。</li>
+</ul>
+<p>攒到五道，连着喂它：「这五道题我的错法里，有没有同一个根因？按出现次数排给我。」重复出现的根因，才值得花一个晚上去堵。</p>
+<hr />
+<h2>复习计划：从考试那天往回排</h2>
+<p>计划排不好，多半是习惯从今天往前排：「今天第一章，明天第二章……」排到第四章，考试来了。倒过来：钉死考试那天，往回数天数。</p>
+<pre><code>我《XX》课的考试在 12 月 26 日上午 9 点。今天是 12 月 12 日，还剩 14 天。
+我的真实情况：工作日晚上 8 点到 9 点半能学这门课，周末下午能多学 2 小时；一共 10 章；第 3、6、7 章我完全没听懂；第 8 章老师说过不考；手上有课件和 3 套往年练习。
+请从考试日往回排，要求：
+1. 分三轮：先把要考的章节过完一遍，再只攻没听懂的章节和错题，最后只做整卷、背考点；
+2. 每一轮之间至少空出 1 天不排新内容，用来补前面没做完的；
+3. 输出一张表：日期 ｜ 当天做什么 ｜ 用哪份材料 ｜ 当天怎么算完成（写成一句能自己检查的话，比如「合上书能讲出第 5 章的 3 个考点」）；
+4. 时间不够就直说该砍掉哪几章，不要安慰我「抓紧点都能复习完」。
+</code></pre>
+<p>「我的真实情况」那一行是命门。晚上只有 1.5 小时就别报 4 小时。AI 不会怀疑你，只会照着排一张第三天就被放弃的表。</p>
+<p>它排出来大概是：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>当天做什么</th>
+<th>怎么算完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-12</td>
+<td>第 1、2 章考点各 10 个，讲一遍</td>
+<td>合上书能说出两章各 3 个考点</td>
+</tr>
+<tr>
+<td>12-13</td>
+<td>第 3 章（没听懂）重讲 + 出 5 题</td>
+<td>5 题至少对 3 题，错题进错题本</td>
+</tr>
+<tr>
+<td>12-14</td>
+<td>第 6 章前半 + 第 3 章同类题 3 道</td>
+<td>能说出第 3 章错题的根因</td>
+</tr>
+</tbody>
+</table>
+<p>「怎么算完成」这一列最要紧：复习最怕的不是累，是坐了两个小时，合上书不知道刚才干了啥。</p>
+<p>计划一定会被打乱。打乱了别重排整张表，只回报当天：「今天只做完第 2 章，第 3 章没开始，把后面 4 天改一下，前面的别动。」重排一次，前两天的进度就作废了。</p>
+<p>考试时间、考场、能不能带计算器——看教务系统、看老师通知，别问 AI，它不知道你们学校。</p>
+<hr />
+<h2>费曼式：合上书，讲给它听，让它挑错</h2>
+<p>上面几步都是让 AI 说，这一步反过来：你说，它听。</p>
+<p>为什么非要开口？「看懂了」和「讲得出」之间隔着一条沟，你掉下去那一下，才知道自己原来站在哪儿。对着 AI 讲还有个好处：讲错了它不笑你，卡住了不用硬撑；能开口就开口，打字也一样。</p>
+<pre><code>我现在合上书，给你讲【边际效用递减】。你扮演一个爱追问的同学。规则：
+1. 我先讲，讲完你再开口，中间别打断；
+2. 只挑三种毛病：讲错的地方、漏掉的前提条件、用「其实」「一般来说」「差不多」糊弄过去的地方；
+3. 一次只问一个问题，等我答完再问下一个；
+4. 最后给我打 1 到 5 分，并指出我最该补的是哪一处。
+别夸我讲得好，夸了我就不想再讲了。
+</code></pre>
+<p>真讲起来，往往是这样：</p>
+<blockquote>
+<p>我：一样东西你吃得越多，后面每一口给你的满足感就越少，到后来就不想吃了。
+它：你说「吃得越多越不满足」——我最爱喝奶茶，第二杯我照样很想要，这算不算反例？
+我：……那要看第二杯是什么时候喝的。
+它：对。你刚才漏了什么？
+我：漏了「在同一段时间里」。
+它：还有一个呢？
+我：……其他条件不变：口味、价格、身体状态都没变。
+它：这次补全了。用三句话再说一遍，别用「一般来说」。</p>
+</blockquote>
+<p>「别用『一般来说』」是我特意加的：这类词一出口，多半是在盖住自己没想清楚的地方。</p>
+<p>挑哪节讲？挑你以为已经懂了的那节。最熟的被问倒了，才说明离真懂还差一层；心虚的那节，攒成问题去问老师，别在宿舍跟 AI 耗到半夜。</p>
+<hr />
+<h2>几个最容易白费功夫的用法</h2>
+<table>
+<thead>
+<tr>
+<th>这样用</th>
+<th>换成这样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>丢一句「帮我总结这章」，摘要读一遍就当复习过</td>
+<td>只出 10 个考点，合上书自己讲；讲不出来的，回去看那一页</td>
+</tr>
+<tr>
+<td>让它写课程论文、实验报告、读书笔记</td>
+<td>让它列提纲、挑毛病；正文自己写</td>
+</tr>
+<tr>
+<td>问它「我们老师今年考什么」</td>
+<td>它没上过这门课。考纲、题型、范围，去问老师、助教和教务通知</td>
+</tr>
+<tr>
+<td>把班级名单、没公开的卷子、老师的内部材料传上去</td>
+<td>先脱敏，只给必要的那部分；不让外传的不传</td>
+</tr>
+</tbody>
+</table>
+<p>表里每一条都是同一个毛病：<strong>把 AI 的产出当成了自己的收获。</strong> 它写得顺是它的本事，不是你的；你读着顺，是它顺着你的惯性往下接。</p>
+<p>它还会把「可能」说成「一定」。数字、年份、法则的适用条件、公式的前提，它讲得越斩钉截铁，你越要拿教材对一遍，对不上就告诉它「教材第几页不是这么写的」。</p>
+<p>还有一条，得作为辅导员说：作业、论文能不能用 AI，以这门课老师的规定为准；允许用的，注明哪个环节用了、什么工具。考场上怎么答，你自己负责。</p>
+<hr />
+<p>两周后你走进考场，手机要交，AI 进不去。</p>
+<p>能带进去的，是你讲给它听过、被它挑过错、又自己改过来的那些东西。</p>
+<p>它讲给你听的不算你的；你讲给它听、它挑出错、你改对了的，才算。</p>
+<p>所以别问它「这题选什么」。问它「这条我哪里没懂」——然后自己走进考场。</p>
+<blockquote>
+<p>相关阅读：AI 协作 09《边界：AI 能帮你到哪一步，哪一步不能碰》
+为什么学、考核算什么：见<a href="./19-考完就忘这门课给你留下了什么.md">《考完就忘，这门课给你留下了什么？》</a></p>
+</blockquote>
+<hr />
+<h3>资料来源与说明</h3>
+<ul>
+<li>文中「小陈」为化名，题目与对话为教学情境合成，不指向任何具体同学。</li>
+<li>五段提示词为作者自用版本，替换【】里的课程名、章节和日期即可；各 AI 应用的功能与入口以官方最新版本为准。</li>
+<li>本篇不涉及任何考试范围、题型与时间的预测，考务信息一律以学校教务部门和任课教师通知为准。</li>
+</ul>
+<p class="sitenote">本文属于开源项目 Awesome College Student · 成长手册（<a href="https://github.com/xpsmsn/awesome-college-student">GitHub</a>）· 内容不构成专业建议 · 转载遵循 CC BY-NC-SA 4.0</p>
+</div>
+<div class="footer"><div class="wrap"><p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a>（全国心理援助热线）</span> ｜ 想帮忙改进？去仓库提 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue</a></p>
+<p class="navline"><a class="navline-a" href="articles/AI-09-边界.html">← 上一篇：边界：AI 能帮你到哪一步，哪一步不能碰</a> ｜ <a class="navline-a" href="articles/AI-06-用AI写论文作业.html">下一篇：用 AI 写论文，到底算不算作弊？ →</a></p></div></div>
+<script>
+function t(){var h=document.documentElement;var v=h.getAttribute('data-theme')==='dark'?'':'dark';h.setAttribute('data-theme',v);localStorage.setItem('theme',v);}
+(function(){var v=localStorage.getItem('theme');if(v)h=document.documentElement.setAttribute('data-theme',v);})();
+</script>
+</body></html>
