@@ -343,7 +343,7 @@ def group_html(name, icon, stems):
     return f'<h3 class="mode">{icon} {name}</h3><div class="waterfall">{cards_html(stems)}</div>'
 
 
-chips = "".join(f'<span class="qchip" onclick="go({json.dumps(pats[0], ensure_ascii=False)})">{pats[0]}</span>'
+chips = "".join(f'<span class="qchip" onclick=\'go("{pats[0]}")\'>{pats[0]}</span>'
                 for pats, _ in SITUATIONS)
 situ_js = json.dumps([{"pats": p, "id": i} for p, i in SITUATIONS], ensure_ascii=False)
 
@@ -370,7 +370,8 @@ go_js = ("function go(k){" + situ_js + ";" +
          "var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});" +
          "if(s)location.href='articles/'+s.id+'.html';}")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-    page("成长手册 · 首页", home_body, date="2027-01-01") + "<script>" + go_js + "</script></body></html>")
+    page("成长手册 · 首页", home_body, date="2027-01-01").replace("</body>",
+    "<script>" + go_js + "</script></body>"))
 
 # —— 搜索页 ——
 entries = [{"t": TITLES[s], "u": f"articles/{s}.html", "d": DATES[s],
