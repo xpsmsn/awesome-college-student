@@ -366,7 +366,8 @@ home_body = f"""
 <p style="font-size:15.5px">申诉实操 ｜ 医保报销 ｜ 校外租房与兼职 ｜ 失恋自救 ｜ 秋招冲刺 ——
 <a href="https://github.com/xpsmsn/awesome-college-student/issues">想催更哪个，开 Issue</a>。</p>
 """
-go_js = ("function go(k){" + situ_js + ";" +
+go_js = ("var SITUATIONS=" + situ_js + ";" +
+         "function go(k){" +
          "var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});" +
          "if(s)location.href='articles/'+s.id+'.html';}")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
