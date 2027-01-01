@@ -87,7 +87,13 @@ background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radiu
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
 .dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
 border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
 .dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
 .fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
@@ -96,7 +102,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🔀 我不喜欢我的专业</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：拆开「不喜欢」的问法 + 五条路对照 + 去官网查转专业条件的步骤</div>
+<h1>🔀 我不喜欢我的专业</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：拆开「不喜欢」的问法 + 五条路对照 + 去官网查转专业条件的步骤</div><details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>
 <hr />
 <p>“老师，我每天上课像坐牢。”</p>
 <p>这是我去年十月听到的一句话。说这话的女生坐在我对面，书包都没卸下来，开口第一句就是这个，说完自己先笑了一下，笑完眼圈红了。</p>
@@ -269,6 +275,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h3>资料来源与说明</h3>
 <ul>
+<li>985 高校转专业公开文件样本（按最新公开版本核对，供查政策时对照）：</li>
+<li>武汉大学：<a href="https://uc.whu.edu.cn/info/1646/17944.htm">《普通本科生转学院管理办法（试行）》与《大类分流和专业调整管理办法（试行）》发布说明</a>（本科生院，2024 级起实施，院内专业自由选、转出学院不受限）</li>
+<li>云南大学：<a href="https://jwc.ynu.edu.cn/info/1013/3916.htm">关于 2025 年春季学期本科学生自主选择专业工作的通知</a>（含「接收计划数原则上不低于本专业当前年级学生人数的 10%」条款）</li>
+<li>上海交通大学：<a href="https://news.sjtu.edu.cn/mtjj/20240610/198667.html">交大「零门槛」申请转专业的启示</a>与<a href="https://news.sjtu.edu.cn/mtjj/20240605/198535.html">2024 本科招生政策发布</a>（2024 年起不限制学分排名与挂科门数）</li>
+<li>浙江大学管理学院：<a href="http://www.som.zju.edu.cn/2025/0711/c63501a3069214/page.htm">本科生转专业实施细则（试行）</a>（2025-07，转入端前置课程与绩点要求样本）</li>
 <li>文中小陈为化名，情境由历年学生工作见闻合成，不指向任何具体个人。（细节已做模糊处理）</li>
 <li>转专业、辅修、双学位、跨考的时间、条件、名额与限制，各校规定不同、可能逐年调整，<strong>一律以本校本科生院（教务处）、学院当年发布的正式通知，以及目标院校招生简章为准</strong>。</li>
 <li>如果你长期情绪低落、影响睡眠与生活，请及时联系学校心理咨询中心或辅导员。</li>
@@ -280,7 +291,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 <p class="navline"><a class="navline-a" href="11-大学第一课-重新认识自己.html">← 大学第一课：重新认识自己</a> ｜ <a class="navline-a" href="13-住在一个屋檐下.html">住在一个屋檐下 →</a></p></div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
 <script>
+var STEMS=["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢我的专业", "13-住在一个屋檐下", "18-大学要不要谈恋爱", "19-考完就忘这门课给你留下了什么", "20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切", "14-大学生活本质是一次精力管理", "10-入党", "15-AI都能搜了还学信息检索吗", "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了", "21-这份手册建议你在出事前翻一次", "22-挂科了我是不是完了", "23-该拿的资助大大方方拿", "25-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}
+
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
 var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};

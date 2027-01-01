@@ -217,7 +217,13 @@ background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radiu
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
 .dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
 border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
 .dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
 .fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 """
@@ -291,9 +297,10 @@ def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, st
         ico = EMOJI.get(stem, "📄")
         grp = GROUP_NAME.get(stem, "代序 · 全书入口")
         tldr = f'<div class="tldr">📌 读完你能拿走：{TLDRS[stem]}</div>' if TLDRS.get(stem) else ""
+        toc = '<details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>' if "<h2>" in BODIES.get(stem, "") else ""
         head = (f'<h1>{ico} {html.escape(title)}</h1>'
                 f'<div class="meta"><span class="badge">{html.escape(grp)}</span>'
-                f'<span class="badge">核验 {date}</span></div>{tldr}')
+                f'<span class="badge">核验 {date}</span></div>{tldr}{toc}')
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="{html.escape(title)}">
@@ -311,7 +318,19 @@ def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, st
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 {date or "2027-01-01"} · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 {navline}</div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
 <script>
+var STEMS={json.dumps(ORDER, ensure_ascii=False)};
+window.toTop=function(){{window.scrollTo({{top:0,behavior:'smooth'}});}};
+window.diceGo=function(){{var p='{rel}'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';}};
+{(
+"var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');"
+"if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;"
+"s+='<li><a href=\"#'+id+'\">'+h.textContent+'</a></li>';});"
+"ol.innerHTML=s+'</ol>';}}"
+) if is_article else ""}
+
 (function(){{var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){{var cur=localStorage.getItem('theme')||'auto';
 var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);}};
@@ -419,7 +438,7 @@ modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall"
 home_body = f"""
 <div class="hero"><picture><source media="(max-width:639px)" srcset="assets/banner-mobile.svg"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></picture></div>
 <p class="lead">写给中国大学生的 30 个真问题：挂科、转专业、资助、室友、保研、求职、用 AI。<b>不按章节翻，遇到什么点什么。</b></p>
-<a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a>
+<a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a><span class="readbar" id="readbar"></span>
 <div class="qchips">{chips}</div>
 <details class="map"><summary>🗺️ 想先看 30 篇全貌？点开地图</summary>
 <div style="overflow-x:auto"><img class="imgfull" style="min-width:720px" src="assets/overview.svg" alt="项目全貌"></div></details>
@@ -438,7 +457,8 @@ go_js = ("var SITUATIONS=" + situ_js + ";" +
          "if(s)location.href='articles/'+s.id+'.html';}" +
          "var r=JSON.parse(localStorage.getItem('readIds')||'[]');" +
          "document.querySelectorAll('.wcard[data-id]').forEach(function(c){" +
-         "if(r.indexOf(c.getAttribute('data-id'))>=0)c.classList.add('read');});")
+         "if(r.indexOf(c.getAttribute('data-id'))>=0)c.classList.add('read');});" +
+         "var rb=document.getElementById('readbar');if(rb)rb.textContent='已读 '+r.length+' / '+STEMS.length+' 篇';")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
     page("成长手册 · 首页", home_body).replace("</body>",
     "<script>" + go_js + "</script></body>"))

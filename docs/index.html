@@ -87,7 +87,13 @@ background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radiu
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
 .dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
 border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
 .dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
 .fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
@@ -100,7 +106,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 
 <div class="hero"><picture><source media="(max-width:639px)" srcset="assets/banner-mobile.svg"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></picture></div>
 <p class="lead">写给中国大学生的 30 个真问题：挂科、转专业、资助、室友、保研、求职、用 AI。<b>不按章节翻，遇到什么点什么。</b></p>
-<a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a>
+<a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a><span class="readbar" id="readbar"></span>
 <div class="qchips"><span class="qchip" onclick='go("室友")'>室友</span><span class="qchip" onclick='go("挂科")'>挂科</span><span class="qchip" onclick='go("撑不住")'>撑不住</span><span class="qchip" onclick='go("资助")'>资助</span><span class="qchip" onclick='go("保研")'>保研</span><span class="qchip" onclick='go("找工作")'>找工作</span><span class="qchip" onclick='go("问老师")'>问老师</span><span class="qchip" onclick='go("学 AI")'>学 AI</span></div>
 <details class="map"><summary>🗺️ 想先看 30 篇全貌？点开地图</summary>
 <div style="overflow-x:auto"><img class="imgfull" style="min-width:720px" src="assets/overview.svg" alt="项目全貌"></div></details>
@@ -118,7 +124,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 </div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
 <script>
+var STEMS=["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢我的专业", "13-住在一个屋檐下", "18-大学要不要谈恋爱", "19-考完就忘这门课给你留下了什么", "20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切", "14-大学生活本质是一次精力管理", "10-入党", "15-AI都能搜了还学信息检索吗", "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了", "21-这份手册建议你在出事前翻一次", "22-挂科了我是不是完了", "23-该拿的资助大大方方拿", "25-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p=''==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+
+
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
 var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};
@@ -131,4 +144,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 
 })();
-</script><script>var SITUATIONS=[{"pats": ["室友", "阴阳", "被孤立", "宿舍矛盾", "睡不着"], "id": "13-住在一个屋檐下"}, {"pats": ["挂科", "重修", "补考", "绩点"], "id": "22-挂科了我是不是完了"}, {"pats": ["撑不住", "睡不好", "心慌", "心理", "咨询"], "id": "24-心理咨询不影响评优评先但硬扛影响一切"}, {"pats": ["休学", "延毕", "退学", "学籍", "留级"], "id": "25-休学这一年会影响找工作吗"}, {"pats": ["资助", "助学金", "贷款", "钱不够", "生活费"], "id": "23-该拿的资助大大方方拿"}, {"pats": ["保研", "推免", "读研"], "id": "16-想保研从推免倒推校园规划"}, {"pats": ["求职", "实习", "秋招", "简历", "面试", "找工作"], "id": "17-大一就聊找工作是不是想太早了"}, {"pats": ["恋爱", "表白", "分手", "脱单"], "id": "18-大学要不要谈恋爱"}, {"pats": ["转专业", "不喜欢专业"], "id": "12-我不喜欢我的专业"}, {"pats": ["入党", "党员"], "id": "10-入党"}, {"pats": ["班委", "学生会"], "id": "14-大学生活本质是一次精力管理"}, {"pats": ["提问", "在吗", "问老师", "问问题"], "id": "20-别再问老师在你吗"}, {"pats": ["信息差", "搜不到", "资料"], "id": "15-AI都能搜了还学信息检索吗"}, {"pats": ["处分", "申诉", "手册"], "id": "21-这份手册建议你在出事前翻一次"}, {"pats": ["学 AI", "AI 入门", "AI 怎么上手"], "id": "AI-00-先摸底"}];function go(k){var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});if(s)location.href='articles/'+s.id+'.html';}var r=JSON.parse(localStorage.getItem('readIds')||'[]');document.querySelectorAll('.wcard[data-id]').forEach(function(c){if(r.indexOf(c.getAttribute('data-id'))>=0)c.classList.add('read');});</script></body></html>
+</script><script>var SITUATIONS=[{"pats": ["室友", "阴阳", "被孤立", "宿舍矛盾", "睡不着"], "id": "13-住在一个屋檐下"}, {"pats": ["挂科", "重修", "补考", "绩点"], "id": "22-挂科了我是不是完了"}, {"pats": ["撑不住", "睡不好", "心慌", "心理", "咨询"], "id": "24-心理咨询不影响评优评先但硬扛影响一切"}, {"pats": ["休学", "延毕", "退学", "学籍", "留级"], "id": "25-休学这一年会影响找工作吗"}, {"pats": ["资助", "助学金", "贷款", "钱不够", "生活费"], "id": "23-该拿的资助大大方方拿"}, {"pats": ["保研", "推免", "读研"], "id": "16-想保研从推免倒推校园规划"}, {"pats": ["求职", "实习", "秋招", "简历", "面试", "找工作"], "id": "17-大一就聊找工作是不是想太早了"}, {"pats": ["恋爱", "表白", "分手", "脱单"], "id": "18-大学要不要谈恋爱"}, {"pats": ["转专业", "不喜欢专业"], "id": "12-我不喜欢我的专业"}, {"pats": ["入党", "党员"], "id": "10-入党"}, {"pats": ["班委", "学生会"], "id": "14-大学生活本质是一次精力管理"}, {"pats": ["提问", "在吗", "问老师", "问问题"], "id": "20-别再问老师在你吗"}, {"pats": ["信息差", "搜不到", "资料"], "id": "15-AI都能搜了还学信息检索吗"}, {"pats": ["处分", "申诉", "手册"], "id": "21-这份手册建议你在出事前翻一次"}, {"pats": ["学 AI", "AI 入门", "AI 怎么上手"], "id": "AI-00-先摸底"}];function go(k){var s=SITUATIONS.find(function(x){return x.pats.indexOf(k)>=0;});if(s)location.href='articles/'+s.id+'.html';}var r=JSON.parse(localStorage.getItem('readIds')||'[]');document.querySelectorAll('.wcard[data-id]').forEach(function(c){if(r.indexOf(c.getAttribute('data-id'))>=0)c.classList.add('read');});var rb=document.getElementById('readbar');if(rb)rb.textContent='已读 '+r.length+' / '+STEMS.length+' 篇';</script></body></html>

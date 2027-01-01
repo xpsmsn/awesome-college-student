@@ -87,7 +87,13 @@ background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radiu
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
 .dice{position:fixed;right:18px;bottom:76px;width:46px;height:46px;font-size:24px;border-radius:2px;
 border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
+.totop{position:fixed;right:18px;bottom:20px;width:46px;height:46px;font-size:20px;border-radius:2px;
+border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(30,41,59,.14)}
 .dice:hover{animation:spin .6s cubic-bezier(.3,0,.2,1)}@keyframes spin{to{transform:rotate(720deg)}}
+details.toc{margin:14px 0 6px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+details.toc summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--muted)}
+details.toc ol{margin:8px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readbar{display:inline-block;margin-left:12px;font-size:13.5px;color:var(--muted);vertical-align:middle}
 .fade{animation:fin .2s cubic-bezier(.2,.8,.2,1)}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
@@ -96,7 +102,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🎓 想保研：从推免倒推，这四年该怎么走？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「国家—学校—学院」三层抓共性的方法 + 从大一到大四的推免倒推时间表</div>
+<h1>🎓 想保研：从推免倒推，这四年该怎么走？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「国家—学校—学院」三层抓共性的方法 + 从大一到大四的推免倒推时间表</div><details class="toc"><summary>本篇目录</summary><div id="toclist"></div></details>
 <hr />
 <p>大三上学期，一个学生课后留下来问我：「老师，我想保研，现在开始还来得及吗？」</p>
 <p>我问：「你大一的成绩排名在专业多少？」</p>
@@ -310,8 +316,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202509/t20250918_1413836.html">《2026 年全国硕士研究生招生工作管理规定》（教学〔2025〕2 号）</a>——教育部官网</li>
 <li>教育部办公厅关于对新增推免资格高校予以备案的通知（教学厅函〔2025〕20 号）——<a href="https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202509/t20250905_1412025.html">教育部官网原文</a></li>
 <li>研招网「推免服务系统」（<a href="https://yz.chsi.com.cn/tm/">yz.chsi.com.cn/tm</a>）——系统时间以当年官方通知为准</li>
-<li>各高校推免实施细则公开文件（用于归纳第二层共性，如北京大学、青海大学、天津工业大学等 2026 届办法）</li>
-<li>工程硕博士培养改革专项、国优计划：中国科学技术大学、武汉大学、山东大学等 2026 年专项简章</li>
+<li>各高校推免实施细则公开文件（2026 届样本，用于归纳第二层共性）：<a href="https://www.coe.pku.edu.cn/undergraduates/notice/13664.html">北京大学关于推荐 2026 届优秀本科毕业生免试攻读研究生的办法（校本部）</a>、<a href="https://admission.pku.edu.cn/docs/20250901134327320368.pdf?CSRFT=I8AV-LEJG-TV71-MGUK-5HIU-DA2C-MWQQ-LU5X">北京大学 2026 年接收推荐免试研究生办法（校本部）</a></li>
+<li>工程硕博士培养改革专项与「国优计划」专项简章：<a href="https://yz.ustc.edu.cn/article/2796/202?num=-1">中国科学技术大学 2026 年工程硕博士培养改革专项推免生预选拔招生简章</a>、<a href="https://gs.whu.edu.cn/info/1062/105171.htm">武汉大学 2026 年接收优秀应届本科毕业生免试攻读研究生公告</a></li>
 <li>核验日期：2027-01-01；推免政策逐年更新，各校差异大，请以你校本科生院（教务处）当年文件为准，发现出入欢迎提 Issue</li>
 <li>涉及本校规则的一律以本校最新文件为准。</li>
 <li>发现过期或错误，欢迎提 Issue（https://github.com/xpsmsn/awesome-college-student/issues）</li>
@@ -321,7 +327,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线；即时自伤/伤人危险先拨 <a href="tel:120">120</a>/<a href="tel:110">110</a>，不等热线排线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
 <p class="navline"><a class="navline-a" href="15-AI都能搜了还学信息检索吗.html">← AI 都能帮我搜了，我还学什么信息检索？</a> ｜ <a class="navline-a" href="17-大一就聊找工作是不是想太早了.html">大一就聊找工作，是不是想太早了？ →</a></p></div></div>
+<button class="dice" onclick="diceGo()" title="随手翻一篇">🎲</button>
+<button class="totop" onclick="toTop()" title="回到顶部">↑</button>
 <script>
+var STEMS=["00-代序", "11-大学第一课-重新认识自己", "12-我不喜欢我的专业", "13-住在一个屋檐下", "18-大学要不要谈恋爱", "19-考完就忘这门课给你留下了什么", "20-别再问老师在你吗", "24-心理咨询不影响评优评先但硬扛影响一切", "14-大学生活本质是一次精力管理", "10-入党", "15-AI都能搜了还学信息检索吗", "16-想保研从推免倒推校园规划", "17-大一就聊找工作是不是想太早了", "21-这份手册建议你在出事前翻一次", "22-挂科了我是不是完了", "23-该拿的资助大大方方拿", "25-休学这一年会影响找工作吗", "AI-00-先摸底", "AI-01-先立心", "AI-02-什么是AI", "AI-03-领弹药", "AI-04-为什么别人AI做得好", "AI-11-收藏了100条提示词还是用不好AI", "AI-12-看不进去书让AI提问你", "AI-09-边界", "AI-05-用AI学一门课", "AI-06-用AI写论文作业", "AI-07-用AI做竞赛项目", "AI-08-用AI找工作", "AI-10-你的第一个项目"];
+window.toTop=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.diceGo=function(){var p='../'==='../'?'':'articles/';location.href=p+STEMS[Math.floor(Math.random()*STEMS.length)]+'.html';};
+var ol=document.getElementById('toclist');if(ol){var hs=document.querySelectorAll('.wrap h2');if(hs.length){var s='<ol>';hs.forEach(function(h,i){var id='s'+i;h.id=id;s+='<li><a href="#'+id+'">'+h.textContent+'</a></li>';});ol.innerHTML=s+'</ol>';}}
+
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
 var seq=['auto','light','dark'],v=seq[(seq.indexOf(cur)+1)%3];localStorage.setItem('theme',v);apply(v);};
