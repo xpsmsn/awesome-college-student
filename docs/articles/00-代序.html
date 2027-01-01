@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="代序：大学没人教你的那些事">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>代序：大学没人教你的那些事 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,12 +92,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🧭 代序：大学没人教你的那些事</h1><div class="meta"><span class="badge">代序 · 全书入口</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：一张「大学四年该主动抓什么」的清单</div>
-<p><a href="../README.md">📖 目录</a> ｜ <a href="./11-大学第一课-重新认识自己.md">下一篇：大学第一课：重新认识自己 →</a></p>
+<h1>🧭 代序：大学没人教你的那些事</h1><div class="meta"><span class="badge">代序 · 全书入口</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「大学四年该主动抓什么」的清单</div>
+<p><a href="../index.html">📖 目录</a> ｜ <a href="11-大学第一课-重新认识自己.html">下一篇：大学第一课：重新认识自己 →</a></p>
 <hr />
 <p>开学典礼上，台上的老师说：「到了大学，要自主学习。」</p>
 <p>台下的人听懂了字，但没听懂意思——因为<strong>没有人接着告诉你，到底该自己学什么、从哪儿开始。</strong></p>
@@ -135,23 +144,19 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>这本手册怎么用</h2>
 <ul>
-<li>每一篇只回答一个问题，并给你一个<strong>今天就能做的动作</strong></li>
+<li>每一篇只回答一个问题，附可查依据与具体动作</li>
 <li>先做，再看下一篇。收藏不等于学会</li>
 <li>内容会持续更新：过期了、有新东西了，直接提 Issue</li>
 </ul>
 <hr />
-<p>大学最大的浪费，不是某一次考试没考好。</p>
-<p>是<strong>四年里没有任何人告诉你「一步一步该怎么走」，然后你也就没有走。</strong></p>
-<p>我们把这条路画出来。走不走，选哪条，是你的事。</p>
-<p>下一篇不固定：回到目录，在「你现在的问题」里挑一个像你此刻处境的。
-想先聊聊 AI，可以从<strong>《AI 来了，先被替代的不是你》</strong>开始——AI 来了，你靠什么站住。</p>
+<p>回到目录，在「你现在的问题」里挑一个像你此刻处境的。想先摸清 AI 使用能力，从<a href="AI-00-先摸底.html">《先摸底：你的 AI 使用能力在哪一档》</a>开始。</p>
 <hr />
 <p><em>本手册改编自 Solutions 方案库《思路打开》等，有调整。</em></p><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-01.png">下载图片</a></p></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/11-大学第一课-重新认识自己.html">大学第一课：重新认识自己 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="11-大学第一课-重新认识自己.html">大学第一课：重新认识自己 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -165,4 +170,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("00-代序");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 01',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="大学四年该主动抓什么，先把地图铺开";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 01',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="大学四年该主动抓什么，先把地图铺开";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

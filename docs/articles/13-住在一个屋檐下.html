@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="住在一个屋檐下">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>住在一个屋檐下 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,19 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🏠 住在一个屋檐下</h1><div class="meta"><span class="badge">人际 · 心态</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：这一篇只想说清一件事：室友是随机分的，但怎么相处，可以选择。</div>
-<hr />
-<p><strong>先说结论</strong></p>
-<ul>
-<li>室友是抽签抽来的，不是挑来的。合得来是运气，合不来是常态，能合作就算合格。</li>
-<li>憋着不说，事情不会自己变好；你只会在心里偷偷给一个人记分，记到某天连本带利炸出来。</li>
-<li>边界不是敌意。把话说在前面，是给对方省麻烦，也是给自己留体面。</li>
-</ul>
-<p><strong>今天就能做</strong>：写下三件你最在意的事——「十二点以后我要睡」「我的洗发水别动」「借钱可以，说个还的时间」。不用今天发出去，但你得先知道自己在意什么，才谈得上开口。</p>
+<h1>🏠 住在一个屋檐下</h1><div class="meta"><span class="badge">人际 · 心态</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：开口的话术表 + 冲突处理顺序 + 什么时候该找辅导员</div>
 <hr />
 <p>十月的一个下午，办公室门口站了个女生，捏着手机，站了一刻钟才敲门。坐下她先笑了一下：「老师，我跟你说个事，你千万别觉得我小气。」</p>
 <p>她说，室友每天凌晨一两点还在跟人语音、打游戏，笑得特别大声。她提醒过两次，对方说「好好好，我戴耳机」——戴了，可那声笑还是从耳机缝里漏出来。她后来不说了，买了耳塞、眼罩，还是睡不着。现在她走到宿舍楼下就烦，推门之前要在门口站几秒。</p>
@@ -219,7 +220,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p><strong>私下说，别拉群、别拉队。</strong> 当着所有人指出问题，等于逼对方当众认错。你一公开，性质就从「我跟你说个事」变成「我要让大家都知道你是什么人」，他为了不丢脸，只能跟你吵。拉另一个室友站队更险——今天站你的，明天可能把话原样带过去。</p>
 <p><strong>对事，不对人。</strong> 吵起来时人会本能地找对方的「性质」：「你就是自私」「你就是没教养」。换成说事：「你昨晚一点还在外放」「你上礼拜用我洗面奶没跟我说」。说事能解决，说人只能结仇。自检一句：话里有没有「你总是」「你从来不」？有，删掉重说。</p>
 <p><strong>留余地，不是让你吞回去。</strong> 是给台阶、给时间，是说完补一句「你要是觉得不方便，我们再商量」。它<strong>不是</strong>「算了没事」：「算了」是把事按下去，按下去的东西会发酵；「再商量」是把门开着。</p>
-<p><strong>谈不动了，先止损。</strong> 谈过两三次，嘴上答应转头照旧——那大概是不会为你改，不是不知道。别再花力气，不是认输。耳塞、眼罩、降噪耳机，东西收进柜子，钱当场结清。<strong>改变一个人的成本，远高于改变自己手边的装备。</strong> 这不是咬牙忍着，是给自己搭个能住的角落——该说的话，一句也没少说。</p>
+<p><strong>谈不动了，先止损。</strong> 谈过两三次，嘴上答应转头照旧——那大概是不会为你改，不是不知道。别再花力气，不是认输。耳塞、眼罩、降噪耳机，东西收进柜子，钱当场结清。<strong>先给自己搭个能住的角落，该说的话一句也没少说；实在住不下去，就走换宿或找辅导员协调的程序。</strong></p>
 <hr />
 <h2>群里怎么说</h2>
 <p>宿舍群平时只有三种消息：「谁在宿舍」「帮我带个饭」「谁收快递」。可一旦有人把矛盾搬进去，它立刻变成审判庭。</p>
@@ -254,8 +255,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tr>
 <tr>
 <td>「我找辅导员去」</td>
-<td>拿话当威胁，事情立刻升级</td>
-<td>真到那一步再找，别拿它吓人</td>
+<td>拿它压人，容易把关系直接推到对立</td>
+<td>别拿它吓人；涉及安全、财物、持续孤立，直接找辅导员是正当程序</td>
 </tr>
 <tr>
 <td>「算了，没事」</td>
@@ -264,7 +265,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tr>
 </tbody>
 </table>
-<p>还有<strong>背后的话</strong>。在别的寝室说室友「奇葩」「脏死了」，十有八九会传回去，还一定加了料。<strong>有意见当面说；当面说不出口的，说明没那么重要。</strong></p>
+<p>还有<strong>背后的话</strong>。在别的寝室说室友「奇葩」「脏死了」，十有八九会传回去，还一定加了料。<strong>有意见当面说；当面说不出口，多半是怕后果，不是这事不重要。</strong></p>
 <hr />
 <h2>边界不是敌意</h2>
 <p>我见过太多孩子宁可自己熬着也不开口。问怕什么，答案几乎一样：「我怕说了，关系就变了。」</p>
@@ -282,7 +283,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h2>不必讨好</h2>
 <p>带饭一两次是人情，天天带就变成义务；空调很冷你冻着也不说；不想去的聚餐还是笑着去了；别人凑钱你也凑，饭卡已经见底。</p>
 <p>你想的是：随和一点，大家就喜欢我。</p>
-<p>实际上，<strong>讨好换不来尊重，只换来「这个人好说话」。</strong> 好说话的人排在最后——不是别人坏，是人本能地会把没边界的人当成可以随意对待的。</p>
+<p>实际上，<strong>讨好换不来尊重，只换来「这个人好说话」。</strong> 不必讨好，但被随意对待也不全是你的错；说不动就调整位置，或找辅导员协调。</p>
 <p>拒绝不需要长篇大论。「这次不去了」「手头紧，下个月吧」「今晚想早睡，你们小声点」——几个字。值得你处的人不会因为一次「不」就翻脸；因为一次拒绝就翻脸的人，本来也不值得。</p>
 <hr />
 <h2>别在宿舍里找全部的情绪支持</h2>
@@ -315,61 +316,25 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h2>三个人的故事，后来</h2>
 <p><strong>小周</strong>（化名），大三，考研。室友每天凌晨两点打游戏外放，他买了两副耳塞，没用。我让他挑个早上说。第二天四个人都在，他开口：「我今年考研，十二点半前得躺下。你们晚上打游戏能不能戴耳机？我睡得浅。」没人接话。当晚，室友真戴上了耳机，一直戴到毕业。他说：「我手心全是汗，准备了三天。结果就这么简单。」</p>
 <p><strong>小林</strong>（化名），大一，每月生活费一千五。两个室友家境好，AA 一次两三百。她去了两次，第三次开始找理由推。后来有人在群里问：「你老不跟我们出去，是不是看不起我们？」她憋了很久：「我不是不想去，是真没钱。一个月一千五，去一次得吃一周食堂。」群里静了一会儿，一个室友回：「那以后你选便宜的，你定。」她说，原来「没钱」说出口，不丢人。</p>
-<p><strong>小唐</strong>（化名），大二，总觉得室友在背后说她：群里的笑像在笑她，关门重一点都像摔给她看。吃不下，睡不着。我让她把觉得不对劲的事写下来——哪件、哪天。写了三天，只有一件是真的：室友确实抱怨过她东西乱放；剩下的是她自己填的。后来她没搬，还住那间，日子不一样了。</p>
-<hr />
-<h2>别这么干，也这么干</h2>
-<table>
-<thead>
-<tr>
-<th>❌ 别这么干</th>
-<th>✔️ 可以这么干</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>憋着不说，指望对方自己发现</td>
-<td>挑个白天，两个人单独说清一件事</td>
-</tr>
-<tr>
-<td>在宿舍群公开点名开炮</td>
-<td>私下说事，群里只约事务、留个痕</td>
-</tr>
-<tr>
-<td>「你总是」「你就是这种人」</td>
-<td>「昨天那件事」「你那个点外放」</td>
-</tr>
-<tr>
-<td>嘴上说「没事」，心里记小黑账</td>
-<td>说「这次算了，下次别这样」</td>
-</tr>
-<tr>
-<td>把室友当闺蜜、兄弟，失望了觉得被背叛</td>
-<td>把室友当同住的人，能合作就算合格</td>
-</tr>
-<tr>
-<td>为了合群什么都答应、什么钱都跟</td>
-<td>拒绝不需要理由，一句「这次不去了」就够</td>
-</tr>
-</tbody>
-</table>
+<p><strong>小唐</strong>（化名），大二，总觉得室友在背后说她：群里的笑像在笑她，关门重一点都像摔给她看。吃不下，睡不着。我让她把觉得不对劲的事写下来——哪件、哪天。写了三天，只有一件是真的：室友确实抱怨过她东西乱放；剩下的是她自己填的。吃不下、睡不着已经影响生活，我让她先去学校心理中心聊一次，再谈要不要换宿舍。后来她没搬，睡眠慢慢回来了。</p>
 <hr />
 <p>开头那个女生，后来开口了吗？</p>
 <p>开了。她挑了个周日上午，室友都躺着，她把那段话讲了一遍——声音有点抖，但讲完了。室友愣了一下：「啊……我以为我戴耳机你没听见呢。那我以后不打了。」</p>
 <p>她说，原来就这么一句话。</p>
-<p>住在一个屋檐下，不是要你忍，也不是要你赢。只是要你，在该开口的时候，把那句话说出来。</p>
-<p>顺带说一句：宿舍只是第一间排练室。大学里所有的关系——队友、同学，甚至一段感情——本质上都是排练。这门课的完整版，在<a href="./18-大学要不要谈恋爱.md">《大学要不要谈恋爱？》</a>。</p>
+<p>住在一个屋檐下，不是要你忍，也不是要你赢。说清边界，说不动就找辅导员。</p>
+<p>宿舍是关系练习的第一间屋子。但「排练」只指能复盘、能调整的日常摩擦；遇到孤立、威胁或财物问题，直接走求助程序，不用自己扛。关于恋爱里的相处，见<a href="18-大学要不要谈恋爱.html">《大学要不要谈恋爱？》</a>。</p>
 <hr />
-<h3>说明</h3>
+<h3>资料来源与说明</h3>
 <ul>
 <li>文中学生均为化名，情境由历年学生工作见闻合成，不指向任何具体个人。</li>
 <li>本文谈的是相处的方法与心态；涉及宿舍调整、违纪处理、财物损失等具体事项，以本校学生工作部门和宿管部门的正式规定为准。</li>
 <li>如果你长期情绪低落、睡不好、害怕回宿舍，请及时联系辅导员或学校心理咨询中心。</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-04.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a><a href="articles/24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-04.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a><a href="24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/12-我不喜欢我的专业.html">← 我不喜欢我的专业</a> ｜ <a class="navline-a" href="articles/18-大学要不要谈恋爱.html">大学要不要谈恋爱？ →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="12-我不喜欢我的专业.html">← 我不喜欢我的专业</a> ｜ <a class="navline-a" href="18-大学要不要谈恋爱.html">大学要不要谈恋爱？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -383,4 +348,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("13-住在一个屋檐下");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 04',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="在该开口的时候，把那句话说出来";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 04',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="说清边界，说不动就找辅导员";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

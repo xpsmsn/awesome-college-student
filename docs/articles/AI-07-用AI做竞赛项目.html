@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="用 AI 做竞赛：从找赛道到答辩">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>用 AI 做竞赛：从找赛道到答辩 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,19 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🏆 用 AI 做竞赛：从找赛道到答辩</h1><div class="meta"><span class="badge">模式四 · 场景协同</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：这一篇只想说清一件事：比赛评的是你做出来了什么。AI 能帮你少走弯路，不能替你上场。</div>
-<hr />
-<p><strong>先说结论</strong></p>
-<ul>
-<li>比赛评的是你做出来了什么；AI 能帮你少走弯路，不能替你上场。</li>
-<li>大创是项目，不是比赛；先找往年通知，按截止日倒推。</li>
-<li>AI 最好的位置：坐在角落里的「挑剔评委」。</li>
-</ul>
-<p><strong>今天就能做</strong>：去学校教务或团委官网，搜一次「大创」或「挑战杯」的往届通知，把时间和条件抄下来。</p>
+<h1>🏆 用 AI 做竞赛：从找赛道到答辩</h1><div class="meta"><span class="badge">模式四 · 场景协同</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：找赛道与倒推时间的步骤 + AI 在竞赛里的六个用法 + 常见坑</div>
 <hr />
 <p>这个场面我每年都要见上几回。</p>
 <p>宿舍里你正刷手机，室友抱着一台笔记本回来，随手往桌上一放，一张证书滑出来——大二，进了实验室，名字还挂在某个比赛的获奖名单里。你问了句「什么比赛呀」，他说了个简称，你点点头，假装听懂了。等他出门，你打开班群往回翻，翻到上学期发过的一条通知，写着「大创申报」，你当时划过去了。</p>
@@ -134,7 +135,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>先把最大的误会纠正过来：<strong>「大创」不是一场考试，它是一笔给你做项目的经费，一个「立项」的名分。</strong> 很多竞赛作品，就是从大创立项里长出来的。你把它当成比赛，就会一直等一个报名入口；其实它在等你的，是一个选题。</p>
 <p>那目录去哪儿看？就三个地方：</p>
 <ul>
-<li>学校<strong>教务处、团委</strong>网站的「通知公告」，搜关键词：大创、学科竞赛、创新创业；</li>
+<li>学校<strong>本科生院（教务处）、团委</strong>网站的「通知公告」，搜关键词：大创、学科竞赛、创新创业；</li>
 <li>学院的<strong>学科竞赛认定目录</strong>（有的挂在教务网，有的只在学院群文件里）——这张表才决定哪些奖算数、算哪一类、保研加不加分；</li>
 <li>中国高等教育学会每年发布的<strong>高校竞赛榜单（竞赛目录）</strong>，可以拿来了解全国层面大致认哪些。</li>
 </ul>
@@ -265,33 +266,31 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h3>真项目长什么样：一个功能改四版</h3>
 <p>给你看一个真东西的迭代史。我给学院做过一个奖学金评选工具（<a href="https://github.com/xpsmsn/zuel-student-workstation">开源仓库</a>），单文件 HTML，数据只存本机。第一版能用但丑；第二版把「自动处理兼得」的规则写错，评选结果出了偏差，推翻重写；第三版加了按专业细分名额；第四版才敢给同事用。<strong>没有一个版本是「想好了再做」的——全是用了发现问题，改。</strong></p>
 <p>这就是和 AI 做项目的真实节奏：不是一次生成完美作品，而是你提需求、AI 出活、你验收、挑毛病、再来一轮。评判标准从来不是「牛不牛」，是「这版解决我的麻烦了吗」。</p>
-<p>顺带一个检索技巧：找竞赛和大创的往年通知，用「中国国际大学生创新大赛 site:你学校.edu.cn」并把时间限定在一年内——官方通知里藏着评分细则和加分认定，比任何攻略都准。检索指令的完整用法，见<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>。</p>
+<p>顺带一个检索技巧：找竞赛和大创的往年通知，用「中国国际大学生创新大赛 site:你学校.edu.cn」并把时间限定在一年内——官方通知里藏着评分细则和加分认定，比任何攻略都准。检索指令的完整用法，见<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>。</p>
 <hr />
-<h2>本周就去做的三件事</h2>
+<h2>这周先查一次通知</h2>
 <ol>
 <li>打开学校本科生院（教务处）、团委网站，搜「大创」，把最近一期通知<strong>原文</strong>存下来；</li>
 <li>找到学院的竞赛认定目录，看你想报的那个在不在里面；</li>
 <li>打开一个你用顺手的国产 AI（豆包、DeepSeek、Kimi、千问、腾讯元宝、智谱都行），把你现在最想做的那个点子，按上面「挑剔评委」那段话问一遍。</li>
 </ol>
 <hr />
-<h2>最后</h2>
-<p>室友大二进实验室、拿奖，是他的节奏；你大二才搞明白「大创」是个啥，不丢人。<strong>大学里大多数人，都是先看见别人跑起来，才知道起跑线在哪。</strong></p>
-<p>我只提醒一句：别把「用 AI」当成参加比赛的捷径。评审见过太多漂亮的空壳，一眼就闻得出来。</p>
+<p>别把「用 AI」当成参加比赛的捷径。评审见过太多漂亮的空壳，一眼就闻得出来。</p>
 <p>你要做的，是把那个真问题想清楚，然后一步一步把它做出来。AI 会蹲在旁边帮你挑刺、帮你填表、帮你改到第三版答辩稿——但它替不了你说出那句「这个数据是我自己测的」。</p>
-<p>如果你也有一个反复出现的麻烦，那就是你的第一个项目——手把手怎么做，看<a href="./AI-10-你的第一个项目.md">《用 AI 造一个小工具：你的第一个项目》</a>。</p>
+<p>如果你也有一个反复出现的麻烦，那就是你的第一个项目——手把手怎么做，看<a href="AI-10-你的第一个项目.html">《用 AI 造一个小工具：你的第一个项目》</a>。</p>
 <hr />
 <h3>资料来源与说明</h3>
 <ul>
 <li>文中「小许」为化名，经历据学生情况合成，不指向任何具体同学；</li>
-<li>竞赛的名称、类别与认定范围，以主办单位当年通知和你所在学校教务处 / 团委发布的文件为准；</li>
+<li>竞赛的名称、类别与认定范围，以主办单位当年通知和你所在学校本科生院（教务处）/ 团委发布的文件为准；</li>
 <li>报名时间、材料要求、加分政策各校不同，本文<strong>不构成任何获奖或保研承诺</strong>；</li>
-<li>核验日期：2026-12-31。</li>
+<li>核验日期：2027-01-01。</li>
 </ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-28.png">下载图片</a></p></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-06-用AI写论文作业.html">← 用 AI 写论文，到底算不算作弊？</a> ｜ <a class="navline-a" href="articles/AI-08-用AI找工作.html">用 AI 找工作：简历、面试、看岗位 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="AI-06-用AI写论文作业.html">← 用 AI 写论文，到底算不算作弊？</a> ｜ <a class="navline-a" href="AI-08-用AI找工作.html">用 AI 找工作：简历、面试、看岗位 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -305,4 +304,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("AI-07-用AI做竞赛项目");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 28',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 替不了你说：这个数据是我自己测的";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 28',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 替不了你说：这个数据是我自己测的";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

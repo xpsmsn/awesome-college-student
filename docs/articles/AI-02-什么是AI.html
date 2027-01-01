@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="我也有豆包，怎么没这个效果？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>我也有豆包，怎么没这个效果？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,14 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>👥 我也有豆包，怎么没这个效果？</h1><div class="meta"><span class="badge">模式一 · 起点</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：一张「新来的同事」对照表 + 一份名词速查表</div>
-<blockquote>
-<p><strong>什么是 AI：先把模型、客户端、提示词和 Agent 分清楚</strong></p>
-</blockquote>
+<h1>👥 我也有豆包，怎么没这个效果？</h1><div class="meta"><span class="badge">模式一 · 起点</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「新来的同事」对照表 + 一份名词速查表</div>
 <hr />
 <p>你终于忍不住了，问室友：「你那个复习提纲怎么弄的？提示词发我一下。」</p>
 <p>他发来一句：「你是我的复习搭子。帮我把这份课件整理成 10 个考点，每个考点三句话；最后出 5 道单选题考我，先别给答案。」</p>
@@ -179,7 +185,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </table>
 <p>这张表可以先收藏。后面再遇到新名词，大多能放回这个框架里。</p>
 <hr />
-<h2>一、公司、模型和软件不是一回事</h2>
+<h2>公司、模型和软件不是一回事</h2>
 <p>我们常说的豆包、DeepSeek、GPT，其实可能分别指公司、模型或软件。</p>
 <table>
 <thead>
@@ -221,7 +227,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </ul>
 <p>具体型号更新很快，这里不罗列版本号。判断时以各官网和应用内说明为准。</p>
 <hr />
-<h2>二、效果差距一般出在这六个地方</h2>
+<h2>效果差距一般出在这六个地方</h2>
 <p>回到开头的问题：「我也有豆包，为什么效果不一样？」</p>
 <p>对学生来说，差距一般出在这六个地方：</p>
 <table>
@@ -263,7 +269,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>其中「提示词」「预设」「给材料与划边界」这三层具体怎么练，见 AI 协作 04《为什么别人 AI 做得好，我一用就拉胯》。</p>
 </blockquote>
 <hr />
-<h2>三、API 和 API Key 是什么</h2>
+<h2>API 和 API Key 是什么</h2>
 <p>API 是程序之间调用模型能力的标准接口。</p>
 <p>平时用网页或 App，一般碰不到 API。但如果你以后想自己写个小工具、接个小程序，或者进实验室做项目，就会看到 API 地址和密钥。</p>
 <p>API Key 相当于调用凭证：</p>
@@ -273,7 +279,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>发现泄露，及时去服务商后台吊销或重置。</li>
 </ul>
 <hr />
-<h2>四、学生先掌握三件事就够了</h2>
+<h2>学生先掌握这些就够了</h2>
 <p>概念很多，但真正影响日常使用的动作很少：</p>
 <ol>
 <li><strong>先固定一个顺手的主力工具。</strong> 先把一个客户端用熟，不必注册所有产品。</li>
@@ -367,8 +373,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-01-先立心.html">← AI 来了，先被替代的不是你</a> ｜ <a class="navline-a" href="articles/AI-03-领弹药.html">先别急着充钱：0 元拿到国内 AI 的免费额度 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="AI-01-先立心.html">← AI 来了，先被替代的不是你</a> ｜ <a class="navline-a" href="AI-03-领弹药.html">先别急着充钱：0 元拿到国内 AI 的免费额度 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -382,4 +388,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("AI-02-什么是AI");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 20',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 是新来的同事，不是神";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 20',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 是新来的同事，不是神";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

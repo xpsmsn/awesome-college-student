@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="休学这一年，会影响找工作吗？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>休学这一年，会影响找工作吗？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>⏸️ 休学这一年，会影响找工作吗？</h1><div class="meta"><span class="badge">制度 · 事务</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：休学的四种情形与期限全表 + 应届身份的两种认定口径 + 空窗期的三套应答框架</div>
@@ -97,7 +106,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>第一关：家里人</h2>
 <p>家长反对休学，本质是两样东西：<strong>方案看不见，坏结局能想象。</strong>「休学」在他们耳朵里自动翻译成「辍学、落后、回不来」。</p>
-<p>解法不是吵，是<strong>带三样东西去谈</strong>（方法与<a href="./12-我不喜欢我的专业.md">《不喜欢专业，怎么跟父母谈》</a>同源）：</p>
+<p>解法不是吵，是<strong>带三样东西去谈</strong>（方法与<a href="12-我不喜欢我的专业.html">《不喜欢专业，怎么跟父母谈》</a>同源）：</p>
 <ol>
 <li><strong>让风险可见</strong>：为什么要休——诊断证明、成绩单、一个具体的「撑不下去」的场景，事实比情绪有说服力；</li>
 <li><strong>让终点可见</strong>：休多久、什么时候复学、复学条件是什么——把《学籍管理规定》的相关条款打印出来一起看，制度比承诺可信；</li>
@@ -141,7 +150,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <tr>
 <td><strong>心理休学</strong>（最常见）</td>
 <td>本人申请或医院建议</td>
-<td>与<a href="./24-心理咨询不影响评优评先但硬扛影响一切.md">《心理咨询》</a>的求助路径联动</td>
+<td>与<a href="24-心理咨询不影响评优评先但硬扛影响一切.html">《心理咨询》</a>的求助路径联动</td>
 </tr>
 <tr>
 <td><strong>身体原因</strong>（重大疾病、孕产等可能出现的情况）</td>
@@ -211,12 +220,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <ul>
 <li>决定要经校长办公会或授权的专门会议研究，并事先经过合法性审查（中山大学现行文件里，退学决定「经合法性审查后报校长办公会研究决定」写得明明白白）；</li>
 <li>决定前你有<strong>陈述和申辩</strong>的权利；</li>
-<li>决定书要载明事实、依据和<strong>申诉的途径与期限</strong>——不服，<strong>收到决定书之日起 10 日内</strong>可以向学生申诉处理委员会书面申诉（程序见<a href="./21-这份手册建议你在出事前翻一次.md">《这份手册，建议你在出事前翻一次》</a>）；</li>
+<li>决定书要载明事实、依据和<strong>申诉的途径与期限</strong>——不服，<strong>收到决定书之日起 10 日内</strong>可以向学生申诉处理委员会书面申诉（程序见<a href="21-这份手册建议你在出事前翻一次.html">《这份手册，建议你在出事前翻一次》</a>）；</li>
 <li>退学后，在校学习满一年的发<strong>肄业证书</strong>，未满一年的发<strong>学习证明</strong>。</li>
 </ul>
 <p>只写程序与救济，是因为这一段不需要情绪——它想说的只有一句：<strong>退学的每一步都有法定的程序和你的法定权利，走到那一步的人，也没有失去所有通道。</strong></p>
 <hr />
-<h2>这一周，做三件事</h2>
+<h2>这一周的动作</h2>
 <ol>
 <li>打开本科生院（教务处）网站，找到本校现行的《学籍管理规定》，只看三个数字：<strong>休学累计上限、最长修业年限、复学申请提前期</strong>——抄进备忘录；</li>
 <li>如果你在考虑休学：用两种口径的表查一遍你目标岗位（考公/国企/校招）的应届定义，再按「三样东西」的方法跟家里谈——带着方向谈休学，和带着逃避谈休学，是两种谈话；</li>
@@ -235,12 +244,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>中国青年报 2023 年延毕话题调查数据</li>
 <li>各校休学年限、复学要求差异大且逐年修订，<strong>一律以本校本科生院（教务处）最新版文件为准</strong>；本文不构成任何学籍处理或求职承诺</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-17.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a><a href="articles/16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-17.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a><a href="16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/23-该拿的资助大大方方拿.html">← 该拿的资助，大大方方拿</a> ｜ <a class="navline-a" href="articles/AI-00-先摸底.html">先摸底：你的 AI 使用能力在哪一档 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="23-该拿的资助大大方方拿.html">← 该拿的资助，大大方方拿</a> ｜ <a class="navline-a" href="AI-00-先摸底.html">先摸底：你的 AI 使用能力在哪一档 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

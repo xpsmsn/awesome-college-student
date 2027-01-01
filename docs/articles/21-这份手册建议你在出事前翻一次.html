@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="这份手册，建议你在出事前翻一次">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>这份手册，建议你在出事前翻一次 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>📋 这份手册，建议你在出事前翻一次</h1><div class="meta"><span class="badge">制度 · 事务</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「出什么事 → 先做什么 → 翻哪章 → 别踩的坑」速查表 + 六个该折角的章节 + 一份大学生常用法规清单</div>
@@ -110,7 +119,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <tr>
 <td>挂科、收到学业预警</td>
 <td>查清补考 / 重修规则和学分红线</td>
-<td><a href="./22-挂科了我是不是完了.md">挂科专篇</a>；学籍管理办法；教务处 / 本科生院</td>
+<td><a href="22-挂科了我是不是完了.html">挂科专篇</a>；学籍管理办法；教务处 / 本科生院</td>
 <td>预警不是处分，是谈话机会——拖到退学预警才慌就晚了</td>
 </tr>
 <tr>
@@ -134,7 +143,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <tr>
 <td>奖助学金结果有异议</td>
 <td>在公示期内书面提出</td>
-<td><a href="./23-该拿的资助大大方方拿.md">资助专篇</a>；奖学金评选条例；资助中心</td>
+<td><a href="23-该拿的资助大大方方拿.html">资助专篇</a>；奖学金评选条例；资助中心</td>
 <td>公示期一过，基本没有受理渠道</td>
 </tr>
 <tr>
@@ -158,7 +167,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <tr>
 <td>推免相关</td>
 <td>直接看推免专篇</td>
-<td><a href="./16-想保研从推免倒推校园规划.md">《想保研：从推免倒推，这四年该怎么走？》</a></td>
+<td><a href="16-想保研从推免倒推校园规划.html">《想保研：从推免倒推，这四年该怎么走？》</a></td>
 <td>名额、公示、系统时限见该篇</td>
 </tr>
 </tbody>
@@ -167,11 +176,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>六个最该折角的章节</h2>
 <p>速查表管「去哪找」，这一节管「到了那里看什么」。开学两周内，把这六章翻出来折个角。</p>
-<p><strong>1. 学籍管理办法</strong>——你的「在校资格」条款。<a href="./25-休学这一年会影响找工作吗.md">学籍变动的完整规则</a>（休学/复学/退学/毕业）已单独成篇；留级、降级、退学的红线都在这里面：不及格学分累积到多少、触发什么后果。它决定你能不能顺利毕业，是整本手册最重的一章。</p>
+<p><strong>1. 学籍管理办法</strong>——你的「在校资格」条款。<a href="25-休学这一年会影响找工作吗.html">学籍变动的完整规则</a>（休学/复学/退学/毕业）已单独成篇；留级、降级、退学的红线都在这里面：不及格学分累积到多少、触发什么后果。它决定你能不能顺利毕业，是整本手册最重的一章。</p>
 <p><strong>2. 休学、复学管理条例</strong>——休学一般有最长期限，复学要办手续，因病休学要医院证明。想休学的同学，先看条款，再和辅导员谈——别先做决定，再找依据。</p>
 <p><strong>3. 违纪处分条例</strong>——别当它只是吓人用的。它同时写着：处分的五档（警告、严重警告、记过、留校察看、开除学籍）、从轻从重的情形，以及<strong>你的程序权利</strong>——告知、陈述、申辩，重大处分还有听证。这些不是学校恩赐，是教育部规章定的。</p>
 <p><strong>4. 宿舍公寓管理办法</strong>——违禁电器清单（它的法律源头是《高等学校消防安全管理规定》，不是宿管阿姨跟你过不去）、门禁晚归、调宿申请、校外住宿的审批要求。想校外住的同学：走完程序再搬，别偷偷来。</p>
-<p><strong>5. 奖学金与资助条例</strong>——评定细则、加分上限、公示期。有异议，公示期内书面提出，过期基本无门。资助类的申请时限和材料，<a href="./23-该拿的资助大大方方拿.md">资助专篇</a>已单独成篇。</p>
+<p><strong>5. 奖学金与资助条例</strong>——评定细则、加分上限、公示期。有异议，公示期内书面提出，过期基本无门。资助类的申请时限和材料，<a href="23-该拿的资助大大方方拿.html">资助专篇</a>已单独成篇。</p>
 <p><strong>6. 校医院与医保报销</strong>——转诊流程、报销时限、材料清单。核心动作一条：发票原件留好。异地就医提前备案。</p>
 <hr />
 <h2>这些条款背后的大法</h2>
@@ -226,7 +235,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>已经成年</h2>
 <p>有个说法很适合做这篇文章的标题——「已经成年，请对自己负责」。但我没敢放上去：它太像违纪处分讲座的开场白。</p>
-<p>放在这里说，刚刚好。对自己负责，意思不是「别犯错」——大学就是排练场，<a href="./18-大学要不要谈恋爱.md">连犯错都是课程的一部分</a>。它的意思是：</p>
+<p>放在这里说，刚刚好。对自己负责，意思不是「别犯错」——大学就是排练场，<a href="18-大学要不要谈恋爱.html">连犯错都是课程的一部分</a>。它的意思是：</p>
 <ul>
 <li>签字之前，知道自己在签什么；</li>
 <li>出事之后，知道自己有哪些权利——陈述、申辩、申诉，还有那个 10 天的时限；</li>
@@ -236,9 +245,9 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>学生手册不是让你守规矩的。出了事的时候，里面有你唯一的申辩机会。</p>
 </blockquote>
 <hr />
-<h2>开学两周，做三件事</h2>
+<h2>开学两周内</h2>
 <ol>
-<li>把学生手册的目录拍照存进手机，标出上面六个章节的页码——没有纸质版就找辅导员要电子版，按五件套问（见<a href="./20-别再问老师在你吗.md">《别再问「老师，在吗」》</a>）；</li>
+<li>把学生手册的目录拍照存进手机，标出上面六个章节的页码——没有纸质版就找辅导员要电子版，按五件套问（见<a href="20-别再问老师在你吗.html">《别再问「老师，在吗」》</a>）；</li>
 <li>登录教务、学工系统，核对个人信息、联系方式、家庭联系人——档案信息的准确性，关键时刻有用；</li>
 <li>收藏<a href="https://www.gov.cn/gongbao/content/2017/content_5220900.htm">教育部 41 号令原文</a>和<a href="https://flk.npc.gov.cn">国家法律法规数据库</a>。</li>
 </ol>
@@ -252,14 +261,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>《中华人民共和国学位法》（2025-01-01 施行）、《学生伤害事故处理办法》《高等学校消防安全管理规定》等，均见<a href="https://flk.npc.gov.cn/">国家法律法规数据库</a></li>
 <li>条文核对参考开源库 <a href="https://github.com/xpsmsn/campus-law-advisor">campus-law-advisor</a>（213 部现行法规，语料取自国家法律法规数据库，快照日期 2026-10-17）</li>
 <li>各校《学生手册》差异大，本篇只给索引与方向，具体条款一律以你学校最新发布的版本为准</li>
-<li>本篇为「学生手册领读」系列主篇；子篇<a href="./22-挂科了我是不是完了.md">《挂科了》</a>、<a href="./23-该拿的资助大大方方拿.md">《该拿的资助》</a>、<a href="./25-休学这一年会影响找工作吗.md">《休学这一年》</a>已上线，申诉实操、医保报销、校外租房与兼职仍在计划中</li>
+<li>本篇为「学生手册领读」系列主篇；子篇<a href="22-挂科了我是不是完了.html">《挂科了》</a>、<a href="23-该拿的资助大大方方拿.html">《该拿的资助》</a>、<a href="25-休学这一年会影响找工作吗.html">《休学这一年》</a>已上线，申诉实操、医保报销、校外租房与兼职仍在计划中</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-14.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/25-休学这一年会影响找工作吗.html">⏸️ 休学这一年，会影响找工作吗？</a><a href="articles/24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-14.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="25-休学这一年会影响找工作吗.html">⏸️ 休学这一年，会影响找工作吗？</a><a href="24-心理咨询不影响评优评先但硬扛影响一切.html">☔ 心理咨询不影响评优评先，但硬扛影响一切</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/17-大一就聊找工作是不是想太早了.html">← 大一就聊找工作，是不是想太早了？</a> ｜ <a class="navline-a" href="articles/22-挂科了我是不是完了.html">挂科了，我是不是完了？ →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="17-大一就聊找工作是不是想太早了.html">← 大一就聊找工作，是不是想太早了？</a> ｜ <a class="navline-a" href="22-挂科了我是不是完了.html">挂科了，我是不是完了？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -273,4 +282,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("21-这份手册建议你在出事前翻一次");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 14',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="出了事的时候，手册里有你唯一的申辩机会";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 14',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="出了什么事，翻哪一章";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

@@ -39,19 +39,19 @@ EMOJI = {"00-代序": "🧭", "11-大学第一课-重新认识自己": "🪞", "
 QUOTES = {"00-代序": "大学四年该主动抓什么，先把地图铺开",
           "11-大学第一课-重新认识自己": "你不是变弱了，是尺子换了",
           "12-我不喜欢我的专业": "不喜欢是真的，但别让它替你做决定",
-          "13-住在一个屋檐下": "在该开口的时候，把那句话说出来",
+          "13-住在一个屋檐下": "说清边界，说不动就找辅导员",
           "14-大学生活本质是一次精力管理": "大学生活，本质是一次精力管理",
           "10-入党": "写申请书不丢人，想清楚为什么写才是开始",
           "15-AI都能搜了还学信息检索吗": "会提问、会找源头、会核实——差距只剩这些",
-          "16-想保研从推免倒推校园规划": "转出的门越来越开，转入的门要凭本事进",
+          "16-想保研从推免倒推校园规划": "规则都是公开的",
           "17-大一就聊找工作是不是想太早了": "越早看市场，纠偏的成本越低",
           "18-大学要不要谈恋爱": "成了学相处，不成学告别，两种都不亏",
           "19-考完就忘这门课给你留下了什么": "先兜住六成，再学剩下的四成",
           "20-别再问老师在你吗": "不需要讨好任何人，靠谱就是你的姿态",
-          "21-这份手册建议你在出事前翻一次": "出了事的时候，手册里有你唯一的申辩机会",
+          "21-这份手册建议你在出事前翻一次": "出了什么事，翻哪一章",
           "22-挂科了我是不是完了": "别把一次 59 分，过成四年的阴影",
           "23-该拿的资助大大方方拿": "该拿的资助，大大方方拿",
-          "24-心理咨询不影响评优评先但硬扛影响一切": "硬扛不是坚强，求助才是本事",
+          "24-心理咨询不影响评优评先但硬扛影响一切": "求助是正常的路，不用等撑不住",
           "25-休学这一年会影响找工作吗": "学籍在，你的档期就还在",
           "AI-00-先摸底": "地图不是考试，位置会随使用变化",
           "AI-01-先立心": "工具一直在换，动机从来没换过",
@@ -59,7 +59,7 @@ QUOTES = {"00-代序": "大学四年该主动抓什么，先把地图铺开",
           "AI-03-领弹药": "免费额度够用，别急着充钱",
           "AI-04-为什么别人AI做得好": "聊完之后，你手里要剩下什么",
           "AI-05-用AI学一门课": "主动测试产生的，才是真能力",
-          "AI-06-用AI写论文作业": "用了就写清楚怎么用的",
+          "AI-06-用AI写论文作业": "用了就承认，引了就去查",
           "AI-07-用AI做竞赛项目": "AI 替不了你说：这个数据是我自己测的",
           "AI-08-用AI找工作": "摆出来的每一样，都得是真的",
           "AI-09-边界": "AI 是副驾驶，你是司机",
@@ -91,21 +91,21 @@ RELATED = {"11-大学第一课-重新认识自己": ["12-我不喜欢我的专�
            "AI-09-边界": ["AI-05-用AI学一门课", "AI-06-用AI写论文作业"]}
 
 SITUATIONS = [
-    (["室友", "阴阳", "内耗", "宿舍矛盾"], "13-住在一个屋檐下"),
-    (["挂科", "重修", "补考", "绩点崩"], "22-挂科了我是不是完了"),
-    (["emo", "抑郁", "焦虑", "失眠", "撑不下去", "心理", "空"], "24-心理咨询不影响评优评先但硬扛影响一切"),
+    (["室友", "阴阳", "被孤立", "宿舍矛盾"], "13-住在一个屋檐下"),
+    (["挂科", "重修", "补考", "绩点"], "22-挂科了我是不是完了"),
+    (["撑不住", "睡不好", "心慌", "心理", "咨询"], "24-心理咨询不影响评优评先但硬扛影响一切"),
     (["休学", "延毕", "退学", "学籍", "留级"], "25-休学这一年会影响找工作吗"),
-    (["资助", "助学金", "贷款", "穷", "贫困", "钱不够"], "23-该拿的资助大大方方拿"),
+    (["资助", "助学金", "贷款", "钱不够", "生活费"], "23-该拿的资助大大方方拿"),
     (["保研", "推免", "读研"], "16-想保研从推免倒推校园规划"),
     (["求职", "实习", "秋招", "简历", "面试", "找工作"], "17-大一就聊找工作是不是想太早了"),
     (["恋爱", "表白", "分手", "脱单"], "18-大学要不要谈恋爱"),
     (["转专业", "不喜欢专业"], "12-我不喜欢我的专业"),
     (["入党", "党员"], "10-入党"),
     (["班委", "学生会"], "14-大学生活本质是一次精力管理"),
-    (["提问", "在吗", "没人理", "问问题"], "20-别再问老师在你吗"),
+    (["提问", "在吗", "问老师", "问问题"], "20-别再问老师在你吗"),
     (["信息差", "搜不到", "资料"], "15-AI都能搜了还学信息检索吗"),
     (["处分", "申诉", "手册"], "21-这份手册建议你在出事前翻一次"),
-    (["学 AI", "AI 入门", "提示词"], "AI-12-看不进去书让AI提问你"),
+    (["学 AI", "AI 入门", "AI 怎么上手"], "AI-00-先摸底"),
 ]
 
 GROUPS = [("人际 · 心态", "🫂", ["11-大学第一课-重新认识自己", "13-住在一个屋檐下",
@@ -171,6 +171,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -272,8 +281,9 @@ NOTE = ('<svg viewBox="0 0 60 60" width="52"><rect x="4" y="4" width="52" height
 
 
 def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, stem=""):
-    pv = f'<a class="navline-a" href="{rel}articles/{prev}.html">← {TITLES[prev]}</a>' if prev else ""
-    nx = f'<a class="navline-a" href="{rel}articles/{nxt}.html">{TITLES[nxt]} →</a>' if nxt else ""
+    pre = "" if is_article else "articles/"
+    pv = f'<a class="navline-a" href="{pre}{prev}.html">← {TITLES[prev]}</a>' if prev else ""
+    nx = f'<a class="navline-a" href="{pre}{nxt}.html">{TITLES[nxt]} →</a>' if nxt else ""
     sep = " ｜ " if prev and nxt else ""
     navline = f'<p class="navline">{pv}{sep}{nx}</p>' if (prev or nxt) else ""
     head = ""
@@ -287,11 +297,11 @@ def page(title, body, rel="", date="", prev=None, nxt=None, is_article=False, st
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>{html.escape(title)} · 成长手册</title><style>{CSS}</style></head>
 <body data-theme=""><div id="bar"></div>
 <div class="topbar"><a class="logo" href="{rel}index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="{rel}search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<form action="{rel}search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 {head}
@@ -317,6 +327,22 @@ document.getElementById('bar').style.width=p+'%';}});
 </script></body></html>"""
 
 
+def fix_links(html_body):
+    """文章页在 docs/articles/ 下：把正文里的 .md 相对链接转成同目录 .html，目录链接回首页。"""
+    def _fix(m):
+        u = m.group(1)
+        if u == "../README.md":
+            return 'href="../index.html"'
+        if u.startswith("../") and not u.startswith("http"):
+            return 'href="../' + u + '"'
+        if ".md" in u and not u.startswith("http"):
+            u = u.replace(".md", ".html", 1)
+            if not u.startswith("../"):
+                u = u.lstrip("./")
+        return 'href="' + u + '"'
+    return re.sub(r'href="([^"]+)"', _fix, html_body)
+
+
 for i, stem in enumerate(ORDER):
     prev = ORDER[i - 1] if i > 0 else None
     nxt = ORDER[i + 1] if i < len(ORDER) - 1 else None
@@ -340,21 +366,33 @@ for i, stem in enumerate(ORDER):
                   f'<img id="signimg" alt="生存签" style="display:none">'
                   f'<p><button class="btn" onclick="makeSign()">生成我的生存签</button> '
                   f'<a id="signdl" class="btn" style="display:none" download="生存签-{no}.png">下载图片</a></p></div>')
-    body = f"{BODIES[stem]}{sign_block}"
+    body = fix_links(BODIES[stem]) + sign_block
     related = RELATED.get(stem, [])
     if related:
-        cards = "".join(f'<a href="articles/{r}.html">{EMOJI.get(r, "📄")} {TITLES[r]}</a>' for r in related)
+        cards = "".join(f'<a href="{r}.html">{EMOJI.get(r, "📄")} {TITLES[r]}</a>' for r in related)
         body += f'<h2>🧭 相关处境</h2><div class="rel">{cards}</div>'
-    html_out = page(TITLES[stem], body, "", DATES[stem], prev, nxt,
+    html_out = page(TITLES[stem], body, "../", DATES[stem], prev, nxt,
                     is_article=True, stem=stem) + f"<script>{sign_js}</script>"
     open(os.path.join(OUT, "articles", stem + ".html"), "w", encoding="utf-8").write(html_out)
+
+
+def short(text, n=52):
+    text = text.strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    for sep in [" + ", "，", "、", "；", "。"]:
+        p = cut.rfind(sep)
+        if p >= 26:
+            return cut[:p].rstrip(" +、，；。") + "…"
+    return cut.rstrip(" +、，；。") + "…"
 
 
 def cards_html(stems):
     out = ""
     for s in stems:
         c = HASH[s] % 3
-        t = (TLDRS.get(s) or "全书入口 · 建议先读")[:52]
+        t = short(TLDRS.get(s) or "全书入口 · 建议先读")
         out += (f'<div class="wcard fade" data-id="{s}">'
                 f'<div class="cover c{c}"><span class="cemoji">{EMOJI.get(s, "📄")}</span>'
                 f'<span class="clabel">{GROUP_NAME.get(s, "")}</span></div>'
@@ -368,8 +406,8 @@ def group_html(name, icon, stems):
     return f'<h3 class="mode">{icon} {name}</h3><div class="waterfall">{cards_html(stems)}</div>'
 
 
-chips = "".join(f'<span class="qchip" onclick=\'go("{pats[0]}")\'>{pats[0]}</span>'
-                for pats, _ in SITUATIONS)
+TOP_CHIPS = ["室友", "挂科", "撑不住", "资助", "保研", "找工作", "问老师", "学 AI"]
+chips = "".join(f'<span class="qchip" onclick=\'go("{k}")\'>{k}</span>' for k in TOP_CHIPS)
 situ_js = json.dumps([{"pats": p, "id": i} for p, i in SITUATIONS], ensure_ascii=False)
 
 modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall">{cards_html(stems)}</div>'
@@ -377,11 +415,11 @@ modes_html = "".join(f'<h3 class="mode">{icon} {name}</h3><div class="waterfall"
 
 home_body = f"""
 <div class="hero"><img class="imgfull" src="assets/banner.svg" alt="成长手册"></div>
-<p class="kw"><b>三秒版</b>：挂科 ｜ 转专业 ｜ 资助 ｜ 保研 ｜ 求职 ｜ 恋爱 ｜ 宿舍 ｜ 入党 ｜ 信息检索 —— 下面点卡片，直达。</p>
-<p style="font-size:15.5px;color:var(--muted)">⌨️ 或者，直接说说你的处境：</p>
+<p class="lead">写给中国大学生的 30 个真问题：挂科、转专业、资助、室友、保研、求职、用 AI。<b>不按章节翻，遇到什么点什么。</b></p>
+<a class="startbtn" href="articles/00-代序.html">🧭 不知道先点哪？先读代序（3 分钟）</a>
 <div class="qchips">{chips}</div>
-<h2>🗺️ 项目全貌</h2>
-<img class="imgfull" src="assets/overview.svg" alt="项目全貌">
+<details class="map"><summary>🗺️ 想先看 30 篇全貌？点开地图</summary>
+<img class="imgfull" src="assets/overview.svg" alt="项目全貌"></details>
 <h2>🫱 你现在的问题是什么？</h2>
 {"".join(group_html(n, i, s) for n, i, s in GROUPS)}
 <h2>🤖 要用 AI 时 · 工具箱</h2>
@@ -411,11 +449,10 @@ search_html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>搜索 · 成长手册</title><style>{CSS}</style></head><body data-theme="">
 <div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap"><h1>🔍 搜索</h1>
-<p><input id="q" placeholder="说说你的处境：挂科、休学、资助、室友…" style="width:100%;padding:12px;font-size:16.5px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></p>
-<p class="kw">输入关键词，按「处境直达」+「全文命中」列出，点标题进正文。</p>
+<p><input id="q" placeholder="输入问题：挂科 / 休学 / 资助 / 室友…" style="width:100%;padding:12px;font-size:16.5px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></p>
+<p class="kw">先给最贴的一篇，再列全文命中的篇目。</p>
 <div id="r"></div></div>
 <script>
 const IDX={json.dumps(entries, ensure_ascii=False)};
@@ -428,13 +465,16 @@ if(!q){{document.getElementById('r').innerHTML='';return;}}
 var direct=SITU.filter(function(s){{return s.pats.some(function(p){{return q.indexOf(p)>=0;}});}});
 var hits=IDX.filter(function(e){{return q.split(/\\s+/).every(function(t){{return (e.t+e.x).toLowerCase().indexOf(t)>=0;}});}});
 var out='';seen={{}};
-direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)===0;}});
+direct.forEach(function(s){{var e=IDX.find(function(x){{return x.u.indexOf(s.id)>=0;}});
 if(e&&!seen[e.u]){{seen[e.u]=1;out+='<div class="sresult direct"><a href="'+e.u+'">→ 处境直达：'+esc(e.t)+'</a><p>关键词「'+esc(s.pats[0])+'」对应这一篇</p></div>';}}}});
 hits.forEach(function(e){{if(seen[e.u])return;seen[e.u]=1;
 var k=e.u.replace('articles/','').replace('.html','');
 var t0=q.split(/\\s+/)[0],pos=e.x.toLowerCase().indexOf(t0);
 var snip=pos>28?e.x.slice(Math.max(0,pos-22),pos+72):e.x.slice(0,90);
-out+='<div class="sresult"><a href="'+e.u+'">'+(EMOJI[k]||'📄')+' '+esc(e.t)+'<span class="sdate">核验 '+e.d+'</span></a><p>'+esc(snip)+'…</p></div>';}});
+var hi=esc(snip);
+if(t0){{var tk=esc(t0),i=hi.toLowerCase().indexOf(tk.toLowerCase());
+if(i>=0)hi=hi.slice(0,i)+'<mark>'+hi.slice(i,i+tk.length)+'</mark>'+hi.slice(i+tk.length);}}
+out+='<div class="sresult"><a href="'+e.u+'">'+(EMOJI[k]||'📄')+' '+esc(e.t)+'<span class="sdate">核验 '+e.d+'</span></a><p>'+hi+'…</p></div>';}});
 document.getElementById('r').innerHTML=out||'<p>没有命中——换个说法，或去 <a href="https://github.com/xpsmsn/awesome-college-student/issues">Issue 点单</a>。</p>';}}
 var m=location.search.match(/[?&]q=([^&]*)/);
 if(m){{document.getElementById('q').value=decodeURIComponent(m[1].replace(/\\+/g,' '));}}

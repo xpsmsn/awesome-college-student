@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="大学生活，本质是一次精力管理">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>大学生活，本质是一次精力管理 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,19 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>⚖️ 大学生活，本质是一次精力管理</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：这一篇只想说清一件事：你的精力在哪，你的大学就在哪。</div>
-<hr />
-<p><strong>先说结论</strong></p>
-<ul>
-<li>大学不是「时间不够」，是「精力被切碎了」——课、组织、比赛、社交都在抢同一块电池。</li>
-<li>班委、学生会、社团：不是「要不要去」的问题，是「你打算用它们换什么」。</li>
-<li>想走选调生，学生干部经历和党员身份是几年期硬通货；不想走这条路，就别为了「资历」去熬。</li>
-</ul>
-<p><strong>今天就能做</strong>：拿一张纸，写下你这周已经在做的 3 件事，每件后面写一句「它给我什么？它花我多少？」——值不值，写出来比想明白容易。</p>
+<h1>⚖️ 大学生活，本质是一次精力管理</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「这周在做什么、各花多少精力」的账 + 学生工作的收益与代价</div>
 <hr />
 <p>开学一个月，你的手机里多了六个群：班级群、年级群、部门群、社团群、志愿者群、老乡群——每个群都在 @ 你。</p>
 <p>班长在催表，部门在催策划，社团在催招新，老师布置了作业，室友问你「晚上聚餐来不来」，而你的英语四级还没翻开。</p>
@@ -103,7 +104,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>你心里那句话是：<strong>「我是不是不会安排时间？」</strong></p>
 <p>不是。<strong>你缺的不是时间管理，是精力管理。</strong></p>
 <hr />
-<h2>一、先把「精力」当回事</h2>
+<h2>先把「精力」当回事</h2>
 <p>高中的时间表是别人排的。一天十二节课之外，你只需要做一件事：学。</p>
 <p>大学不一样。没有人给你排表了，但<strong>同时有五六件事在抢你</strong>：</p>
 <ul>
@@ -116,7 +117,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p><strong>你的精力是有限的，这些事是无限的。</strong> 所谓「大学要规划」，本质是一次分配：<strong>把有限的精力，投到哪几件事上。</strong></p>
 <p>投对了，四年后你会感谢自己；投错了，也会有收获——只是那个收获，可能不是你想要的。</p>
 <hr />
-<h2>二、学生工作，到底在干嘛</h2>
+<h2>学生工作，到底在干嘛</h2>
 <h3>班委：班里的「最小分工单元」</h3>
 <table>
 <thead>
@@ -162,7 +163,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </ul>
 <p>你可能听别人说「当班委就是帮辅导员打杂」「进学生会就是开不完的会」——<strong>有一部分是真的</strong>。它确实琐碎，确实有催不齐的表、有临时的通知。你提前知道，比进去以后失望强。</p>
 <hr />
-<h2>三、它能带来什么（也说代价）</h2>
+<h2>它能带来什么（也说代价）</h2>
 <h3>看得见的</h3>
 <ul>
 <li><strong>能力</strong>：沟通、统筹、写通知、做表格、开会、组织活动、把事情做完；</li>
@@ -179,12 +180,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <ul>
 <li>时间碎：一个会能吃掉一个下午；</li>
 <li>情绪消耗：催不齐、被吐槽、两头受气；</li>
-<li>可能耽误学业：<strong>如果你不会拒绝、不会 cutoff，它真的会。</strong></li>
+<li>可能耽误学业：<strong>派活本身占时间，接得太多一定会挤掉学习。</strong></li>
 </ul>
 <p><strong>值不值？看你想用它换什么。</strong> 想练本事、想攒经历、想入党或走选调——值。什么都不想，只是「别人都去」——不值。</p>
 <hr />
-<h2>四、如果你盯的是「选调生」</h2>
-<p>如果你听说过「选调生」，得提前说清楚：<strong>它跟学生干部经历的绑定，比很多人想的更紧。</strong></p>
+<h2>如果你盯的是「选调生」</h2>
+<p>如果你听说过「选调生」，得提前说清楚：<strong>部分省份的报考条件里，确实会看学生干部经历和党员身份。</strong></p>
 <p><strong>选调生是什么？</strong> 各省（区、市）党委组织部门，从应届优秀大学毕业生中定向选调，到基层工作，作为党政领导干部后备人选培养。<strong>它不是普通公务员考试，是另一条赛道。</strong></p>
 <p><strong>它通常看什么？</strong>（以 2026–2027 年多省公告为例）</p>
 <table>
@@ -221,15 +222,15 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>很多省份面向 <strong>部分高校</strong> 选调，学校名单在公告附件里；</li>
 <li>年龄、成绩排名（部分省份要求前 50%）、无违纪——都是硬条件。</li>
 </ul>
-<p><strong>所以，如果你的目标是选调生，时间线要从大一就开始铺：</strong></p>
+<p><strong>所以，如果你的目标是选调生，可以照着条件提前核对时间：</strong></p>
 <ul>
-<li><strong>大一</strong>：递交入党申请书（见《大学入党》）；竞选班委或进团委 / 学生会；成绩别掉队。</li>
-<li><strong>大二</strong>：做到部长 / 班长 / 团支书这一层，争取干满 1 学年。</li>
-<li><strong>大三</strong>：拿一次校级以上表彰；确保党员进度。</li>
+<li><strong>大一</strong>：了解入党流程与申请时间（见《大学入党》）；按兴趣竞选班委或进团委 / 学生会；成绩别掉队。</li>
+<li><strong>大二</strong>：若确实在岗，注意职务范围和任职满 1 学年的要求。</li>
+<li><strong>大三</strong>：核对表彰、成绩、党员进度是否够当年公告的条件。</li>
 </ul>
 <p><strong>反过来</strong>——如果你压根不想走体制内，<strong>别因为「听说选调生要这个」，去硬熬一个你不喜欢的职位</strong>。那是拿一年去换一个你用不上的东西。</p>
 <hr />
-<h2>五、精力管理的三条土办法</h2>
+<h2>精力管理的三条土办法</h2>
 <h3>1）一主一辅，别全都要</h3>
 <p>每学期问自己：<strong>这学期我的「主业」是什么？</strong>（大概率是学业）
 再选<strong>一个</strong>组织 / 岗位当主战场，<strong>一个</strong>轻一点的事当调剂。剩下的——婉拒。</p>
@@ -244,9 +245,9 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>「我最近课程压力比较大，怕耽误部门的事，想先退部。有需要我的地方，随时找我。」</p>
 </blockquote>
 <hr />
-<h2>六、你可能问的几个问题</h2>
+<h2>你可能问的几个问题</h2>
 <p><strong>Q：当班委影响学习吗？</strong>
-A：看你当什么、怎么当。班长、团支书最花时间；学习委员、心理委员相对轻。会拒绝、会安排的人，当班委反而更自律。</p>
+A：看你当什么、怎么当，也看学院派活量。班长、团支书最花时间；学习委员、心理委员相对轻。任务太多时，可以找辅导员或学院协调，也可以按流程退出。</p>
 <p><strong>Q：没选上班委，就没机会了？</strong>
 A：还有团委、学生会、社团、志愿服务、班委补选……很多门。没选上也不代表什么。</p>
 <p><strong>Q：大一没去，大二还能去吗？</strong>
@@ -256,23 +257,17 @@ A：问辅导员或学院学工办，按学校流程走；评优一般有通知�
 <p><strong>Q：选调生一定要入党吗？</strong>
 A：多数省份把「中共党员（含预备）」写在条件里（或与其他条件并列「满足其一」）。<strong>具体以你省当年公告为准。</strong></p>
 <hr />
-<h2>最后</h2>
-<p>大学里，大家的「时间」是一样的，<strong>「精力」却差得很远</strong>。</p>
-<p>有人什么都想要，最后什么都是浅浅一层；有人只抓两三件事，反而每件都做成了。</p>
-<p><strong>精力在哪，你就在哪长出来。</strong></p>
-<p>先把你的那张「精力账」写下来吧。</p>
-<hr />
 <h3>资料来源与说明</h3>
 <ul>
 <li>班委职责、学生干部证明、选调报考要求：改编自 Solutions 方案库《思路打开》及公开资料</li>
 <li>选调生条件：广东、安徽、江苏、重庆 2026–2027 年度选调公告（2026 年 10–11 月发布）；<strong>各省政策不同，以你报考当年、当地组织部门发布的公告为准</strong></li>
-<li>核验日期：2026-12-31</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-09.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a><a href="articles/20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a></div>
+<li>核验日期：2027-01-01</li>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-09.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a><a href="20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/24-心理咨询不影响评优评先但硬扛影响一切.html">← 心理咨询不影响评优评先，但硬扛影响一切</a> ｜ <a class="navline-a" href="articles/10-入党.html">大学入党：从申请书到转正，时间线长什么样？ →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="24-心理咨询不影响评优评先但硬扛影响一切.html">← 心理咨询不影响评优评先，但硬扛影响一切</a> ｜ <a class="navline-a" href="10-入党.html">大学入党：从申请书到转正，时间线长什么样？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -286,4 +281,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("14-大学生活本质是一次精力管理");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 09',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="大学生活，本质是一次精力管理";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 09',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="大学生活，本质是一次精力管理";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

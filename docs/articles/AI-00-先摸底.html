@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="先摸底：你的 AI 使用能力在哪一档">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>先摸底：你的 AI 使用能力在哪一档 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>🧪 先摸底：你的 AI 使用能力在哪一档</h1><div class="meta"><span class="badge">模式一 · 起点</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一个准确的自评位置 + 一份「你现在该读哪几篇」的路线</div>
@@ -99,19 +108,19 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>七道题，逐个往下问</h2>
 <p><strong>第一问：你打开过豆包、DeepSeek 这类 AI，问过和学习有关的问题吗？</strong></p>
-<p>没有——从<a href="./AI-01-先立心.md">《AI 来了，先被替代的不是你》</a>开始，先把心立住，再去<a href="./AI-03-领弹药.md">《先别急着充钱》</a>把免费额度领了。这一步只要一个晚上。</p>
+<p>没有——从<a href="AI-01-先立心.html">《AI 来了，先被替代的不是你》</a>开始，先把心立住，再去<a href="AI-03-领弹药.html">《先别急着充钱》</a>把免费额度领了。这一步只要一个晚上。</p>
 <p><strong>第二问：你能把一个任务一次说清吗——背景、要求、格式，以及「不要什么」？</strong></p>
-<p>说不清，或者每次都要来回五轮——先读<a href="./AI-02-什么是AI.md">《什么是 AI》</a>认识这位同事，再用<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好，我一用就拉胯》</a>练「交代任务」；进阶对话策略见<a href="./AI-11-收藏了100条提示词还是用不好AI.md">《收藏了 100 条提示词，还是用不好 AI？》</a>。</p>
+<p>说不清，或者每次都要来回五轮——先读<a href="AI-02-什么是AI.html">《什么是 AI》</a>认识这位同事，再用<a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好，我一用就拉胯》</a>练「交代任务」；进阶对话策略见<a href="AI-11-收藏了100条提示词还是用不好AI.html">《收藏了 100 条提示词，还是用不好 AI？》</a>。</p>
 <p><strong>第三问：你把用顺的提示词存成过模板吗——下次只换课程名和章节？</strong></p>
-<p>没有——你在重复造轮子。<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>的「预设 / Skill」一节就是为此写的。</p>
+<p>没有——你在重复造轮子。<a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好》</a>的「预设 / Skill」一节就是为此写的。</p>
 <p><strong>第四问：你让 AI 给你出过题、考过你，而不是只伸手要答案吗？</strong></p>
-<p>没有——这是「用 AI 学」和「用 AI 抄」的分水岭。<a href="./AI-05-用AI学一门课.md">《用 AI 学一门课：从课件到考场》</a>。</p>
+<p>没有——这是「用 AI 学」和「用 AI 抄」的分水岭。<a href="AI-05-用AI学一门课.html">《用 AI 学一门课：从课件到考场》</a>。</p>
 <p><strong>第五问：你让 AI 挑过你论文或项目的毛病吗——让它当挑剔的评委，而不是替工？</strong></p>
-<p>没有——<a href="./AI-06-用AI写论文作业.md">《用 AI 写论文，到底算不算作弊？》</a>和<a href="./AI-07-用AI做竞赛项目.md">《用 AI 做竞赛》</a>里都有现成的「评委提示词」。</p>
+<p>没有——<a href="AI-06-用AI写论文作业.html">《用 AI 写论文，到底算不算作弊？》</a>和<a href="AI-07-用AI做竞赛项目.html">《用 AI 做竞赛》</a>里都有现成的「评委提示词」。</p>
 <p><strong>第六问：你用 AI 做成过一件「不想再做第二遍」的小工具吗——哪怕只是一页网页、一个转换脚本？</strong></p>
-<p>没有——先读<a href="./AI-09-边界.md">《边界》</a>，再去<a href="./AI-10-你的第一个项目.md">《用 AI 造一个小工具：你的第一个项目》</a>。这一问不是要求：不做，你并没有落后于谁；但如果你心里正好有一个烦了三次的麻烦，那就是你的入口。</p>
+<p>没有——先读<a href="AI-09-边界.html">《边界》</a>，再去<a href="AI-10-你的第一个项目.html">《用 AI 造一个小工具：你的第一个项目》</a>。这一问不是要求：不做，你并没有落后于谁；但如果你心里正好有一个烦了三次的麻烦，那就是你的入口。</p>
 <p><strong>第七问：再问一次 AI 的时候，你还找得到上一次的对话吗？</strong></p>
-<p>找不到——这不是能力问题，是环境问题。去<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>的「从对话框到文件夹」一节，十分钟立一个三格文件夹。这一问不是自评，是照镜子：它不预测你的水平，只预测你下次会不会重复痛苦。</p>
+<p>找不到——这不是能力问题，是环境问题。去<a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好》</a>的「从对话框到文件夹」一节，十分钟立一个三格文件夹。这一问不是自评，是照镜子：它不预测你的水平，只预测你下次会不会重复痛苦。</p>
 <hr />
 <h2>你大概站在哪</h2>
 <ul>
@@ -120,19 +129,19 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>前六问有、第七问没有——你会做，但每次都在重复痛苦。</strong> 先去 04 的「从对话框到文件夹」把沉淀立起来，再进 AI-10。</li>
 <li><strong>七问全有——你已经超过大多数人。</strong> 直接进 AI-10，把你那个烦了三次的麻烦做掉。</li>
 </ul>
-<p>无论站在哪，<a href="./AI-09-边界.md">《边界》</a>都值得先读一遍——它是所有路线的共同前置。</p>
+<p>无论站在哪，<a href="AI-09-边界.html">《边界》</a>都值得先读一遍——它是所有路线的共同前置。</p>
 <h2>两个常见问题</h2>
 <p><strong>「自评只在第一档，是不是说明我能力差？」</strong>
 不是。它只说明你还没开始——而这套工具箱本来就是为「还没开始」的人写的。第一档到第二档之间的距离，通常不超过两个晚上。</p>
 <p><strong>「该按顺序读，还是跳着读？」</strong>
 地图允许跳。每一篇头部都有定位，跳到你那一档，读完该读的，剩下的等遇到再说——工具是拿来解决问题的，不是拿来给你添一门课的。</p>
 <hr />
-<p><em>核验日期：2027-01-01；自评位置会随使用变化，隔一两个月回来重测一次。</em></p><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-18.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="articles/AI-10-你的第一个项目.html">🛠️ 用 AI 造一个小工具：你的第一个项目</a></div>
+<p><em>核验日期：2027-01-01；自评位置会随使用变化，隔一两个月回来重测一次。</em></p><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-18.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="AI-10-你的第一个项目.html">🛠️ 用 AI 造一个小工具：你的第一个项目</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/25-休学这一年会影响找工作吗.html">← 休学这一年，会影响找工作吗？</a> ｜ <a class="navline-a" href="articles/AI-01-先立心.html">AI 来了，先被替代的不是你 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="25-休学这一年会影响找工作吗.html">← 休学这一年，会影响找工作吗？</a> ｜ <a class="navline-a" href="AI-01-先立心.html">AI 来了，先被替代的不是你 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

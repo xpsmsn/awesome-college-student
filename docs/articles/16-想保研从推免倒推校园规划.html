@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="想保研：从推免倒推，这四年该怎么走？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>想保研：从推免倒推，这四年该怎么走？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>🎓 想保研：从推免倒推，这四年该怎么走？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「国家—学校—学院」三层抓共性的方法 + 从大一到大四的推免倒推时间表</div>
@@ -161,7 +170,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>加分细则（竞赛、论文、专利）是学院自定的，上限和认定方式都不一样；</li>
 <li>专项通道（研支团、工程硕博士、国优计划等）名额单列，等于另开赛道。</li>
 </ul>
-<p><strong>这一层没有共性可抄，只能查你学院今年的细则。</strong> 怎么查？看上一篇<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>：<code>推免 site:你学校.edu.cn filetype:pdf</code>，两分钟的事。</p>
+<p><strong>这一层没有共性可抄，只能查你学院今年的细则。</strong> 怎么查？看上一篇<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>：<code>推免 site:你学校.edu.cn filetype:pdf</code>，两分钟的事。</p>
 <hr />
 <h2>2025–2026：几个值得知道的变化</h2>
 <p>以下基于公开文件与报道整理，<strong>各校落地差异大，以当年官方通知为准</strong>：</p>
@@ -282,7 +291,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tbody>
 </table>
 <hr />
-<h2>这周末就做的三件事</h2>
+<h2>这个周末，先把规则查清</h2>
 <ol>
 <li>用 <code>推免 site:你学校.edu.cn filetype:pdf</code> 找到<strong>本校现行推免实施细则</strong>，重点看四样：排名算法、英语要求、挂科政策、加分上限；</li>
 <li>对着第二层那张五行清单给自己打钩：排名、英语、挂科、处分——哪项有硬伤，现在就写补救计划；</li>
@@ -304,12 +313,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>各高校推免实施细则公开文件（用于归纳第二层共性，如北京大学、青海大学、天津工业大学等 2026 届办法）</li>
 <li>工程硕博士培养改革专项、国优计划：中国科学技术大学、武汉大学、山东大学等 2026 年专项简章</li>
 <li>核验日期：2027-01-01；推免政策逐年更新，各校差异大，请以你校本科生院（教务处）当年文件为准，发现出入欢迎提 Issue</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-12.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/19-考完就忘这门课给你留下了什么.html">📖 考完就忘，这门课给你留下了什么？</a><a href="articles/17-大一就聊找工作是不是想太早了.html">💼 大一就聊找工作，是不是想太早了？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-12.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="19-考完就忘这门课给你留下了什么.html">📖 考完就忘，这门课给你留下了什么？</a><a href="17-大一就聊找工作是不是想太早了.html">💼 大一就聊找工作，是不是想太早了？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/15-AI都能搜了还学信息检索吗.html">← AI 都能帮我搜了，我还学什么信息检索？</a> ｜ <a class="navline-a" href="articles/17-大一就聊找工作是不是想太早了.html">大一就聊找工作，是不是想太早了？ →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="15-AI都能搜了还学信息检索吗.html">← AI 都能帮我搜了，我还学什么信息检索？</a> ｜ <a class="navline-a" href="17-大一就聊找工作是不是想太早了.html">大一就聊找工作，是不是想太早了？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -323,4 +332,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("16-想保研从推免倒推校园规划");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 12',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="转出的门越来越开，转入的门要凭本事进";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 12',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="规则都是公开的";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="AI 都能帮我搜了，我还学什么信息检索？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>AI 都能帮我搜了，我还学什么信息检索？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>🔍 AI 都能帮我搜了，我还学什么信息检索？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「先想清楚再搜」的四问思维 + 一页搜索指令速查表 + 一个「官方来源」习惯</div>
@@ -93,7 +102,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>「老师，AI 都能帮我搜了，为什么还让我们学什么信息检索？这不是上个时代的东西吗？」</p>
 <p>我问他：「那你查到的保研要求是什么？」</p>
 <p>他说：「六级 500 分以上，AI 告诉我的。」</p>
-<p>我说：「你去把教务处官网上的细则原文找出来，截图给我。」</p>
+<p>我说：「你去把本科生院（教务处）官网上的细则原文找出来，截图给我。」</p>
 <p>二十分钟后他回来了，有点尴尬。我们学校的要求是四级 425 起步、按综合排名择优，跟「六级 500」半毛钱关系都没有——AI 说的不知道是哪所学校哪一年的规矩，说得还特别像真的。</p>
 <p>这就是这篇要讲的事：<strong>AI 时代，检索不是过时了，是更重要了。</strong></p>
 <p>因为以前你搜不到，会去找人问；现在 AI 给你一个特别流畅、特别自信的答案，你连「找人对一下」这一步都省了。省掉的那一步，恰恰是最要命的一步。</p>
@@ -201,7 +210,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tr>
 </tbody>
 </table>
-<p><strong>最值钱的一招</strong>：查学校的事，先上 <code>site:学校域名</code>。教务处官网一般在 <code>xxx.edu.cn</code> 域名下，往里一限定，九成的中介软文、二手信息全部消失，剩下的就是官方文件。</p>
+<p><strong>最值钱的一招</strong>：查学校的事，先上 <code>site:学校域名</code>。本科生院（教务处）官网一般在 <code>xxx.edu.cn</code> 域名下，往里一限定，九成的中介软文、二手信息全部消失，剩下的就是官方文件。两个名字都要试，原因见<a href="22-挂科了我是不是完了.html">《挂科了，我是不是完了？》</a>。</p>
 <p><strong>按平台换地方搜</strong>：</p>
 <ul>
 <li>找<strong>公众号文章</strong>（官方通知常发公众号）→ 搜狗微信搜索；</li>
@@ -220,7 +229,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>电话</strong>——发布部门的咨询电话。</li>
 </ol>
 <p>要不到这三样，就把它当线索，别当答案。</p>
-<p><strong>打电话这件事，多数人高估了它的门槛。</strong> 教务处、学院教务办公室的老师，本职工作就是回答这些事。话术就三句：</p>
+<p><strong>打电话这件事，多数人高估了它的门槛。</strong> 本科生院（教务处）、学院教务办公室的老师，本职工作就是回答这些事。话术就三句：</p>
 <blockquote>
 <p>「老师您好，我是 XX 学院 X 级的学生×××。想确认一下：XX 这件事，是以咱们官网这份文件为准吗？里面有一点我没看明白，是指……吗？」</p>
 </blockquote>
@@ -253,9 +262,9 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </table>
 <p><strong>边界</strong>：涉及个人信息的事——成绩单、学籍异动、资助材料——网上根本查不到，也不该查得到，只能走流程、带证件、当面办。至于「网上帮你查成绩」「内部渠道改学分」，那不是信息，是骗局。</p>
 <hr />
-<h2>十分钟，三件事</h2>
+<h2>先去核实来源</h2>
 <ol>
-<li>搜一下 <code>推免 site:你们学校.edu.cn</code>（或者直接进教务处官网找「推荐免试」栏目），把本校最新的推免细则原文存下来——大三才看就晚了；</li>
+<li>搜一下 <code>推免 site:你们学校.edu.cn</code>（或者直接进本科生院（教务处）官网找「推荐免试」栏目），把本校最新的推免细则原文存下来——大三才看就晚了；</li>
 <li>随便问 AI 一个你们学校的具体规定，然后<strong>找到文号去核对一次</strong>。感受一下它有多自信，也多能编；</li>
 <li>把学院教务办公室的电话存进手机。下次有疑问，先打这个电话，再在群里问。</li>
 </ol>
@@ -271,12 +280,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>搜狗微信搜索：微信公众号文章检索入口</li>
 <li>文中案例细节已做脱敏处理</li>
 <li>核验日期：2027-01-01；各引擎对个别指令的支持可能变化，欢迎提 Issue 告诉我们</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-11.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="articles/16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-11.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/10-入党.html">← 大学入党：从申请书到转正，时间线长什么样？</a> ｜ <a class="navline-a" href="articles/16-想保研从推免倒推校园规划.html">想保研：从推免倒推，这四年该怎么走？ →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="10-入党.html">← 大学入党：从申请书到转正，时间线长什么样？</a> ｜ <a class="navline-a" href="16-想保研从推免倒推校园规划.html">想保研：从推免倒推，这四年该怎么走？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="别再问「老师，在吗」">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>别再问「老师，在吗」 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>🙋 别再问「老师，在吗」</h1><div class="meta"><span class="badge">人际 · 心态</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一个万能提问框架 + 四类对象的沟通要点 + 一副你手里本来就有的牌</div>
@@ -115,7 +124,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </ul>
 <p>还有一条原书的提醒，对老师对 AI 都成立：「告诉我答案」，和「给我启示、指出我还能做什么诊断」，是两种不同的请求——后者永远更容易得到认真的回应。</p>
 <p>这里要纠正一个流行说法——「跟老师打交道要投其所好」。不需要。<strong>你不需要讨好任何人，只需要让愿意帮你的人帮得不费劲；师生之间确实不对等，但可交换的从来是靠谱，不是姿态。</strong></p>
-<p>还有一层：开口之前先自查。百度、教务网、群公告、往期通知能解决的，别麻烦人——<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>讲过怎么查。查过了再问，问的时候说一句「我已经查过 XX，没弄明白的是 XX」，对方立刻知道你不是伸手党。</p>
+<p>还有一层：开口之前先自查。百度、教务网、群公告、往期通知能解决的，别麻烦人——<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>讲过怎么查。查过了再问，问的时候说一句「我已经查过 XX，没弄明白的是 XX」，对方立刻知道你不是伸手党。</p>
 <hr />
 <h2>师兄师姐：最近的资源，也讲有来有回</h2>
 <p>四类人里最熟悉的，是师兄师姐。他们掌握的正是那些「文件里没有、群里搜不到」的东西：哪门课怎么复习、哪个竞赛值得打、实习面试问什么。这条互助网络是大学里最好用的信息通道，但它靠互惠维持，不是单向水龙头。</p>
@@ -125,8 +134,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>问后要反馈</strong>——人家给了建议，两周后回一句「按你说的投了，过了」，这一句比十声谢谢都值钱；</li>
 <li><strong>偶尔回流</strong>——轮到你先踩过的坑，往群里、往下一届嘴里多说一句。</li>
 </ol>
-<p>再加一个小技巧：开口之前，或者事情办成之后，带一杯对方喜欢的咖啡或奶茶。金额不大，但人会记得这份用心。<strong>用心，就是最好的投其所好</strong>——不是琢磨怎么讨好，是把对方当成一个具体的、有喜好的人放在心上。人际关系的经验，多半就长在这种小事上。</p>
-<p>只用不喂，白嫖三次，你在学长圈的名字就臭了。这条网络如果你经营得好，它就是<a href="./17-大一就聊找工作是不是想太早了.md">《大一就聊找工作，是不是想太早了？》</a>里说的第一层「人才需求情报网」。</p>
+<p>再加一个小技巧：开口之前，或者事情办成之后，带一杯对方喜欢的咖啡或奶茶。金额不大，但人会记得这份用心。<strong>用心，就是最好的投其所好</strong>——不是琢磨怎么讨好，是把对方当成一个具体的、有喜好的人放在心上。手头紧不用花钱，一句「上次你给的那份清单帮我省了两周」也是一样的用心。人际关系的经验，多半就长在这种小事上。</p>
+<p>只用不喂，白嫖三次，你在学长圈的名字就臭了。这条网络如果你经营得好，它就是<a href="17-大一就聊找工作是不是想太早了.html">《大一就聊找工作，是不是想太早了？》</a>里说的第一层「人才需求情报网」。</p>
 <hr />
 <h2>任课老师：他对你全部的印象，来自课堂和提问</h2>
 <p>先认清一个现实：大学老师上完课就可以走，课后答疑、群里讨论，都是他自愿多做的事，不算义务。</p>
@@ -142,7 +151,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h2>辅导员：从头陪到尾的那个人</h2>
 <p>讲完学长和老师，讲这篇的重心。</p>
 <p>辅导员是大学里一个特殊的存在：入学教育是他，点名是他，宿舍查寝是他，班级群里的每一条通知都是他发。线下谈话、年级大会、评奖评优、突发处理——你每天「接触」的他，藏在这些日常里。</p>
-<p>更重要的是跨度。四年里你会遇到几十位任课老师，上完课就散了；辅导员是你<strong>从头到尾全程在场的那一个</strong>。他的工作横跨你大学的每个节点：入学适应、学业跟踪与预警、宿舍人际、心理与资助、竞赛荣誉——到大三找实习，大四的毕业论文、答辩、就业手续，再到给你推荐资源、对接学院领导、出具推荐材料，以及政审、党员发展（这个在<a href="./10-入党.md">《想入党》</a>里写过）。</p>
+<p>更重要的是跨度。四年里你会遇到几十位任课老师，上完课就散了；辅导员是你<strong>从头到尾全程在场的那一个</strong>。他的工作横跨你大学的每个节点：入学适应、学业跟踪与预警、宿舍人际、心理与资助、竞赛荣誉——到大三找实习，大四的毕业论文、答辩、就业手续，再到给你推荐资源、对接学院领导、出具推荐材料，以及政审、党员发展（这个在<a href="10-入党.html">《想入党》</a>里写过）。</p>
 <p>把话说全：他看得见你的在校记录，这是制度现实，不渲染也不回避。它的另一面其实是好消息——<strong>你的求助有据可查，你的成绩有处可证，你攒的每一笔经历，都有人能替你背书。</strong></p>
 <p>还有一点多数新生不知道：辅导员见过几百个和你一样的人。你不好意思开口的事——挂科了、失恋了、家里出事了、和室友闹僵了——大概率他都处理过，多半是「老问题」。你以为是天塌下来的事，在他那里有一个成熟的处理流程。所以开口的成本，比你想的低得多。</p>
 <p><strong>大事主动说，是唯一的要求。</strong> 拿到重要 offer、要离校、生病住院、家庭变故、论文卡了壳——主动同步一声。这些事他迟早会知道，但「从你嘴里知道」和「从别人嘴里知道」，是两种完全不同的信任。</p>
@@ -182,16 +191,16 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>学院领导是四类人里距离最远的：多数学生四年都没单独说过话。你们的交集集中在正式场合——师生座谈会、评优答辩、奖学金评审、申诉材料。还有一件前面提过的事：保研、留学最常用的推荐信，恰恰出自他们之手——院长、副院长的教授职称，签出来的信更有分量。</p>
 <p>这类场合只有一条方法论：<strong>要点前置，两分钟讲完。</strong> 领导每年听几百个发言，能记住的是结构清晰的那几个：先说结论（我申请什么/我反映什么），再说两三条支撑事实，最后说诉求。不要铺垫背景五分钟，不要背感人事迹——短，就是对听者最大的尊重。</p>
 <p>至于紧张——记住他们也是老师，见过太多紧张的学生了。讲得慢一点，没人会扣你的分。</p>
-<p>见不着面，不代表够不着人。学院官网的「现任领导」「师资队伍」页面，把每位教授的研究方向、承担课程、代表成果列得清清楚楚。这是大一就能练的功课：翻一遍，记下两三位和你专业方向对得上的教授——考研、保研、找导师的时候，这些都是必查资料。查的方式，<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>里的 <code>site:</code> 一用一个准。结合自己的专业和学院现有的资源去想，规划自然有的放矢。</p>
+<p>见不着面，不代表够不着人。学院官网的「现任领导」「师资队伍」页面，把每位教授的研究方向、承担课程、代表成果列得清清楚楚。这是大一就能练的功课：翻一遍，记下两三位和你专业方向对得上的教授——考研、保研、找导师的时候，这些都是必查资料。查的方式，<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>里的 <code>site:</code> 一用一个准。结合自己的专业和学院现有的资源去想，规划自然有的放矢。</p>
 <hr />
-<h2>今晚就能试的三件事</h2>
+<h2>今晚可以试的</h2>
 <ol>
 <li>翻出你最近一条没得到回复的消息（或者「在吗」），按五件套重写重发一遍，感受一下差别；</li>
 <li>给最近帮过你的师兄师姐回个反馈——「按你说的办了，成了」，下次见面顺手带一杯他喜欢的那款；</li>
 <li>去学院官网翻「现任领导」和「师资队伍」，记下两三位和你专业方向对得上的教授的名字和研究方向。</li>
 </ol>
 <hr />
-<p>写到这里，你大概发现了：宿舍、恋爱、师长，其实都是同一门课——<a href="./18-大学要不要谈恋爱.md">《大学要不要谈恋爱？》</a>里管这叫排练。跟老师、领导打交道，是排练里最像职场的一段：毕业后你和上级、甲方、前辈的沟通，第一轮就在大学。</p>
+<p>写到这里，你大概发现了：宿舍、恋爱、师长，其实都是同一门课——<a href="18-大学要不要谈恋爱.html">《大学要不要谈恋爱？》</a>里管这叫排练。跟老师、领导打交道，是排练里最像职场的一段：毕业后你和上级、甲方、前辈的沟通，第一轮就在大学。</p>
 <p>最后送你一个看大学的视角：<strong>大学像一场打牌，牌在你入学那天就发好了。</strong> 多数人玩得不好，不是牌差，是根本没数过手里有什么——师兄师姐是牌，愿意多走一步的老师是牌，学院官网上的教授名录是牌，辅导员四年全程在场的陪伴，也是牌。大家的底子都不差，差的只是还没把牌翻开来看。</p>
 <p>先摸清手上的牌，再把牌打好。不用讨好谁，把事情说清楚、让人帮你不费劲——从今晚那条消息开始。</p>
 <hr />
@@ -202,12 +211,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>各校辅导员职责范围以本校学生工作部门规定为准；涉及政审、党员发展的程序性内容见《想入党》篇及其官方依据</li>
 <li>配套阅读：人际系列《住在一个屋檐下》《大学要不要谈恋爱？》；信息自查见《AI 都能帮我搜了，我还学什么信息检索？》</li>
 <li>核验日期：2027-01-01；欢迎提 Issue 分享你和老师打交道的成功（或翻车）经历</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-07.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/21-这份手册建议你在出事前翻一次.html">📋 这份手册，建议你在出事前翻一次</a><a href="articles/15-AI都能搜了还学信息检索吗.html">🔍 AI 都能帮我搜了，我还学什么信息检索？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-07.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="21-这份手册建议你在出事前翻一次.html">📋 这份手册，建议你在出事前翻一次</a><a href="15-AI都能搜了还学信息检索吗.html">🔍 AI 都能帮我搜了，我还学什么信息检索？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/19-考完就忘这门课给你留下了什么.html">← 考完就忘，这门课给你留下了什么？</a> ｜ <a class="navline-a" href="articles/24-心理咨询不影响评优评先但硬扛影响一切.html">心理咨询不影响评优评先，但硬扛影响一切 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="19-考完就忘这门课给你留下了什么.html">← 考完就忘，这门课给你留下了什么？</a> ｜ <a class="navline-a" href="24-心理咨询不影响评优评先但硬扛影响一切.html">心理咨询不影响评优评先，但硬扛影响一切 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

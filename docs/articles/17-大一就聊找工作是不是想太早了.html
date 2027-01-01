@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="大一就聊找工作，是不是想太早了？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>大一就聊找工作，是不是想太早了？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>💼 大一就聊找工作，是不是想太早了？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一组「哪些岗位在消失」的真实数据 + 一套从大一开始的求职校准法 + 一份直连官方的招聘信息源</div>
@@ -183,7 +192,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tr>
 </tbody>
 </table>
-<p>这和保研是一个道理：<strong>终点定得早，路线才倒推得出来。</strong> 呼应上一篇<a href="./16-想保研从推免倒推校园规划.md">《想保研：从推免倒推，这四年该怎么走？》</a>——不看终点的人，大一在迷茫里过，大四在慌张里补。</p>
+<p>这和保研是一个道理：<strong>终点定得早，路线才倒推得出来。</strong> 呼应上一篇<a href="16-想保研从推免倒推校园规划.html">《想保研：从推免倒推，这四年该怎么走？》</a>——不看终点的人，大一在迷茫里过，大四在慌张里补。</p>
 <p>市场变化越剧烈，这条逻辑就越成立：<strong>越早看，纠偏成本越低。</strong> 大一发现方向偏了，调专业、换赛道，成本几乎为零；大四才发现，只能硬着头皮海投。</p>
 <hr />
 <h2>把信息源换成「直连官方」</h2>
@@ -235,7 +244,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>国聘</strong>（iguopin.com）——央企国企招聘的官方入口；</li>
 <li><strong>你学校就业指导中心的官网和公众号</strong>——本校专属资源，别嫌它土，校企合作的名额常在这里先发。</li>
 </ul>
-<p>用哪个？我的建议：<strong>求职方舟管「岗位雷达」，官方平台管「权威背书」</strong>——在方舟看到心仪岗位，去官方渠道核一遍再投，顺手用上<a href="./15-AI都能搜了还学信息检索吗.md">《AI 都能帮我搜了，我还学什么信息检索？》</a>教的「文号、原文、电话」三件套。</p>
+<p>用哪个？我的建议：<strong>求职方舟管「岗位雷达」，官方平台管「权威背书」</strong>——在方舟看到心仪岗位，去官方渠道核一遍再投，顺手用上<a href="15-AI都能搜了还学信息检索吗.html">《AI 都能帮我搜了，我还学什么信息检索？》</a>教的「文号、原文、电话」三件套。</p>
 <h3>节奏</h3>
 <ul>
 <li>大一：每周固定 30 分钟，只看，不投。<strong>把同一个岗位盯三个月</strong>，你就能看出它在怎么变；</li>
@@ -275,7 +284,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tbody>
 </table>
 <hr />
-<h2>三件事，从今晚开始</h2>
+<h2>从今晚开始看市场</h2>
 <ol>
 <li>打开求职方舟（qiuzhifangzhou.com），找到<strong>你专业相关</strong>的 3 个岗位 JD，别收藏截图，真的读完；</li>
 <li>挑其中一份 JD，把「任职要求」逐条抄下来，在每条后面给自己打分：已具备 / 差一点 / 完全没有——<strong>这就是你大二大三的待办清单</strong>；</li>
@@ -293,12 +302,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><a href="https://www.qiuzhifangzhou.com/">求职方舟官网</a>——工具功能与「信息只认官方公众号和招聘官网」策略，文中使用人数等为官网自称</li>
 <li><a href="https://www.ncss.cn/">国家大学生就业服务平台（ncss.cn）</a>、<a href="https://www.iguopin.com/">国聘（iguopin.com）</a></li>
 <li>核验日期：2027-01-01；招聘平台与工具迭代快，如发现功能变化欢迎提 Issue 告诉我们</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-13.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/23-该拿的资助大大方方拿.html">🧧 该拿的资助，大大方方拿</a><a href="articles/20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-13.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="23-该拿的资助大大方方拿.html">🧧 该拿的资助，大大方方拿</a><a href="20-别再问老师在你吗.html">🙋 别再问「老师，在吗」</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/16-想保研从推免倒推校园规划.html">← 想保研：从推免倒推，这四年该怎么走？</a> ｜ <a class="navline-a" href="articles/21-这份手册建议你在出事前翻一次.html">这份手册，建议你在出事前翻一次 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="16-想保研从推免倒推校园规划.html">← 想保研：从推免倒推，这四年该怎么走？</a> ｜ <a class="navline-a" href="21-这份手册建议你在出事前翻一次.html">这份手册，建议你在出事前翻一次 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

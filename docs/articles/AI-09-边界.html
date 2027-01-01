@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="边界：AI 能帮你到哪一步，哪一步不能碰">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>边界：AI 能帮你到哪一步，哪一步不能碰 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,16 +92,16 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🚧 边界：AI 能帮你到哪一步，哪一步不能碰</h1><div class="meta"><span class="badge">模式三 · 边界</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：一张「能做 / 不能做」清单 + 三条保命线</div>
+<h1>🚧 边界：AI 能帮你到哪一步，哪一步不能碰</h1><div class="meta"><span class="badge">模式三 · 边界</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张「能做 / 不能做」清单 + 三条保命线</div>
 <hr />
 <p>用 AI 这件事，学到这儿你已经会领、会用、会交代任务了。</p>
 <p>但有一类问题，比「怎么用」更要紧——<strong>哪些事，不能让 AI 替你做。</strong></p>
 <hr />
-<h2>一、学术诚信：哪些算「用」，哪些算「代写」</h2>
+<h2>学术诚信：哪些算「用」，哪些算「代写」</h2>
 <p>先说个实在的判断办法：<strong>看这门课、这位老师的规定。</strong></p>
 <ul>
 <li>允许用的：用了就按老师要求<strong>注明</strong>（哪个环节用了、用的什么工具）；</li>
@@ -132,7 +141,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </table>
 <p>底线就一句：<strong>交上去的每个字，你得能负责。</strong></p>
 <hr />
-<h2>二、隐私：别把别人的信息喂进去</h2>
+<h2>隐私：别把别人的信息喂进去</h2>
 <p>三样东西，不要往公共 AI 里贴：</p>
 <ul>
 <li>身份证号、手机号、家庭住址；</li>
@@ -141,7 +150,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </ul>
 <p>真要处理：先<strong>脱敏</strong>（把姓名学号替换掉），或者只给必要的那部分。</p>
 <hr />
-<h2>三、幻觉：它说得越顺，越要查</h2>
+<h2>幻觉：它说得越顺，越要查</h2>
 <p>AI 最擅长的，是把话说得像真的。<strong>参考文献、法条、数据、人名——它都可能编。</strong></p>
 <p>三个动作：</p>
 <ol>
@@ -153,7 +162,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>引用要查得到原文，才算引用；查不到，就是编的。</p>
 </blockquote>
 <hr />
-<h2>四、别把脑子外包出去</h2>
+<h2>别把脑子外包出去</h2>
 <p>「用多了，脑子会不会废？」</p>
 <p>会——如果你只让它替你想。</p>
 <p>把它当<strong>陪练</strong>，别当<strong>枪手</strong>：让它出题考你、挑你毛病、陪你练；<strong>你动脑子的那部分，不能外包。</strong></p>
@@ -167,18 +176,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>钱包线</strong>：免费额度够用，别一上来就买会员；领了的试用记得设提醒，防止自动扣费。</li>
 </ul>
 <hr />
-<h2>最后</h2>
-<p>AI 是工具，不是替身。</p>
-<p>你能用它做到的事，别人也能；<strong>但能对它说「这条不对」、能为结果负责的人，只有你。</strong></p>
-<p>守住这几条线，剩下的，放心去用。</p>
-<p>下一步，进具体场景——从<a href="./AI-05-用AI学一门课.md">《用 AI 学一门课：从课件到考场》</a>开始。</p>
+<p>下一步，进具体场景——从<a href="AI-05-用AI学一门课.html">《用 AI 学一门课：从课件到考场》</a>开始。</p>
 <hr />
-<p><em>资料来源：《中华人民共和国学位法》《高等学校预防与处理学术不端行为办法》（教育部令第 40 号）等学术规范文件；各高校学术诚信规定；AI 平台用户协议关于数据使用的通用条款。核验日期：2026-12-31。</em></p><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-25.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/AI-05-用AI学一门课.html">📚 用 AI 学一门课：从课件到考场</a><a href="articles/AI-06-用AI写论文作业.html">📝 用 AI 写论文，到底算不算作弊？</a></div>
+<p><em>资料来源：《中华人民共和国学位法》《高等学校预防与处理学术不端行为办法》（教育部令第 40 号）等学术规范文件；各高校学术诚信规定；AI 平台用户协议关于数据使用的通用条款。核验日期：2027-01-01。</em></p><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-25.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="AI-05-用AI学一门课.html">📚 用 AI 学一门课：从课件到考场</a><a href="AI-06-用AI写论文作业.html">📝 用 AI 写论文，到底算不算作弊？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-12-看不进去书让AI提问你.html">← 看不进去书？让 AI 提问你</a> ｜ <a class="navline-a" href="articles/AI-05-用AI学一门课.html">用 AI 学一门课：从课件到考场 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="AI-12-看不进去书让AI提问你.html">← 看不进去书？让 AI 提问你</a> ｜ <a class="navline-a" href="AI-05-用AI学一门课.html">用 AI 学一门课：从课件到考场 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -192,4 +197,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("AI-09-边界");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 25',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 是副驾驶，你是司机";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 25',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="AI 是副驾驶，你是司机";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

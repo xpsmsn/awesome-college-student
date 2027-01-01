@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="该拿的资助，大大方方拿">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>该拿的资助，大大方方拿 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>🧧 该拿的资助，大大方方拿</h1><div class="meta"><span class="badge">制度 · 事务</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一张资助项目一览表（谁 / 多少 / 什么时候办）+ 从认定到临时补助的完整路径 + 开口的三句话</div>
@@ -179,14 +188,14 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <h2>绿色通道：报到那天的兜底</h2>
 <p>学费凑不齐，不影响你先入学。报到日走绿色通道：提交缓交学费申请和助学贷款回执，先注册学籍，入学后学校再组织认定、办理贷款。录取通知书里通常附资助政策简介——那张纸别扔，它就是这条路的使用说明。</p>
 <p>新生还有一次性补贴：多所学校对特困新生发放 1000 元左右生活费补助，部分学校有御寒衣物补贴（四川大学「圆梦·启航」项目为 1000 元助学金加 500 元生活补贴）。</p>
-<p><strong>渠道收藏清单</strong>：学校资助中心官网和公众号（本校档位、表单、时限最准）；全国学生资助管理中心（xszz.edu.cn，国家政策原文）；你省的学生资助网。找不到本校文件，按五件套问辅导员（见<a href="./20-别再问老师在你吗.md">《别再问「老师，在吗」》</a>）。</p>
+<p><strong>渠道收藏清单</strong>：学校资助中心官网和公众号（本校档位、表单、时限最准）；全国学生资助管理中心（xszz.edu.cn，国家政策原文）；你省的学生资助网。找不到本校文件，按五件套问辅导员（见<a href="20-别再问老师在你吗.html">《别再问「老师，在吗」》</a>）。</p>
 <hr />
 <h2>边界：这笔钱怎么花</h2>
 <p>舆情说完两轮了，这里把边界一次讲清。</p>
 <p>助学金保障的是基本盘：<strong>用自己勤工助学挣的钱看世界没有错；错的是当生活已不需要兜底时，仍占着兜底的名额。</strong> 这不是道德审判，是制度原文——四川大学办法明确，与家庭经济状况不相符的高消费行为，当年不予补助；浙江大学取消资格的依据也是「不合理消费」。经济状况改善后主动退出，不是耻辱，是把资源让给更需要的人。</p>
 <p>万一被举报、被围观怎么办？认定程序里有申辩环节，如实说明收入来源即可——勤工助学挣的、奖学金发的，都是你自己的钱，怎么花是你的自由。朋友圈截图不是证据，流程会说话。</p>
 <hr />
-<h2>这一周，做三件事</h2>
+<h2>这一周的动作</h2>
 <ol>
 <li>搜「你学校名称 + 学生资助中心」，把官网和公众号收藏好，翻一遍今年的认定通知；</li>
 <li>每年 9 月是认定季。需要认定的，把网申放进日历；属于特殊群体的，把证明材料现在就备好；</li>
@@ -205,12 +214,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>舆情事件：<a href="https://thepaper.cn/newsDetail_forward_29435400">澎湃新闻（浙大事件）</a>、<a href="https://news.bjd.com.cn/2024/11/24/10980415.shtml">北京日报</a>、<a href="https://www.nfnews.com/content/EynP2Y556Z.html">南方+（多校倡议）</a>、<a href="https://news.ifeng.com/c/8z3xMvn4iVP">凤凰网（奖助学金合理使用）</a> 等 2023–2026 年报道；浙江大学、中山大学处理结果以校方通报为准</li>
 <li>各校资助档位、时限差异大，具体一律以本校学生资助中心当年文件为准；本文不构成任何资助资格判断</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-16.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/21-这份手册建议你在出事前翻一次.html">📋 这份手册，建议你在出事前翻一次</a><a href="articles/17-大一就聊找工作是不是想太早了.html">💼 大一就聊找工作，是不是想太早了？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-16.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="21-这份手册建议你在出事前翻一次.html">📋 这份手册，建议你在出事前翻一次</a><a href="17-大一就聊找工作是不是想太早了.html">💼 大一就聊找工作，是不是想太早了？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/22-挂科了我是不是完了.html">← 挂科了，我是不是完了？</a> ｜ <a class="navline-a" href="articles/25-休学这一年会影响找工作吗.html">休学这一年，会影响找工作吗？ →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="22-挂科了我是不是完了.html">← 挂科了，我是不是完了？</a> ｜ <a class="navline-a" href="25-休学这一年会影响找工作吗.html">休学这一年，会影响找工作吗？ →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

@@ -4,7 +4,7 @@
 
 # Awesome College Student · 成长手册
 
-> 一本写给中国大学生的成长手册：每篇一个真问题，先说清楚，再给具体做法。
+> 一本写给中国大学生的成长手册：每篇一个真问题，给可查依据与可做动作。
 > 写它的人是一线辅导员——里面每一条建议，都在学生身上试过。
 
 ![最近核验](https://img.shields.io/badge/最近核验-2027--01-10B981) ![篇目](https://img.shields.io/badge/篇目-30_持续更新-F59E0B) ![更新](https://img.shields.io/badge/更新-每两周1篇-3B82F6) ![License](https://img.shields.io/badge/License-CC--BY--NC--SA_4.0-lightgrey)

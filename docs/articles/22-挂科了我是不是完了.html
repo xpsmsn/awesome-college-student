@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="挂科了，我是不是完了？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>挂科了，我是不是完了？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>📉 挂科了，我是不是完了？</h1><div class="meta"><span class="badge">学业 · 路径</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：挂科后从 48 小时到学期末的行动顺序 + 三所 985 现行绩点记法对照 + 学业预警机制的完整说明</div>
@@ -126,7 +135,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tbody>
 </table>
 <p>看明白了吗？同样是「重修过了」，三所学校三套算法：有的按 60 计、有的按新成绩计、有的按新成绩但绩点打折。<strong>保研排名吃的就是绩点，算法不同，结局差很多。</strong></p>
-<p>所以两条纪律：一，别用别人学校的算法推算自己的处境；二，想知道自己学校怎么算，去读本校现行的《学籍管理规定》和《成绩评定办法》——找文件的方法，<a href="./21-这份手册建议你在出事前翻一次.md">《这份手册，建议你在出事前翻一次》</a>教过。</p>
+<p>所以两条纪律：一，别用别人学校的算法推算自己的处境；二，想知道自己学校怎么算，去读本校现行的《学籍管理规定》和《成绩评定办法》——找文件的方法，<a href="21-这份手册建议你在出事前翻一次.html">《这份手册，建议你在出事前翻一次》</a>教过。</p>
 <hr />
 <h2>学业预警：不是处分，是倒计时</h2>
 <p>挂科挂到一定数量，会触发「学业预警」。先把态度说正：<strong>预警不是处分</strong>，它是学校在退学之前的正式提醒机制——但它是倒计时，越往后选项越少。</p>
@@ -151,7 +160,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </code></pre>
 <hr />
 <h2>保研视角：挂科真正贵的是绩点</h2>
-<p><a href="./16-想保研从推免倒推校园规划.md">《想保研》</a>里说过，绩点是入场券。挂科对保研的实际影响，不在「档案里有没有记录」，而在<strong>绩点算法</strong>：</p>
+<p><a href="16-想保研从推免倒推校园规划.html">《想保研》</a>里说过，绩点是入场券。挂科对保研的实际影响，不在「档案里有没有记录」，而在<strong>绩点算法</strong>：</p>
 <ul>
 <li>补考按 60 计绩（南大模式）——那一门课永远只有及格绩点，拉低均分；</li>
 <li>重修按实得成绩（北大模式）——考得高，能追回来，但成绩单带标注；</li>
@@ -160,7 +169,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>所以「听说挂科保研就没了」这种话，别急着信。去读你学校现行的推免实施细则（大三上就该读，见《想保研》），把「不及格课程处理」那一节找出来——多数学校的硬要求是「必修课不及格须重修通过」，至于记法，以你校文件为准。</p>
 <p>已经挂了怎么办？<strong>尽快重修通过，止损绩点。</strong> 拖一学期，多算一学期低绩点。</p>
 <hr />
-<h2>这一周，做三件事</h2>
+<h2>这一周的动作</h2>
 <ol>
 <li>成绩有异议的，在复核窗口关闭前提交申请——时限各校不同，先查再说；</li>
 <li>查一遍本校现行的《学籍管理规定》《成绩评定办法》《学业预警办法》，重点看三处：补考次数、绩点记法、预警阈值——找不到就在校域名内搜，或按五件套问教务；</li>
@@ -182,12 +191,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>「本科生院」沿革：华东师范大学 2025 年 1 月通知、海南大学 2025 年 9 月成立大会，<a href="https://thepaper.cn/newsDetail_forward_31887793">澎湃新闻《多所高校，教务处没了》（2025）</a></li>
 <li>以上均为公开可查文件；各校规则差异大且逐年修订，具体以你学校最新版为准；查不到公开细则的，直接问教务或辅导员，不要套用别校经验</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-15.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/23-该拿的资助大大方方拿.html">🧧 该拿的资助，大大方方拿</a><a href="articles/16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-15.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="23-该拿的资助大大方方拿.html">🧧 该拿的资助，大大方方拿</a><a href="16-想保研从推免倒推校园规划.html">🎓 想保研：从推免倒推，这四年该怎么走？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/21-这份手册建议你在出事前翻一次.html">← 这份手册，建议你在出事前翻一次</a> ｜ <a class="navline-a" href="articles/23-该拿的资助大大方方拿.html">该拿的资助，大大方方拿 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="21-这份手册建议你在出事前翻一次.html">← 这份手册，建议你在出事前翻一次</a> ｜ <a class="navline-a" href="23-该拿的资助大大方方拿.html">该拿的资助，大大方方拿 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="大学第一课：重新认识自己">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>大学第一课：重新认识自己 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,19 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>🪞 大学第一课：重新认识自己</h1><div class="meta"><span class="badge">人际 · 心态</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：这一篇只想说清一件事：录取分数线把所有人拉到了同一条线上，从这条线往哪走，得你自己拿主意。</div>
-<hr />
-<p><strong>先说结论</strong></p>
-<ul>
-<li>你没有变弱——是尺子从「分数排名」换成了很多把。</li>
-<li>「他们都好厉害」多半是你自己脑补出来的。</li>
-<li>把选择权拿回自己手里：先向内看，再向外试。</li>
-</ul>
-<p><strong>今天就能做</strong>：花 10 分钟，写下四个问题的答案——我擅长什么、我喜欢什么、我讨厌什么、别人常找我帮什么。</p>
+<h1>🪞 大学第一课：重新认识自己</h1><div class="meta"><span class="badge">人际 · 心态</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：四个自问 + 一份一个月内能做完的小样本清单</div>
 <hr />
 <p>九月末的一个周末，我在宿舍楼里转了一圈。不少寝室门开着，里面没什么动静——四个人，四张床，四部手机，各刷各的。</p>
 <p>第二天班会结束，有个男生留了下来，憋了半天问我一句：“老师，我们班是不是都是怪物？”</p>
@@ -116,7 +117,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>这不是你退步了。这是你的参照系，被整体抬高了。</p>
 <p><strong>同一个你，换一个池子，位置就变了。</strong> 偏偏这件事最难接受的地方在于：人会本能地把“位置变了”理解成“我变差了”。</p>
 <p>所以你开始怀疑自己。你上课听不太懂，就想“我是不是不配坐在这儿”；你第一次高数小测只考了六十多，就想“果然，我就是中游”；你翻到别人的简历，上面写满东西，你想“我高中到底干了什么”。</p>
-<p>我在年级会上跟学生说过一句话，今天再说一遍：<strong>你不是变弱了，你是第一次遇见跟你一样强的人。</strong></p>
+<p><strong>你不是变弱了，是换了评价体系，也换了一批起点不同的人。</strong></p>
 <hr />
 <h2>“他们都好厉害”这句话里，藏着两个误会</h2>
 <p>第一个误会：你把别人的“亮点”，当成了别人的“全部”。</p>
@@ -138,8 +139,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li><strong>把“我是什么样的人”的解释权拿回来。</strong> 别让一次月考、一次面试被刷、一次排名靠后，替你下结论。它只能说明“这件事上，此刻的你在那个位置”，说明不了你是谁。</li>
 </ul>
 <p>这句话还有另一层意思：<strong>你选的，你得认。</strong> 选了社团，就少睡两小时；想转专业，就得把绩点拼上去；选了先玩一年，就得接受一年后要追。选择权不是“想干嘛就干嘛”，是“我选，我承担”——这六个字，是大学和高中最清楚的分界线。</p>
-<p>说到这里，我必须补一句，不然就是害你：<strong>我不是让你不在乎绩点。</strong></p>
-<p>绩点是要紧的。保研、评奖、转专业、很多机会的门槛，都看它。我在别的文章里会一遍遍地跟你说：能拿的分数要拿，别跟自己的前途较劲。</p>
+<p>再补一句：<strong>绩点是要紧的。</strong>保研、评奖、转专业、很多机会的门槛，都看它。我在别的文章里会一遍遍地跟你说：能拿的分数要拿，别跟自己的前途较劲。</p>
 <p>但绩点是一张门票，不是目的地；是一把尺子，不是你的身高。你可以用它，但别让它替你回答“我这人怎么样”。</p>
 <hr />
 <h2>向内看：先别急着定义自己，先找证据</h2>
@@ -202,63 +202,21 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tbody>
 </table>
 <p>做完这三行，你就有了一份自己的样本。它比任何人的“你应该怎样”都靠得住。</p>
-<p>再对怕试错的人说一句：大一的试错，几乎不花钱。退一个社团、换一门旁听课、读完一本发现并不喜欢的书，成本也就是几周——你拿几周时间，换一句“原来我不喜欢这个”，怎么算都不亏。真正贵的，是大四才发现自己这四年什么都没试过。</p>
-<hr />
-<h2>别这么干，也这么干</h2>
-<table>
-<thead>
-<tr>
-<th>❌ 别这么干</th>
-<th>✔️ 可以这么干</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>把绩点、排名当成唯一的尺子，拿它给自己判分</td>
-<td>绩点该拿就拿，拿它换门票，不用它下定义</td>
-</tr>
-<tr>
-<td>拿别人的亮点，对照自己的短板</td>
-<td>把别人的履历当“信息”，不当“标准”</td>
-</tr>
-<tr>
-<td>一上来就要求自己找到“毕生热爱”</td>
-<td>先做一件小事，攒证据</td>
-</tr>
-<tr>
-<td>一次没做好就说“我不行”</td>
-<td>说“这件事我目前还不行”，再看差距能不能练</td>
-</tr>
-<tr>
-<td>把所有时间花在“想清楚”上</td>
-<td>想不清楚就先动手，行动会给你反馈</td>
-</tr>
-<tr>
-<td>为了合群加五个社团，哪个都只去一次</td>
-<td>一个社团，去够三次</td>
-</tr>
-<tr>
-<td>把“重新认识自己”当成这学期的作业</td>
-<td>当成四年一直在记的笔记</td>
-</tr>
-</tbody>
-</table>
+<p>再对怕试错的人说一句：不靠兼职凑生活费时，试错的成本才低；手头紧，就选不花钱的试法。退一个社团、换一门旁听课、读完一本发现并不喜欢的书，成本也就是几周——你拿几周时间，换一句“原来我不喜欢这个”，通常不亏。真正贵的，是大四才发现自己这四年什么都没试过。</p>
 <hr />
 <p>每年九月，都有孩子坐在我对面，眼睛红红的，说“老师，我觉得我特别普通”。</p>
 <p>我一般不急着安慰他们。因为我知道，过一阵子，他们会各自找到自己的事：有人一头扎进图书馆，有人泡在社团和比赛里，有人大二才突然在某门课上醒过来，后来说“原来我喜欢这个”。他们并不是变得多厉害了。他们只是慢慢把尺子，从别人手里拿了回来。</p>
-<p>分数把你和所有人放到同一条线上，这件事看起来很残忍。可它同时撕掉了一张标签——从今天起，没有人再规定你该排第几。</p>
-<p>大学第一课不教你怎么赢过别人，它只问你一句：往哪走，你说了算吗？</p>
 <hr />
-<h3>说明</h3>
+<h3>资料来源与说明</h3>
 <ul>
 <li>文中学生为化名，情境由历年学生工作见闻合成，不指向任何具体个人。</li>
 <li>本文谈的是心态与方法；涉及评奖、保研、转专业等具体规则，以本校教务部门和学院当年发布的通知为准。</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-02.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/12-我不喜欢我的专业.html">🔀 我不喜欢我的专业</a><a href="articles/19-考完就忘这门课给你留下了什么.html">📖 考完就忘，这门课给你留下了什么？</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-02.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="12-我不喜欢我的专业.html">🔀 我不喜欢我的专业</a><a href="19-考完就忘这门课给你留下了什么.html">📖 考完就忘，这门课给你留下了什么？</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/00-代序.html">← 代序：大学没人教你的那些事</a> ｜ <a class="navline-a" href="articles/12-我不喜欢我的专业.html">我不喜欢我的专业 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="00-代序.html">← 代序：大学没人教你的那些事</a> ｜ <a class="navline-a" href="12-我不喜欢我的专业.html">我不喜欢我的专业 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -272,4 +230,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("11-大学第一课-重新认识自己");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 02',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="你不是变弱了，是尺子换了";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 02',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="你不是变弱了，是尺子换了";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="看不进去书？让 AI 提问你">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>看不进去书？让 AI 提问你 · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>❓ 看不进去书？让 AI 提问你</h1><div class="meta"><span class="badge">模式二 · 提问</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一个仓库里现成的苏格拉底 Skill（下载即用）+ 一段万能提示词（任何国产 AI 可用）+ 一个完整的提问式自学流程</div>
@@ -117,7 +126,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </ol>
 <hr />
 <h2>第二层：把提示词固化成 Skill</h2>
-<p>用得顺的提示词，每次都要重新粘一遍，还要重新交代背景——这就是<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>沉淀一节说的问题。解法是把它升级成一个 <strong>Skill（技能包）</strong>。</p>
+<p>用得顺的提示词，每次都要重新粘一遍，还要重新交代背景——这就是<a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好》</a>沉淀一节说的问题。解法是把它升级成一个 <strong>Skill（技能包）</strong>。</p>
 <h3>一个 Skill 里有什么？</h3>
 <p>拆开看，简单得超出想象——<strong>一个文件夹 + 一份说明书</strong>：</p>
 <pre><code>socratic-tutor/
@@ -157,13 +166,13 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <hr />
 <h2>和我们其他篇目的配合</h2>
 <ul>
-<li><a href="./AI-05-用AI学一门课.md">《用 AI 学一门课》</a>讲的是全流程（课件到考场），本篇深挖其中「提问式自学」这一个环节；</li>
-<li><a href="./AI-11-收藏了100条提示词还是用不好AI.md">《收藏了 100 条提示词》</a>里土豆姐的「反向采访」，是同一个苏格拉底逻辑的变体——那篇是让 AI 挖<strong>你的经验</strong>，这篇是让 AI 挖<strong>教材的知识</strong>；</li>
-<li><a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>沉淀一节的原则「问到第三遍就固化成 Skill」——本篇的 socratic-tutor 就是这样固化的第一个例子，你的错题教练会是第二个；</li>
+<li><a href="AI-05-用AI学一门课.html">《用 AI 学一门课》</a>讲的是全流程（课件到考场），本篇深挖其中「提问式自学」这一个环节；</li>
+<li><a href="AI-11-收藏了100条提示词还是用不好AI.html">《收藏了 100 条提示词》</a>里土豆姐的「反向采访」，是同一个苏格拉底逻辑的变体——那篇是让 AI 挖<strong>你的经验</strong>，这篇是让 AI 挖<strong>教材的知识</strong>；</li>
+<li><a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好》</a>沉淀一节的原则「问到第三遍就固化成 Skill」——本篇的 socratic-tutor 就是这样固化的第一个例子，你的错题教练会是第二个；</li>
 <li>答错的题、卡住的点，记进你的项目文件夹复盘文档——错题是那个文件夹里最值钱的东西。</li>
 </ul>
 <hr />
-<h2>这一周，做三件事</h2>
+<h2>这一周的动作</h2>
 <ol>
 <li>从仓库下载 <code>skills/socratic-tutor/</code>，导入你用的 AI 工具（WorkBuddy 直接放技能目录；用豆包/DeepSeek 的，把 SKILL.md 正文粘进对话开头也一样生效）；</li>
 <li>挑你这学期最看不进去的一章，让它提问考你 30 分钟，体验「答不上来」和「看懂了」的差别；</li>
@@ -188,12 +197,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>批判视角参考朗西埃《无知的教师》（西北大学出版社 2020 中译本）——AI 导师的「无知」是装的、支架难以撤除，本文「什么时候别用」一节据此展开</li>
 <li>WorkBuddy 技能目录位置以官方文档为准；国产工具功能以各 App 当年版本为准；万能提示词适用于任何对话型 AI</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-24.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="articles/AI-05-用AI学一门课.html">📚 用 AI 学一门课：从课件到考场</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-24.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="AI-05-用AI学一门课.html">📚 用 AI 学一门课：从课件到考场</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-11-收藏了100条提示词还是用不好AI.html">← 收藏了 100 条提示词，还是用不好 AI？</a> ｜ <a class="navline-a" href="articles/AI-09-边界.html">边界：AI 能帮你到哪一步，哪一步不能碰 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="AI-11-收藏了100条提示词还是用不好AI.html">← 收藏了 100 条提示词，还是用不好 AI？</a> ｜ <a class="navline-a" href="AI-09-边界.html">边界：AI 能帮你到哪一步，哪一步不能碰 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';

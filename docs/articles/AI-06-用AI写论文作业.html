@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="用 AI 写论文，到底算不算作弊？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>用 AI 写论文，到底算不算作弊？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,19 +92,11 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
-<h1>📝 用 AI 写论文，到底算不算作弊？</h1><div class="meta"><span class="badge">模式四 · 场景协同</span><span class="badge">核验 2026-12-31</span></div><div class="tldr">📌 读完你能拿走：这一篇只想说清一件事：AI 可以坐副驾驶，方向盘得在你手里；用了就承认，引了就去查。</div>
-<hr />
-<p><strong>先说结论</strong></p>
-<ul>
-<li>能不能用看课程规定：允许就注明，不允许就别碰，说不清就去问老师。</li>
-<li>AI 能坐副驾驶，方向盘得在你手里——自己先写 200 字，再让它列提纲、挑漏洞、改表达。</li>
-<li>引用查得到原文才算数；注明不等于免责。</li>
-</ul>
-<p><strong>今天就能做</strong>：给这门课的老师发一条消息，问一句：「这次论文能不能用 AI 辅助？如果可以，您希望我怎么注明？」</p>
+<h1>📝 用 AI 写论文，到底算不算作弊？</h1><div class="meta"><span class="badge">模式四 · 场景协同</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：怎么查一门课允不允许用 AI + 一张对照表 + 可直接复制的提示词</div>
 <hr />
 <h2>周四晚上十一点，你打开了一个对话框</h2>
 <p>《社会学概论》期末课程论文，3000 字，周日晚上十二点截止，占平时成绩的一大半。老师上课交代过三句话：要有自己的观点；至少引五篇文献；参考文献格式按学院给的模板来。</p>
@@ -220,7 +221,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>我准备反驳……（你打算怎么回应反对意见）。</li>
 </ul>
 <p>这 200 字可以很烂，可以逻辑不通，但它必须是你的。<strong>这 200 字就是这篇文章的种子。</strong> 没有种子，AI 给你的是一盆塑料花。</p>
-<p>写不出来怎么办？说明你还没想清楚。这时候让 AI 写，它写出来的也不是你的——你只是借了个别人的脑子。</p>
+<p>写不出来，可能是时间、基础或状态卡住了。这时候直接让 AI 代写，交上去的也不是你的思路——先写 200 字草稿，再让它帮你挑结构。</p>
 <h3>第三步：列提纲，要两版</h3>
 <p>把你的 200 字和老师的要求一起丢给它，让它给两版提纲：一版顺着你，一版跟你拧着来。你自己选、自己改，改成你能讲得出来的样子。</p>
 <p>提纲是骨架。骨架必须是你的，因为答辩时老师问的是骨架。</p>
@@ -237,7 +238,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>这一步最要命，单独讲。</p>
 <p><strong>AI 给的文献，必须自己去查，查得到原文才算数。</strong></p>
 <p>不是查得到“标题”，是查得到那篇文章、那本书、那一页，并且里面真的有你说的那个观点。学校图书馆的数据库、知网、万方，都是你现成的工具。作者、年份、期刊、卷期、页码，一项一项对。</p>
-<p>查不到，就删掉。不要心存侥幸觉得“老师不会查”——老师带这门课很多年，哪几篇是真文章，他心里有数。</p>
+<p>查不到，就删掉。不要心存侥幸觉得“老师不会查”——带过这门课很多年的老师，很容易看出哪些文献对不上原文。</p>
 <p>至于注明，模板很简单，放在文末“参考文献”之前：</p>
 <pre><code>AI 使用说明
 
@@ -356,24 +357,19 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>这门课允许吗？我拿它干了什么？我敢不敢在文末写上我是怎么用的？</p>
 <p>三个都答得上来，你就放心用。</p>
 <p>最后一个提醒：如果最近赶作业赶到很崩，凌晨两点还在问 AI“我是不是不行”——来办公室找我，或者去学校心理中心。那里比 AI 会听。</p>
-<p><strong>今天就能做的动作：</strong></p>
-<ol>
-<li>打开你这门课的大纲，找到关于 AI 的那一行。没有，就发消息问老师；</li>
-<li>关掉所有对话框，计时二十分钟，写下你的 200 字。</li>
-</ol>
-<p>写完那 200 字，你就已经比昨晚那个想复制粘贴的自己，往前走了一步。</p>
+<p>打开这门课的大纲，找到关于 AI 的那一行；没有就发消息问老师。然后计时二十分钟，先写下属于你的 200 字。</p>
 <hr />
 <h3>资料来源与说明</h3>
 <ul>
 <li>文中室友、小陆均为化名与情境合成，不指向任何具体同学。</li>
 <li>学术规范依据：《中华人民共和国学位法》《高等学校预防与处理学术不端行为办法》（教育部令第 40 号）及各高校学术诚信相关规定；具体到某一门课，以任课教师和开课学院的要求为准。</li>
-<li>各 AI 平台的功能与规则会更新，以应用内说明为准。核验日期：2026-12-31。</li>
+<li>各 AI 平台的功能与规则会更新，以应用内说明为准。核验日期：2027-01-01。</li>
 </ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-27.png">下载图片</a></p></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
-<p style="font-size:13px">核验 2026-12-31 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-05-用AI学一门课.html">← 用 AI 学一门课：从课件到考场</a> ｜ <a class="navline-a" href="articles/AI-07-用AI做竞赛项目.html">用 AI 做竞赛：从找赛道到答辩 →</a></p></div></div>
+<p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
+<p class="navline"><a class="navline-a" href="AI-05-用AI学一门课.html">← 用 AI 学一门课：从课件到考场</a> ｜ <a class="navline-a" href="AI-07-用AI做竞赛项目.html">用 AI 做竞赛：从找赛道到答辩 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
@@ -387,4 +383,4 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
 document.getElementById('bar').style.width=p+'%';});
 window.markRead("AI-06-用AI写论文作业");
 })();
-</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 27',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="用了就写清楚怎么用的";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2026-12-31',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>
+</script></body></html><script>function makeSign(){var c=document.createElement('canvas');c.width=1080;c.height=1440;var x=c.getContext('2d');x.fillStyle='#1E293B';x.fillRect(0,0,1080,1440);x.fillStyle='#F59E0B';x.fillRect(60,60,120,10);x.fillStyle='#F1F5F9';x.font='700 54px "Noto Serif SC","SimSun",serif';x.fillText('生存签 · 27',60,170);x.fillStyle='#FBBF24';x.font='46px "Noto Serif SC","SimSun",serif';var q="用了就承认，引了就去查";var line='',lines=[],y=380;for(var ch of q){if(x.measureText(line+ch).width>860){lines.push(line);line=ch;}else line+=ch;}lines.push(line);lines.forEach(function(l){x.fillText(l,60,y);y+=80;});x.fillStyle='#94A3B8';x.font='26px sans-serif';x.fillText('Awesome College Student · 成长手册',60,1330);x.fillText('核验 2027-01-01',60,1380);var img=c.toDataURL('image/png');var im=document.getElementById('signimg');im.src=img;im.style.display='block';var dl=document.getElementById('signdl');dl.href=img;dl.style.display='inline-block';}</script>

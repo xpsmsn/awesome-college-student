@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="收藏了 100 条提示词，还是用不好 AI？">
-<meta property="og:description" content="辅导员写的成长手册 · 不灌鸡汤 · 开源">
+<meta property="og:description" content="辅导员写的成长手册 · 每篇一个真问题 · 开源">
 <title>收藏了 100 条提示词，还是用不好 AI？ · 成长手册</title><style>
 :root{--paper:#FAF7F0;--ink:#1E293B;--amber:#F59E0B;--amber-d:#D97706;--line:#E7E0D3;
 --card:#FFFDF8;--muted:#64748B;--note:#FEF3C7;--ok:#DCFCE7;--warn:#FEE2E2;--tape:rgba(244,208,111,.65)}
@@ -41,6 +41,15 @@ blockquote em{color:var(--ink)}
 .navline{font-size:14.5px;margin:24px 0 2px}
 .kw{font-size:15px;margin:12px 0 30px;color:var(--muted)}
 .imgfull{width:100%;display:block;border:1px solid var(--line);margin:14px 0 22px}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 18px}
+.startbtn{display:inline-block;border:1px solid var(--amber);background:var(--note);color:var(--ink);
+padding:9px 16px;border-radius:2px;font-weight:700;font-size:15px;margin:2px 0 22px}
+.startbtn:hover{background:var(--amber);color:#0B1220}
+details.map{margin:22px 0 30px;border:1px solid var(--line);background:var(--card);padding:12px 16px}
+details.map summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--amber-d)}
+[data-theme=dark] details.map summary{color:var(--amber)}
+details.map .imgfull{margin:12px 0 0}
+mark{background:var(--note);color:inherit;padding:0 2px}
 .waterfall{columns:1;column-gap:16px}@media(min-width:640px){.waterfall{columns:2}}
 .wcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:2px;
 padding:16px;margin:0 0 16px;position:relative;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s}
@@ -83,8 +92,8 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 @media(max-width:639px){.sticker{display:none}h1{font-size:26px}}
 </style></head>
 <body data-theme=""><div id="bar"></div>
-<div class="topbar"><a class="logo" href="index.html">📖 成长手册</a><span class="spacer"></span>
-<form action="search.html" style="flex:1;display:flex"><input name="q" placeholder="说说你的处境：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
+<div class="topbar"><a class="logo" href="../index.html">📖 成长手册</a><span class="spacer"></span>
+<form action="../search.html" style="flex:1;display:flex"><input name="q" placeholder="输入问题：挂科 / 休学 / 资助…" style="flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px"></form>
 <button class="ghost" onclick="cycleTheme()" id="tbtn" title="切换主题">🌓</button></div>
 <div class="wrap">
 <h1>💬 收藏了 100 条提示词，还是用不好 AI？</h1><div class="meta"><span class="badge">模式二 · 提问</span><span class="badge">核验 2027-01-01</span></div><div class="tldr">📌 读完你能拿走：一套「动手前—动手时—交付后」的提问流程 + 六条可直接抄的提示词原句</div>
@@ -126,13 +135,13 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <p>还有一条高级用法：「想一个<strong>更深入</strong>的任务版本，而不是更大的版本。」问三个问题：这个领域的顶级专家会做什么而我没做？他们从哪些一手材料入手？除了你我之外，什么客观证据能证明结果是好的？</p>
 <hr />
 <h2>交付后：让错误长成资产</h2>
-<p>她还有一个说法，跟我们的<a href="./AI-04-为什么别人AI做得好.md">沉淀方法</a>完全同源：<strong>从零开始，裸跑</strong>——别急着装插件、抄模板，用最朴素的提示词跑，观察它反复翻车的模式；<strong>同一个错误重复出现时，才把它固化成 Skill</strong>。「Skill 本质上只是保存下来的提示词。」</p>
+<p>她还有一个说法，跟我们的<a href="AI-04-为什么别人AI做得好.html">沉淀方法</a>完全同源：<strong>从零开始，裸跑</strong>——别急着装插件、抄模板，用最朴素的提示词跑，观察它反复翻车的模式；<strong>同一个错误重复出现时，才把它固化成 Skill</strong>。「Skill 本质上只是保存下来的提示词。」</p>
 <p>再配一条「反向验收」：不急着让 AI 做需求，先让它学会找问题，再用你的标准卡交付质量。</p>
 <hr />
 <h2>三条提醒，别神化</h2>
 <ol>
 <li><strong>100 倍是方向，不是承诺。</strong> 它是逼 AI 重审流程的目标设定——谁保证你效率立刻翻 100 倍，那是卖课的。做到多少，用数字说话。</li>
-<li><strong>新手别一上来就 100 倍。</strong> 先把<a href="./AI-04-为什么别人AI做得好.md">《为什么别人 AI 做得好》</a>的基本交代练熟，再玩目标放大——地基不稳，狂想就是空中楼阁。</li>
+<li><strong>新手别一上来就 100 倍。</strong> 先把<a href="AI-04-为什么别人AI做得好.html">《为什么别人 AI 做得好》</a>的基本交代练熟，再玩目标放大——地基不稳，狂想就是空中楼阁。</li>
 <li><strong>她自己在 2026 年底，把 60 个 Skill 精简到了 3 个。</strong> 理由：模型越来越强，教它「怎么按步骤做」的技能回报在下降，值得写下来的只有「模型猜不出来的判断依据」。这和我们说的「问到第三遍才存」是一个道理——沉淀的是判断，不是步骤。</li>
 </ol>
 <hr />
@@ -147,7 +156,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <tbody>
 <tr>
 <td>学一门课</td>
-<td>复述对齐 + 让 AI 提问你（见<a href="./AI-12-看不进去书让AI提问你.md">《看不进去书？让 AI 提问你》</a>）</td>
+<td>复述对齐 + 让 AI 提问你（见<a href="AI-12-看不进去书让AI提问你.html">《看不进去书？让 AI 提问你》</a>）</td>
 </tr>
 <tr>
 <td>写论文</td>
@@ -164,7 +173,7 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 </tbody>
 </table>
 <hr />
-<h2>这一周，做三件事</h2>
+<h2>这一周的动作</h2>
 <ol>
 <li>把你最近一次没跑偏的 AI 对话翻出来，看看它是不是「复述过」——大概率没有。下次先让它复述；</li>
 <li>挑一件你烦了三次的重复工作，用那段「100 倍」模板问一遍，只要方案，不让它动手；</li>
@@ -183,12 +192,12 @@ border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 
 <li>中文拆解：<a href="https://finance.sina.com.cn/tech/roll/2026-11-27/doc-inkacksq7900228.shtml">新浪财经（AI 员工养成指南）</a>、<a href="https://view.inews.qq.com/a/20261208A0ANK800">腾讯新闻（复述提示词拆解）</a>、<a href="https://juejin.cn/post/7722435957589639178">掘金（六条心法）</a>、<a href="https://www.51cto.com/article/863339.html">51CTO（八个对话技巧）</a>、<a href="https://developer.aliyun.com/article/1795739">阿里云开发者社区（/bro 与并行项目）</a>、<a href="https://www.helpaio.com/guides/pstack-guide">HelpAIO（pstack 使用实践）</a>、<a href="https://davidyin.dev/writing/poteto-pstack-three-skills">David Yin（三大基础 Skill 实测）</a>——均为 2026-11 至 2026-12 报道</li>
 <li>文中提示词均有英文原句对应，翻译以传达方法为准；效果因任务而异，文中数据为报道所载个案</li>
 <li>核验日期：2027-01-01</li>
-</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-23.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="articles/AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="articles/AI-12-看不进去书让AI提问你.html">❓ 看不进去书？让 AI 提问你</a></div>
+</ul><div class="sign"><h3>📮 生存签 · 长按保存或点击下载</h3><p style="font-size:14.5px;color:var(--muted)">把这一篇的一句话，生成一张可分享的签图。</p><img id="signimg" alt="生存签" style="display:none"><p><button class="btn" onclick="makeSign()">生成我的生存签</button> <a id="signdl" class="btn" style="display:none" download="生存签-23.png">下载图片</a></p></div><h2>🧭 相关处境</h2><div class="rel"><a href="AI-04-为什么别人AI做得好.html">🎯 为什么别人 AI 做得好，我一用就拉胯？</a><a href="AI-12-看不进去书让AI提问你.html">❓ 看不进去书？让 AI 提问你</a></div>
 </div>
 <div class="footer"><div class="wrap">
 <p><span class="hot">想找人聊聊 → <a href="tel:12356">12356</a></span>（全国心理援助热线）｜ 校园内：辅导员 / 心理中心 ｜ 想帮忙改进 → <a href="https://github.com/xpsmsn/awesome-college-student/issues">提 Issue</a></p>
 <p style="font-size:13px">核验 2027-01-01 · 开源 CC BY-NC-SA 4.0 · 辅导员写的，不灌鸡汤</p>
-<p class="navline"><a class="navline-a" href="articles/AI-04-为什么别人AI做得好.html">← 为什么别人 AI 做得好，我一用就拉胯？</a> ｜ <a class="navline-a" href="articles/AI-12-看不进去书让AI提问你.html">看不进去书？让 AI 提问你 →</a></p></div></div>
+<p class="navline"><a class="navline-a" href="AI-04-为什么别人AI做得好.html">← 为什么别人 AI 做得好，我一用就拉胯？</a> ｜ <a class="navline-a" href="AI-12-看不进去书让AI提问你.html">看不进去书？让 AI 提问你 →</a></p></div></div>
 <script>
 (function(){var s=localStorage.getItem('theme')||'auto';apply(s);
 window.cycleTheme=function(){var cur=localStorage.getItem('theme')||'auto';
